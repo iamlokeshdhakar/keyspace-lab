@@ -1,0 +1,555 @@
+ACL CAT|List the groups of commands that a rule can name, or the commands in one group
+ACL DELUSER|Delete users and close their connections
+ACL DRYRUN|Test whether a user is allowed to run a command, without running it
+ACL GENPASS|Create a strong random password
+ACL GETUSER|Show what one user is allowed to do
+ACL LIST|List all users with their rules
+ACL LOAD|Read the users again from the ACL file
+ACL LOG|Show recent commands and logins that were refused
+ACL SAVE|Write the current users to the ACL file
+ACL SETUSER|Create a user, or change what a user is allowed to do
+ACL USERS|List the names of all users
+ACL WHOAMI|Show which user this connection is logged in as
+BACKUP ABORT|Cancel a backup that isn't finished yet
+BACKUP CLEANUP|Delete the files of a finished backup from the server
+BACKUP LIST|List the files that belong to the backup so far
+BACKUP SEAL|Finish the backup, so that its files no longer change and you can copy them
+BACKUP START|Start a backup. The files go to the backup directory.
+BACKUP STATUS|Show how far the backup is
+BGREWRITEAOF|Write a shorter append-only file, in a separate process while Redis keeps working
+BGSAVE|Save all data to a snapshot file, in a separate process while Redis keeps working
+COMMAND COUNT|Count the commands that this server knows
+COMMAND DOCS|Show the built-in description of commands
+COMMAND GETKEYS|Show which parts of a full command are key names
+COMMAND GETKEYSANDFLAGS|Show which parts of a full command are key names, and whether they are read or changed
+COMMAND INFO|Show technical details of commands: number of arguments, flags and where the keys are
+COMMAND LIST|List the names of all commands, or only some of them
+CONFIG GET|Show settings of the running server
+CONFIG RESETSTAT|Set the counters in INFO back to zero
+CONFIG REWRITE|Write the current settings into the file redis.conf
+CONFIG SET|Change settings while the server runs
+DBSIZE|Count the keys in the current database
+DEBUG|Tools for testing Redis itself. Don't use them on a real system.
+FAILOVER|Make a replica the new primary in a planned way, after it has caught up
+FLUSHALL|Delete every key in every database
+FLUSHDB|Delete every key in the current database
+HOTKEYS GET|Show the keys that used the most processor time or network
+HOTKEYS RESET|Delete the results and free their memory
+HOTKEYS START|Start to measure which keys are used the most
+HOTKEYS STOP|Stop measuring which keys are used the most
+INFO|Show the state of the server: memory, clients, replication and much more
+LASTSAVE|Show when the last snapshot was saved
+LATENCY DOCTOR|Show a report in words about recorded delays
+LATENCY GRAPH|Draw the recorded delays of one kind as a chart made of text
+LATENCY HISTOGRAM|Show for each command how many calls were fast and how many were slow
+LATENCY HISTORY|Show the recorded delays of one kind, with their times
+LATENCY LATEST|Show the latest recorded delay of every kind
+LATENCY RESET|Delete the recorded delays
+LOLWUT|Draw a piece of computer art and show the Redis version
+MEMORY DOCTOR|Show a report in words about memory problems
+MEMORY MALLOC-STATS|Show the detailed numbers of the memory allocator
+MEMORY PURGE|Ask the memory allocator to give unused memory back to the operating system
+MEMORY STATS|Show what the memory is used for, part by part
+MEMORY USAGE|Estimate how many bytes one key takes, with its value
+MODULE LIST|List the loaded modules
+MODULE LOAD|Load a module from a file
+MODULE LOADEX|Load a module from a file and give it settings
+MODULE UNLOAD|Remove a loaded module
+MONITOR|Show every command that the server runs, live. It makes the server slower.
+PSYNC|Used inside Redis: a replica asks to continue or start copying
+REPLCONF|Used inside Redis: a replica and its primary exchange details
+REPLICAOF|Make this server a copy of another one, or stop copying with NO ONE
+RESTORE-ASKING|Used inside Redis: RESTORE while a slot moves to another server
+ROLE|Show whether this server is a primary or a replica, and who is connected to it
+SAVE|Save all data to a snapshot file. All clients wait until it is finished, so BGSAVE is better.
+SHUTDOWN|Stop the server. It saves the data first if snapshots are set up.
+SLAVEOF|Old name of REPLICAOF
+SLOWLOG GET|Show recent commands that took too long
+SLOWLOG LEN|Count the entries in the slow log
+SLOWLOG RESET|Empty the slow log
+SWAPDB|Swap the contents of two databases
+SYNC|Used inside Redis: the old way to start copying to a replica
+TIME|Show the server's clock, in seconds and microseconds
+APPEND|Add text to the end of a string
+DECR|Subtract 1 from a number
+DECRBY|Subtract any whole number from a number
+DELEX|Delete a string only if a condition is true, for example that its value hasn't changed
+DIGEST|Show a short code calculated from a string, so that you can compare it without reading it all
+GET|Read the string stored under a key. The reply is (nil) if there is no such key.
+GETDEL|Read a string and delete it in one step
+GETEX|Read a string and change how long it may live
+GETRANGE|Read a part of a string, from one position to another
+GETSET|Save a new value and return the old one
+INCR|Add 1 to a number. A key that doesn't exist starts at 0.
+INCRBY|Add any whole number to a number
+INCRBYFLOAT|Add a number with decimals, such as 0.5
+INCREX|Add to a number but stay inside a limit, and set how long it may live, in one step
+LCS|Find the longest series of letters that two strings share in the same order
+MGET|Read several strings in one command
+MSET|Save several strings in one command
+MSETEX|Save several strings, and give them all the same time to live if you want
+MSETNX|Save several strings, but only if none of the keys exists yet
+PSETEX|Save a string and let it expire after a number of milliseconds
+SET|Save a string under a key. Options can set how long it lives, or save only if the key is new.
+SETEX|Save a string and let it expire after a number of seconds
+SETNX|Save a string only if the key doesn't exist yet
+SETRANGE|Overwrite a part of a string, starting at a position
+STRLEN|Show how long a string is, in bytes
+SUBSTR|Old name of GETRANGE
+ARCOUNT|Count the positions that hold a value
+ARDEL|Delete the values at some positions
+ARDELRANGE|Delete the values between two positions
+ARGET|Read the value at one position
+ARGETRANGE|Read the values between two positions
+ARGREP|Find the values whose text matches
+ARINFO|Show how an array is stored in memory
+ARINSERT|Add values one after another, at the position where the array writes next
+ARLASTITEMS|Read the values that were added last
+ARLEN|Show the highest used position plus one
+ARMGET|Read the values at several positions
+ARMSET|Save values at several positions
+ARNEXT|Show the position where ARINSERT writes next
+AROP|Calculate a sum, a minimum or another total between two positions
+ARRING|Add values to an array of fixed size. When it is full, new values replace the oldest.
+ARSCAN|Go through the values between two positions and skip the empty ones
+ARSEEK|Choose the position where ARINSERT writes next
+ARSET|Save one or more values, starting at a position
+ASKING|Allow the next command on a slot that is just moving to this server
+CLUSTER ADDSLOTS|Give hash slots to this server
+CLUSTER ADDSLOTSRANGE|Give whole ranges of hash slots to this server
+CLUSTER BUMPEPOCH|Raise the version number of this server's slot information
+CLUSTER COUNT-FAILURE-REPORTS|Count how many servers say that a server has failed
+CLUSTER COUNTKEYSINSLOT|Count the keys that this server has in one slot
+CLUSTER DELSLOTS|Make this server forget who owns some slots
+CLUSTER DELSLOTSRANGE|Make this server forget who owns whole ranges of slots
+CLUSTER FAILOVER|Make this replica the primary, by hand
+CLUSTER FLUSHSLOTS|Make this server give up all its slots. It must be empty.
+CLUSTER FORGET|Remove a server from this server's list
+CLUSTER GETKEYSINSLOT|List some of the keys in one slot
+CLUSTER INFO|Show whether the cluster works, and its counters
+CLUSTER KEYSLOT|Show which hash slot a key belongs to
+CLUSTER LINKS|List the connections from this server to the other servers in the cluster
+CLUSTER MEET|Introduce a new server to the cluster
+CLUSTER MIGRATION|Move slots to this server in one go, and watch or cancel the move
+CLUSTER MYID|Show the ID of this server
+CLUSTER MYSHARDID|Show the ID that this server shares with its primary and replicas
+CLUSTER NODES|List all servers of the cluster, as this server sees them
+CLUSTER REPLICAS|List the replicas of a primary
+CLUSTER REPLICATE|Make this server a replica of a primary
+CLUSTER RESET|Make this server forget the cluster
+CLUSTER SAVECONFIG|Write the cluster's state to the file nodes.conf now
+CLUSTER SET-CONFIG-EPOCH|Give a new server its first version number for slot information
+CLUSTER SETSLOT|Move a slot to another server by hand, step by step
+CLUSTER SHARDS|Show which slots and servers belong together
+CLUSTER SLAVES|Old name of CLUSTER REPLICAS
+CLUSTER SLOT-STATS|Show the keys, processor time and network use of each slot
+CLUSTER SLOTS|Show which server has which slots. CLUSTER SHARDS is the newer way.
+READONLY|Allow this connection to read from a replica in a cluster
+READWRITE|Undo READONLY
+AUTH|Log in with a password, or with a user name and a password
+CLIENT CACHING|Say whether Redis should track the keys that the next command reads
+CLIENT GETNAME|Show the name of this connection
+CLIENT GETREDIR|Show which connection gets the messages about changed keys
+CLIENT ID|Show the number of this connection
+CLIENT INFO|Show details of this connection
+CLIENT KILL|Close connections, for example all connections from one address
+CLIENT LIST|List all open connections with their details
+CLIENT NO-EVICT|Protect this connection from being closed when clients use too much memory
+CLIENT NO-TOUCH|Let this connection read keys without counting it as "used"
+CLIENT PAUSE|Make clients wait for a while
+CLIENT REPLY|Tell the server to send no replies to this connection, or to skip one
+CLIENT SETINFO|Tell the server which client library you use, and its version
+CLIENT SETNAME|Give this connection a name, so that you find it in CLIENT LIST
+CLIENT TRACKING|Get a message when a key that you have read changes
+CLIENT TRACKINGINFO|Show how CLIENT TRACKING is set for this connection
+CLIENT UNBLOCK|Wake up a client that is waiting in a command such as BLPOP
+CLIENT UNPAUSE|End CLIENT PAUSE early
+ECHO|Send back the same text
+HELLO|Choose the version of the protocol, and log in if needed
+PING|Check that the server answers. The reply is PONG.
+QUIT|Close the connection
+RESET|Put this connection back into its first state
+SELECT|Switch to another database. They have numbers, and 0 is the first.
+BF.ADD|Add an item to the filter
+BF.CARD|Show about how many different items were added
+BF.EXISTS|Check an item: 0 means certainly not added, 1 means probably added
+BF.INFO|Show the size of the filter and the number of items
+BF.INSERT|Add items, and create the filter first if it doesn't exist
+BF.LOADCHUNK|Load one part of a filter that was saved with BF.SCANDUMP
+BF.MADD|Add several items to the filter
+BF.MEXISTS|Check several items
+BF.RESERVE|Create a filter for a number of items and a share of wrong answers
+BF.SCANDUMP|Save a filter, part by part
+BITCOUNT|Count the bits that are 1
+BITFIELD|Read and change small whole numbers that are packed into one string
+BITFIELD_RO|Read small whole numbers that are packed into one string
+BITOP|Combine several bitmaps bit by bit, for example with AND or OR
+BITPOS|Find the position of the first 0 or the first 1
+BITRANGEINTARRAY|List the positions of the bits that are 1 (or 0) in a range
+GETBIT|Read the bit at one position
+SETBIT|Set the bit at one position to 0 or 1
+BLESS CLEAR|Remove the protection, so that Redis may evict the key again
+BLESS GET|Show whether a key is protected from eviction
+BLESS SCAN|List the protected keys in small steps
+BLESS SET|Protect a key from eviction, so that it stays when memory is full
+COPY|Copy a value to another key. If that key already exists, you also need REPLACE.
+DEL|Delete one or more keys. For very big values UNLINK is better, because nobody has to wait.
+DUMP|Return a value as bytes that RESTORE can turn back into a key
+EXISTS|Check whether keys exist. The reply is how many of them exist.
+EXPIRE|Let a key disappear after a number of seconds
+EXPIREAT|Let a key disappear at a fixed time, given in seconds since 1970
+EXPIRETIME|Show when a key will disappear, in seconds since 1970
+KEYS|List all keys that match a pattern. Slow with many keys, so use SCAN on a real system.
+MIGRATE|Move keys to another Redis server
+MOVE|Move a key to another database on the same server
+OBJECT ENCODING|Show in which form Redis stores a value in memory
+OBJECT FREQ|Show a rough count of how often a key is used. It needs an LFU eviction policy.
+OBJECT IDLETIME|Show how many seconds ago a key was last used
+OBJECT REFCOUNT|Show how many places inside Redis use the same value
+PERSIST|Remove the time limit from a key, so that it no longer expires
+PEXPIRE|Let a key disappear after a number of milliseconds
+PEXPIREAT|Let a key disappear at a fixed time, given in milliseconds since 1970
+PEXPIRETIME|Show when a key will disappear, in milliseconds since 1970
+PTTL|Show how many milliseconds a key still has to live
+RANDOMKEY|Return the name of a random key
+RENAME|Give a key a new name. If that name is already used, the old key there is deleted.
+RENAMENX|Give a key a new name, but only if that name isn't used yet
+RESTORE|Create a key from the bytes that DUMP returned
+SCAN|Go through all keys in small steps, so that other clients don't have to wait long
+SORT|Return the members of a list, set or sorted set in order, or store them in a new list
+SORT_RO|Like SORT, but it can only read
+TOUCH|Mark keys as just used, without reading them
+TTL|Show how many seconds a key still has to live. -1 means no limit, -2 means no such key.
+TYPE|Show what kind of value a key holds: string, list, hash and so on
+UNLINK|Delete keys at once, and free the memory of big values in the background
+WAIT|Wait until a number of replicas have your changes, or until a time limit is over
+WAITAOF|Wait until your changes are on the disk, here or on replicas, or until a time limit is over
+BLMOVE|Like LMOVE, but it waits if the first list is empty
+BLMOVEM|Like LMOVEM, but it waits if there are not enough values
+BLMPOP|Like LMPOP, but it waits if all the lists are empty
+BLPOP|Take the first value out of a list. If the lists are empty, wait until a value comes.
+BRPOP|Take the last value out of a list. If the lists are empty, wait until a value comes.
+BRPOPLPUSH|Old form of BLMOVE
+LINDEX|Read the value at one position of a list. The first position is 0.
+LINSERT|Put a value before or after another value in a list
+LLEN|Count the values in a list
+LMOVE|Take the first or last value of one list and put it into another, in one step
+LMOVEM|Move several values from one list to another, in one step
+LMPOP|Take several values out of the first list that isn't empty
+LPOP|Take the first value (left end) out of a list and return it
+LPOS|Find the position of a value in a list
+LPUSH|Add values at the front (left end) of a list. The list is created if needed.
+LPUSHX|Add values at the front of a list, but only if the list exists
+LRANGE|Read the values between two positions. 0 -1 reads the whole list.
+LREM|Remove values that are equal to the given one
+LSET|Replace the value at one position of a list
+LTRIM|Keep only the values between two positions and delete the rest
+RPOP|Take the last value (right end) out of a list and return it
+RPOPLPUSH|Old form of LMOVE
+RPUSH|Add values at the end (right end) of a list. The list is created if needed.
+RPUSHX|Add values at the end of a list, but only if the list exists
+BZMOVE|Like ZMOVE, but it waits if the first sorted set is empty
+BZMPOP|Like ZMPOP, but it waits if all the sorted sets are empty
+BZPOPMAX|Take out the member with the highest score. If there is none, wait until one comes.
+BZPOPMIN|Take out the member with the lowest score. If there is none, wait until one comes.
+ZADD|Add members with a score, or change the score of members that are already there
+ZCARD|Count all members
+ZCOUNT|Count the members whose score is between two numbers
+ZDIFF|List the members of the first sorted set that aren't in the others
+ZDIFFSTORE|Like ZDIFF, but it stores the result under a new key
+ZINCRBY|Add a number to the score of a member
+ZINTER|List the members that are in all of these sorted sets, with their scores combined
+ZINTERCARD|Count the members that are in all of these sorted sets. LIMIT stops the count early.
+ZINTERSTORE|Like ZINTER, but it stores the result under a new key
+ZLEXCOUNT|Count the members between two texts in alphabetical order. All scores must be equal.
+ZMOVE|Move the members with the lowest scores, the highest scores or a range of scores to another sorted set
+ZMOVEMEMBER|Move members that you name to another sorted set. They keep their scores.
+ZMPOP|Take several members out of the first sorted set that isn't empty
+ZMSCORE|Read the scores of several members
+ZPOPMAX|Take out the members with the highest scores and return them
+ZPOPMIN|Take out the members with the lowest scores and return them
+ZRANDMEMBER|Return random members without removing them
+ZRANGE|Read members in order: by position, by score or by alphabet. REV starts at the highest.
+ZRANGEBYLEX|Old form of ZRANGE with BYLEX
+ZRANGEBYSCORE|Old form of ZRANGE with BYSCORE
+ZRANGESTORE|Like ZRANGE, but it stores the members under a new key
+ZRANK|Show the position of a member, counted from the lowest score. The first position is 0.
+ZREM|Remove members
+ZREMRANGEBYLEX|Remove the members between two texts in alphabetical order. All scores must be equal.
+ZREMRANGEBYRANK|Remove the members between two positions
+ZREMRANGEBYSCORE|Remove the members whose score is between two numbers
+ZREVRANGE|Old form of ZRANGE with REV
+ZREVRANGEBYLEX|Old form of ZRANGE with REV and BYLEX
+ZREVRANGEBYSCORE|Old form of ZRANGE with REV and BYSCORE
+ZREVRANK|Show the position of a member, counted from the highest score. The first position is 0.
+ZSCAN|Go through all members and scores in small steps
+ZSCORE|Read the score of one member
+ZUNION|List the members of all these sorted sets together, with their scores combined
+ZUNIONSTORE|Like ZUNION, but it stores the result under a new key
+CF.ADD|Add an item to the filter, even if it is already there
+CF.ADDNX|Add an item only if it doesn't seem to be there yet
+CF.COUNT|Estimate how many times an item was added
+CF.DEL|Delete an item once. Only delete items that you really added.
+CF.EXISTS|Check an item: 0 means certainly not there, 1 means probably there
+CF.INFO|Show the size of the filter and the number of items
+CF.INSERT|Add items, and create the filter first if it doesn't exist
+CF.INSERTNX|Add only the items that don't seem to be there, and create the filter if needed
+CF.LOADCHUNK|Load one part of a filter that was saved with CF.SCANDUMP
+CF.MEXISTS|Check several items
+CF.RESERVE|Create a filter for a number of items
+CF.SCANDUMP|Save a filter, part by part
+CMS.INCRBY|Raise the counts of items
+CMS.INFO|Show the size of the sketch and the total of all counts
+CMS.INITBYDIM|Create a sketch and choose its width and depth yourself
+CMS.INITBYPROB|Create a sketch and say how large the error may be, and how often
+CMS.MERGE|Add the counts of several sketches together
+CMS.QUERY|Estimate the counts of items
+DISCARD|Throw away the commands that wait since MULTI
+EXEC|Run all commands that wait since MULTI, one after another, with nothing in between
+MULTI|Start a transaction: the next commands wait until you send EXEC
+UNWATCH|Stop watching all keys
+WATCH|Watch keys: the next EXEC does nothing if somebody has changed one of them
+EVAL|Run a small program (a Lua script) inside Redis
+EVALSHA|Run a script that Redis already knows, named by its SHA1 code
+EVALSHA_RO|Like EVALSHA, for scripts that only read
+EVAL_RO|Like EVAL, for scripts that only read
+FCALL|Run a function that is stored on the server
+FCALL_RO|Like FCALL, for functions that only read
+FUNCTION DELETE|Delete a library and all its functions
+FUNCTION DUMP|Return all libraries as bytes that FUNCTION RESTORE can read
+FUNCTION FLUSH|Delete all libraries
+FUNCTION KILL|Stop a running function, if it hasn't changed any data yet
+FUNCTION LIST|List the libraries and their functions
+FUNCTION LOAD|Store a library of functions on the server
+FUNCTION RESTORE|Load the libraries that FUNCTION DUMP returned
+FUNCTION STATS|Show which function is running now
+SCRIPT DEBUG|Turn on the tool that finds mistakes in Lua scripts, for this connection
+SCRIPT EXISTS|Check whether Redis already knows some scripts
+SCRIPT FLUSH|Make Redis forget all scripts
+SCRIPT KILL|Stop a running script, if it hasn't changed any data yet
+SCRIPT LOAD|Give Redis a script without running it. The reply is its SHA1 code for EVALSHA.
+FT.AGGREGATE|Search, then group, count and sort the results
+FT.ALIASADD|Give an index a second name
+FT.ALIASDEL|Remove the second name of an index
+FT.ALIASLIST|List the other names of an index
+FT.ALIASUPDATE|Move a second name to another index
+FT.ALTER|Add a field to an index
+FT.CONFIG GET|Old way to read search settings
+FT.CONFIG SET|Old way to change search settings
+FT.CREATE|Create an index, so that you can search in hashes or JSON documents
+FT.CURSOR DEL|Close a result that you read in parts
+FT.CURSOR READ|Read the next part of a long result
+FT.DICTADD|Add words to a word list
+FT.DICTDEL|Remove words from a word list
+FT.DICTDUMP|Show all words of a word list
+FT.DROPINDEX|Delete an index. With DD the documents are deleted too.
+FT.EXPLAIN|Show how Redis understands a query, without running it
+FT.EXPLAINCLI|Like FT.EXPLAIN, but easier to read in a terminal
+FT.HYBRID|Search by words and by similar meaning at the same time, and get one list of results
+FT.INFO|Show the size, the fields and the progress of an index
+FT.PROFILE|Run a query and show which part took how long
+FT.SEARCH|Search with an index
+FT.SPELLCHECK|Suggest corrections for misspelt words in a query
+FT.SYNDUMP|List the groups of words that count as the same
+FT.SYNUPDATE|Create or change a group of words that count as the same
+FT.TAGVALS|List the different values of a tag field
+FT._LIST|List the names of all indexes
+FT.SUGADD|Add a text that can be suggested while somebody types
+FT.SUGDEL|Delete a suggestion
+FT.SUGGET|Get suggestions for the first letters that somebody typed
+FT.SUGLEN|Count the suggestions
+GEOADD|Add places. The longitude comes first, then the latitude.
+GEODIST|Show the distance between two places
+GEOHASH|Show the position of places as a short text code
+GEOPOS|Show the longitude and latitude of places
+GEORADIUS|Old form of GEOSEARCH, around a position
+GEORADIUSBYMEMBER|Old form of GEOSEARCH, around a stored place
+GEORADIUSBYMEMBER_RO|Like GEORADIUSBYMEMBER, but it can only read
+GEORADIUS_RO|Like GEORADIUS, but it can only read
+GEOSEARCH|Find the places inside a circle or a box
+GEOSEARCHSTORE|Like GEOSEARCH, but it stores the result under a new key
+HDEL|Delete fields from a hash
+HEXISTS|Check whether a field exists. 1 means yes.
+HEXPIRE|Let single fields disappear after a number of seconds
+HEXPIREAT|Let single fields disappear at a fixed time, given in seconds since 1970
+HEXPIRETIME|Show when fields will disappear, in seconds since 1970
+HGET|Read the value of one field
+HGETALL|Read all fields and values of a hash. Be careful with very big hashes.
+HGETDEL|Read fields and delete them in one step
+HGETEX|Read fields and change how long they may live
+HIMPORT DISCARD|Forget one list of field names that you prepared
+HIMPORT DISCARDALL|Forget all lists of field names that you prepared
+HIMPORT PREPARE|Give a name to a list of fields, so that HIMPORT SET only has to send the values
+HIMPORT SET|Create a hash from values alone. The field names come from HIMPORT PREPARE.
+HINCRBY|Add a whole number to the number in a field
+HINCRBYFLOAT|Add a number with decimals to the number in a field
+HKEYS|List the names of all fields
+HLEN|Count the fields of a hash
+HMGET|Read the values of several fields
+HMSET|Old form of HSET
+HPERSIST|Remove the time limit from fields, so that they no longer expire
+HPEXPIRE|Let single fields disappear after a number of milliseconds
+HPEXPIREAT|Let single fields disappear at a fixed time, given in milliseconds since 1970
+HPEXPIRETIME|Show when fields will disappear, in milliseconds since 1970
+HPTTL|Show how many milliseconds fields still have to live
+HRANDFIELD|Return random fields
+HSCAN|Go through all fields and values in small steps
+HSET|Save one or more fields with their values. The hash is created if needed.
+HSETEX|Save fields and set how long they may live
+HSETNX|Save a field only if it doesn't exist yet
+HSTRLEN|Show how long the value of a field is, in bytes
+HTTL|Show how many seconds fields still have to live
+HVALS|List the values of all fields, without the names
+JSON.ARRAPPEND|Add values to the end of an array
+JSON.ARRINDEX|Find the position of a value in an array
+JSON.ARRINSERT|Put values into an array at a position
+JSON.ARRLEN|Count the values in an array
+JSON.ARRPOP|Remove a value from an array and return it
+JSON.ARRTRIM|Keep only the values between two positions of an array
+JSON.CLEAR|Empty arrays and objects, and set numbers to 0
+JSON.DEBUG|Show how much memory a value uses, and other details
+JSON.DEL|Delete a part of a document, or the whole document
+JSON.FORGET|Another name for JSON.DEL
+JSON.GET|Read a document, or only some parts of it
+JSON.MERGE|Change several parts of a document at once, by merging another document into it
+JSON.MGET|Read the same part of several documents
+JSON.MSET|Save values in several documents with one command
+JSON.NUMINCRBY|Add to a number inside a document
+JSON.NUMMULTBY|Multiply a number inside a document
+JSON.NUMPOWBY|Raise a number inside a document to a power
+JSON.OBJKEYS|List the names in an object
+JSON.OBJLEN|Count the names in an object
+JSON.RESP|Show a document in the types of the Redis protocol
+JSON.SET|Save a document, or change one part of it
+JSON.STRAPPEND|Add text to the end of a string in a document
+JSON.STRLEN|Show the length of a string in a document
+JSON.TOGGLE|Turn true into false, or false into true
+JSON.TYPE|Show the type of a part of a document
+PFADD|Add items that you want to count without repeats
+PFCOUNT|Estimate how many different items were added. The typical error is 0.81%.
+PFDEBUG|Used inside Redis: look inside a HyperLogLog
+PFMERGE|Combine several HyperLogLogs into one
+PFSELFTEST|Used inside Redis: test the HyperLogLog code
+PSUBSCRIBE|Listen to all channels whose names match a pattern, such as news.*
+PUBLISH|Send a message to everybody who listens to a channel now
+PUBSUB CHANNELS|List the channels that somebody listens to
+PUBSUB NUMPAT|Count the patterns that clients listen to
+PUBSUB NUMSUB|Count who listens to some channels
+PUBSUB SHARDCHANNELS|List the shard channels that somebody listens to
+PUBSUB SHARDNUMSUB|Count who listens to some shard channels
+PUNSUBSCRIBE|Stop listening to patterns
+SPUBLISH|Send a message to a shard channel, which stays in one part of a cluster
+SSUBSCRIBE|Listen to shard channels
+SUBSCRIBE|Listen to channels and get their messages from now on
+SUNSUBSCRIBE|Stop listening to shard channels
+UNSUBSCRIBE|Stop listening to channels
+SADD|Add members to a set. Members that are already there are ignored.
+SADDEX|Add members and set how long they may live
+SCARD|Count the members of a set
+SDIFF|List the members of the first set that aren't in the others
+SDIFFCARD|Count the members of the first set that aren't in the others
+SDIFFSTORE|Like SDIFF, but it stores the result under a new key
+SEXPIRE|Let single members disappear after a number of seconds
+SEXPIREAT|Let single members disappear at a fixed time, given in seconds since 1970
+SEXPIRETIME|Show when members will disappear, in seconds since 1970
+SINTER|List the members that are in all of these sets
+SINTERCARD|Count the members that are in all of these sets. LIMIT stops the count early.
+SINTERSTORE|Like SINTER, but it stores the result under a new key
+SISMEMBER|Check whether a value is in the set. 1 means yes, 0 means no.
+SMEMBERS|Read all members of a set. Be careful with very big sets.
+SMISMEMBER|Check for several values whether they are in the set
+SMOVE|Move a member from one set to another
+SPERSIST|Remove the time limit from members, so that they no longer expire
+SPEXPIRE|Let single members disappear after a number of milliseconds
+SPEXPIREAT|Let single members disappear at a fixed time, given in milliseconds since 1970
+SPEXPIRETIME|Show when members will disappear, in milliseconds since 1970
+SPOP|Take random members out of a set and return them
+SPTTL|Show how many milliseconds members still have to live
+SRANDMEMBER|Return random members without removing them
+SREM|Remove members from a set
+SSCAN|Go through all members in small steps
+STTL|Show how many seconds members still have to live
+SUNION|List the members of all these sets together, without repeats
+SUNIONCARD|Count the different members of all these sets together
+SUNIONSTORE|Like SUNION, but it stores the result under a new key
+TDIGEST.ADD|Add measured values
+TDIGEST.BYRANK|Estimate which value is at a position, counted from the smallest
+TDIGEST.BYREVRANK|Estimate which value is at a position, counted from the largest
+TDIGEST.CDF|Estimate which share of the values is below a number. Equal values count half
+TDIGEST.CREATE|Create an empty sketch
+TDIGEST.INFO|Show the size and the settings of a sketch
+TDIGEST.MAX|Show the largest value
+TDIGEST.MERGE|Combine several sketches into one
+TDIGEST.MIN|Show the smallest value
+TDIGEST.QUANTILE|Estimate percentiles. 0.99 asks for the value that 99% of the values don't exceed.
+TDIGEST.RANK|Estimate how many values are smaller than a number
+TDIGEST.RESET|Empty a sketch
+TDIGEST.REVRANK|Estimate how many values are larger than a number
+TDIGEST.TRIMMED_MEAN|Calculate the average without the smallest and largest values
+TOPK.ADD|Count items, and see which items are no longer in the top list
+TOPK.COUNT|Old way to estimate the count of an item
+TOPK.INCRBY|Raise the counts of items by a number
+TOPK.INFO|Show the size of the top list and its settings
+TOPK.LIST|Show the items that are in the top list now
+TOPK.QUERY|Check whether items are in the top list
+TOPK.RESERVE|Create a top list and choose how many items it holds
+TS.ADD|Add a measurement. The series is created if needed.
+TS.ALTER|Change the settings of a series, for example how long it keeps data
+TS.CREATE|Create a series for measurements over time
+TS.CREATERULE|Fill a second series automatically with summaries, such as averages per hour
+TS.DECRBY|Add a measurement that is lower than the last one by a number
+TS.DEL|Delete the measurements between two times
+TS.DELETERULE|Remove a rule that TS.CREATERULE made
+TS.GET|Read the latest measurement
+TS.INCRBY|Add a measurement that is higher than the last one by a number
+TS.INFO|Show the details of a series: size, labels and rules
+TS.MADD|Add measurements to several series
+TS.MGET|Read the latest measurement of every series with certain labels
+TS.MRANGE|Read the measurements between two times, from every series with certain labels
+TS.MREVRANGE|Like TS.MRANGE, newest first
+TS.NRANGE|Read several series that you name, side by side
+TS.NREVRANGE|Like TS.NRANGE, newest first
+TS.QUERYINDEX|List the series that have certain labels
+TS.QUERYLABELS|List the names of labels, or the values of one label
+TS.RANGE|Read the measurements between two times, or a summary such as one average per hour
+TS.READ|Read new measurements. With BLOCK it waits if there are not enough
+TS.REVRANGE|Like TS.RANGE, newest first
+VADD|Add an element with its vector, which is a list of numbers
+VCARD|Count the elements
+VDIM|Show how many numbers each vector has
+VEMB|Read the vector of an element. It can be slightly different from what you saved.
+VGETATTR|Read the extra facts (attributes) saved with an element
+VINFO|Show the size of a vector set and how it is stored
+VISMEMBER|Check whether an element exists
+VLINKS|Show which other elements an element is linked to
+VRANDMEMBER|Return random elements
+VRANGE|List elements in alphabetical order
+VREM|Remove an element
+VSETATTR|Save extra facts (attributes) with an element
+VSIM|Find the elements that are most similar to a vector or to another element
+XACK|Tell the group that messages are done
+XACKDEL|Tell the group that messages are done, and delete them
+XADD|Add an entry to the end of a stream. The stream is created if needed.
+XAUTOCLAIM|Take over messages that another consumer has not finished for a long time
+XCFGSET|Set how long Redis recognises a message that is sent twice
+XCLAIM|Take over certain messages from another consumer
+XDEL|Delete entries
+XDELEX|Delete entries, and choose what happens to them in the consumer groups
+XGROUP CREATE|Create a consumer group, so that several programs can share the work
+XGROUP CREATECONSUMER|Add a consumer to a group
+XGROUP DELCONSUMER|Delete a consumer. First finish or hand over the messages it still holds.
+XGROUP DESTROY|Delete a consumer group
+XGROUP SETID|Choose from which entry a group reads next
+XIDMPRECORD|Used inside Redis: restore what is known about a repeated message
+XINFO CONSUMERS|List the consumers of a group and how many messages they haven't finished
+XINFO GROUPS|List the groups of a stream and how far behind they are
+XINFO STREAM|Show the size of a stream, its first and last entry, and more
+XLEN|Count the entries
+XNACK|Give messages back to the group, so that another consumer gets them at once
+XPENDING|Show the messages that were given to a consumer but are not done yet
+XRANGE|Read the entries between two IDs, oldest first. - and + mean the start and the end.
+XREAD|Read new entries of one or more streams. With BLOCK it waits if there are none
+XREADGROUP|Read entries as a member of a group. Each new entry goes to one consumer.
+XREVRANGE|Read the entries between two IDs, newest first
+XSETID|Used inside Redis: set the last ID of a stream
+XTRIM|Delete the oldest entries, so that the stream doesn't grow too long

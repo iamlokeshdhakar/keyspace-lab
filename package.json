@@ -1,0 +1,43 @@
+{
+  "name": "keyspace-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A hands-on laboratory for Redis internals and system design",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "content": "node scripts/build-content.mjs",
+    "open": "node scripts/open.mjs",
+    "dev": "npm run content && next dev",
+    "build": "npm run content && next build",
+    "start": "next start",
+    "typecheck": "npm run content && next typegen && tsc --noEmit",
+    "lint": "eslint .",
+    "test": "npm run content && vitest run",
+    "verify:redis": "node scripts/verify-redis.mjs",
+    "verify:ext": "node scripts/verify-ext.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.3",
+    "jsdom": "^31.3.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,77 @@
+/* The map of a server: who asks, who works, where data rests. */
+.server-map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.server-map .part { border-top-width: 4px; min-height: 78px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
+.server-map .part.from { background: var(--panel); border-color: var(--accent); }
+.server-map .part.to { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+@media (max-width: 560px) { .server-map { grid-template-columns: repeat(2, minmax(0, 1fr)); } .server-map .part { grid-area: auto !important; padding: 11px 12px; overflow-wrap: anywhere; } }
+
+/* The checks before a command, one line for each. */
+.gates { list-style: none; margin: 0; padding: 0; }
+.gates li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 14px; align-items: start; margin: 0; padding: 10px 0; border-top: 1px solid var(--line); }
+.gates .tag { justify-self: start; }
+.gates li.off { color: var(--ink-3); }
+.switches { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 24px; }
+.switches legend { padding: 0; font-size: 14px; color: var(--ink-2); }
+.presets button[aria-pressed="true"] { background: var(--active); border-color: var(--active); color: var(--active-ink); }
+
+/* The journey of a command: your program, the network and Redis, each with its stages. */
+.journey { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr) minmax(0, 2.4fr); gap: 12px; }
+.journey > div { border-top: 4px solid var(--line-strong); background: var(--panel); border-radius: 0 0 var(--r-tile) var(--r-tile); padding: 12px; }
+.journey > .to { border-color: var(--accent); }
+.journey h4 { margin: 0 0 10px; font-size: 14px; }
+.journey .stages { display: grid; gap: 8px; }
+.journey > .to .stages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.journey button { box-sizing: border-box; width: 100%; min-height: 58px; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: var(--r-tile); background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.3; text-align: left; cursor: pointer; }
+.journey button small { display: block; font-size: 12px; color: inherit; opacity: 0.8; }
+.journey button:hover { border-color: var(--ink); }
+.journey button.past { border-color: var(--accent); }
+.journey button.refused { border-style: dashed; border-color: var(--fail); }
+.journey button[aria-current="step"] { background: var(--active); border-color: var(--active); color: var(--active-ink); }
+/* A string after each command: the text, and the room behind it. */
+.growth { list-style: none; margin: 0; padding: 0; font-size: 14px; max-height: 300px; overflow-y: auto; scrollbar-width: thin; }
+.growth li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 1.5fr); gap: 4px 14px; align-items: center; margin: 0; padding: 7px 0; border-top: 1px solid var(--line); }
+.growth .mono { font-size: 13px; overflow-wrap: anywhere; }
+.growth .t { display: flex; height: 14px; }
+.growth .t i { height: 100%; background: var(--memory); box-sizing: border-box; }
+.growth .t .spare { background: none; border: 1px solid var(--memory); border-left: 0; }
+
+/* A list from outside: values with their positions from both ends. */
+.positions { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 4px; }
+.positions li { margin: 0; display: grid; gap: 3px; justify-items: center; min-width: 52px; }
+.positions b { width: 100%; text-align: center; font: 500 14px/1.4 var(--font-mono); padding: 7px 10px; background: var(--memory-soft); color: var(--on-fill); border: 2px solid var(--memory-soft); overflow-wrap: anywhere; }
+.positions .lit b { border-color: var(--accent); background: var(--server-soft); }
+.positions small { font-size: 12px; line-height: 1.3; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.positions .more { align-self: center; padding: 0 8px; font-size: 13px; color: var(--ink-2); }
+
+/* The way through a chain of nodes to one of them. */
+.chain { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--ink-2); }
+.chain-t { position: relative; flex: 1; height: 22px; background: repeating-linear-gradient(90deg, var(--panel-2) 0 10px, var(--bg) 10px 12px); }
+.chain-t i { position: absolute; top: 0; bottom: 0; background: var(--server); opacity: 0.55; }
+.chain-t b { position: absolute; top: -5px; bottom: -5px; width: 5px; margin-left: -2px; background: var(--accent); outline: 2px solid var(--bg); }
+
+/* One division, line by line, and the memory of each way to store many counters. */
+.divide { list-style: none; margin: 0; padding: 0; display: grid; }
+.divide li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.divide span { flex: 1; min-width: 0; } .divide b { font: 600 15px var(--font-mono); color: var(--accent); white-space: nowrap; }
+.packs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.packs li { display: grid; grid-template-columns: minmax(120px, 170px) minmax(40px, 1fr) minmax(76px, auto); gap: 12px; align-items: center; font-size: 14px; color: var(--ink-2); }
+.packs li > span:last-child { text-align: right; font-family: var(--font-mono); }
+.packs .track { background: var(--panel-2); }
+.packs i { display: block; height: 14px; min-width: 2px; background: var(--ink-3); }
+.packs li.on { color: var(--ink); font-weight: 600; } .packs li.on i { background: var(--server); }
+
+/* Binary search: what is left of the row at each look. The table of combined sets marks its answer. */
+.looks { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; font-size: 14px; }
+.looks li { display: grid; grid-template-columns: 54px minmax(60px, 1fr) minmax(0, 1.2fr); gap: 12px; align-items: center; color: var(--ink-2); }
+.looks strong { font-family: var(--font-mono); color: var(--ink); }
+.looks .track { position: relative; height: 16px; background: var(--panel-2); }
+.looks i { position: absolute; top: 0; bottom: 0; min-width: 3px; background: var(--ink-3); opacity: 0.6; }
+.looks b { position: absolute; top: -3px; bottom: -3px; width: 4px; margin-left: -2px; background: var(--accent); }
+.looks li.on { color: var(--ink); font-weight: 600; }
+.mix tr.on td { background: var(--memory-soft); color: var(--on-fill); }
+.mix th:first-child, .mix td:first-child { padding-left: 10px; }
+.mix tr.on .muted { color: inherit; }
+
+@media (max-width: 767px) { .looks li { grid-template-columns: 54px minmax(0, 1fr); } .looks li > span:last-child { grid-column: 2; } }
+@media (max-width: 767px) { .growth li { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 767px) { .journey { grid-template-columns: minmax(0, 1fr); } .journey > .to .stages, .journey .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gates li { grid-template-columns: minmax(0, 1fr); } }

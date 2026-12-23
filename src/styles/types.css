@@ -1,0 +1,11 @@
+/* Extra styles for the types labs. */
+.st-node { display: grid; gap: 10px; overflow-x: auto; }
+.st-row .cap { margin-bottom: 3px; font-family: var(--font-mono); }
+.st-row.dead .lp > div { background: none; color: var(--ink-3); box-shadow: inset 0 0 0 1px var(--line-strong); text-decoration: line-through; }
+.st-row.dead .cap { color: var(--fail); }
+.geo-map { border: 1px solid var(--line); overflow: hidden; }
+/* Names on the map: full ink with a rim of the page colour. On a phone the map is small, so the boxes go without names and the legend explains them. */
+.geo-map text { font-size: 14px; font-weight: 600; fill: var(--ink); stroke: var(--bg); stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; }
+@media (max-width: 560px) { .geo-map text { font-size: 22px; } .geo-map text.area { display: none; } }
+.seg-named .cap { margin-bottom: 6px; }
+.row.end > .seg-named { flex: 0 1 auto; }

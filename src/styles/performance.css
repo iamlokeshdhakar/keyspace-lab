@@ -1,0 +1,12 @@
+/* Extra styles for the performance labs. */
+/* Waiting answers over time, as small bars. */
+.mini-wave { height: 90px; display: flex; align-items: flex-end; gap: 1px; border-bottom: 1px solid var(--ink); }
+.mini-wave i { flex: 1; max-width: 14px; background: var(--memory); min-width: 1px; }
+.mini-wave i.over { background: var(--fail); }
+/* Trips between client and server. */
+.rt { display: grid; gap: 4px; }
+.rt-row { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 8px; align-items: center; font-size: 14px; }
+.rt-row .lane { position: relative; height: 20px; background: var(--panel); }
+.rt-row .lane i { position: absolute; top: 4px; bottom: 4px; }
+.rt-row .lane i.net { background: var(--network); }
+.rt-row .lane i.srv { background: var(--server); min-width: 2px; top: 0; bottom: 0; }

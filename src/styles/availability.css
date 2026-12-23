@@ -1,0 +1,28 @@
+/* Extra styles for the availability labs. */
+.av-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+.av-box { display: grid; gap: 10px; align-content: start; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-card); }
+.av-box.cut { border: 2px dashed var(--fail); }
+.av-box h4, .av-box p { margin: 0; }
+.av-box .node { min-width: 0; }
+.av-scroll { overflow-x: auto; }
+.av-know { border-collapse: separate; border-spacing: 3px; font: 600 13px/1 var(--font-mono); }
+.av-know th { font: 600 13px/1 var(--font-display); color: var(--ink-2); padding: 4px 6px; text-align: center; }
+.av-know td { min-width: 30px; height: 30px; text-align: center; border-radius: 4px; background: var(--panel); color: var(--ink-2); }
+.av-know td.k { background: var(--server-soft); color: var(--on-fill); }
+.av-know td.p { background: var(--memory-soft); color: var(--on-fill); }
+.av-know td.f { background: var(--fail-soft); color: var(--on-fill); }
+.av-know td.n { outline: 2px solid var(--accent); }
+.av-bars .t i.over { background: var(--fail); }
+/* On a phone, two servers stand side by side in each computer or room, so that the buttons for the time stay near. */
+@media (max-width: 560px) {
+  .av-boxes { gap: 10px; }
+  .av-box { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; }
+  .av-box > * { flex: 1 1 100%; }
+  .av-box > .node { flex: 1 1 calc(50% - 4px); max-width: calc(50% - 4px); padding: 8px; }
+  .av-box .node header { gap: 2px 6px; margin-bottom: 4px; }
+  .av-box .node header b { font-size: 16px; }
+  .av-box .node dl { gap: 1px 6px; margin-bottom: 6px; font-size: 12.5px; }
+  .av-box .node dd { font-size: 12.5px; }
+  .av-box .node .row { gap: 6px; }
+  .av-box .node .btn { padding: 4px 8px; font-size: 13.5px; flex: 1 1 auto; }
+}

@@ -1,0 +1,10 @@
+/* Extra styles for the storage labs. */
+.heap .pg i.next { background: var(--accent); }
+.heap .pg.cur { outline: 3px solid var(--ink); outline-offset: 1px; }
+.lab td.is-bad { color: var(--fail); font-weight: 600; }
+.scroll.fits table { min-width: 0; }
+.lab td.nowrap { white-space: nowrap; }
+.lab td.hexes { width: 42%; overflow-wrap: anywhere; word-spacing: 0.1em; }
+.log-file { margin: 0; padding: 12px 14px; background: var(--panel); font: 14px/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.log-file .is-bad { color: var(--fail); font-weight: 600; }
+.lab td.is-good { color: var(--persist); font-weight: 600; }

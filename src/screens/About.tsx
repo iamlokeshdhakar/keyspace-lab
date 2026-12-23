@@ -1,0 +1,98 @@
+import Link from "next/link";
+import { LabelRow, PageHead, Title } from "@/components/brand";
+import { CHALLENGES } from "@/data/challenges";
+import { LABS } from "@/data/labs";
+import { LEVELS, READY_LESSONS } from "@/data/curriculum";
+import { BASELINE } from "@/engine/redis";
+
+export function AboutScreen() {
+  const planned = LEVELS.flatMap((l) => l.modules).filter((m) => !m.lessons.some((x) => x.id));
+  return (
+    <div className="wrap prose" style={{ maxWidth: 860 }}>
+      <PageHead label="10 / About" right="Free, no sign-up" title="About this site">
+        Keyspace Lab is a free course about Redis, a very fast database that keeps its data in memory.
+      </PageHead>
+      <section className="section">
+        <LabelRow left="01 / What it is" />
+        <h2>
+          <Title text="What you can do here" />
+        </h2>
+        <p>
+          You can read {READY_LESSONS.length} short lessons, try {LABS.length} labs, solve {CHALLENGES.length} small exercises, look up every Redis command and design one real system. The course is for everybody who wants to understand Redis: students, developers and people who run it at work. For the first lessons you only need to know a little programming.
+        </p>
+        <p>
+          The name comes from Redis. A <Link href="/glossary">keyspace</Link> is all the data in one Redis database: every key and its value.
+        </p>
+      </section>
+      <section className="section">
+        <LabelRow left="02 / Is it real Redis?" />
+        <h2>
+          <Title text="The Redis on this site is a copy" />
+        </h2>
+        <p>
+          When you type a command here, no real Redis server answers. A small copy of Redis, written for this site, runs in your browser. That is why nothing can break and nothing has to be installed.
+        </p>
+        <p>
+          We compared the copy with a real Redis server, version 7.0.15. Both got the same commands, chosen at random: more than 150,000 for the basic data types and 480,000 for the others. All answers were the same.
+        </p>
+        <p>
+          The lessons describe a newer version, Redis {BASELINE}. What is new since version 7.0 was read in the source code of {BASELINE}. We did not test all of these newer parts on a real server. If your work depends on such a detail, please test it on your own server.
+        </p>
+      </section>
+      <section className="section">
+        <LabelRow left="03 / How the facts were checked" />
+        <h2>
+          <Title text="Where the facts come from" />
+        </h2>
+        <p>
+          The facts come from the source code of Redis {BASELINE} and from the official docs. At the end of each lesson you find links to both, so that you can check them yourself. If an older version behaves differently, the lesson says so.
+        </p>
+        <p>The times in the labs are examples that you can change. No number on this site is a speed test of a real server.</p>
+      </section>
+      <section className="section">
+        <LabelRow left="04 / What is simplified" />
+        <h2>
+          <Title text="What each lab leaves out" />
+        </h2>
+        <p>A lab shows the important part and leaves out the rest. This list is for people who want to know exactly what is missing.</p>
+        <details className="reveal">
+          <summary>Show the list of all {LABS.length} labs</summary>
+          <div className="scroll" tabIndex={0} role="group" aria-label="Table: what each lab leaves out">
+            <table>
+              <thead>
+                <tr>
+                  <th>Lab</th>
+                  <th>What is simplified</th>
+                </tr>
+              </thead>
+              <tbody>
+                {LABS.map((l) => (
+                  <tr key={l.id}>
+                    <td>
+                      <Link href={`/labs/${l.id}`}>{l.title}</Link>
+                    </td>
+                    <td>{l.limits}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      <section className="section">
+        <LabelRow left="05 / Not ready yet" />
+        <h2>
+          <Title text="What is still planned" />
+        </h2>
+        <p>These topics have no lessons yet: {planned.map((m) => m.title).join(", ")}.</p>
+      </section>
+      <section className="section">
+        <LabelRow left="06 / Your data" />
+        <h2>
+          <Title text="What the site knows about you" />
+        </h2>
+        <p>The people who run this site learn nothing about you. There is no account and there are no cookies. Your progress and your choice of light or dark are saved only in your browser, and what you type is not sent to a server.</p>
+      </section>
+    </div>
+  );
+}

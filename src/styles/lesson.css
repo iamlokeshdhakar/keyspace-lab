@@ -1,0 +1,132 @@
+/* A lesson is walked, not scrolled: one step fills the screen, with a bar on top and the way on at the bottom. */
+.lesson-bar { position: fixed; z-index: 30; top: 12px; left: 0; right: 0; margin: 0 auto; width: min(1180px, 100% - 30px); min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 3px 18px 3px 22px; border-radius: 999px; background: var(--raised); box-shadow: var(--shadow-nav); font-size: 14px; }
+.lesson-bar .logo { font-size: 22px; }
+.bar-btn { min-height: 44px; padding: 4px 14px; border: 1px solid transparent; border-radius: 999px; background: none; cursor: pointer; white-space: nowrap; }
+.bar-btn.framed { border-color: var(--line-strong); min-height: 40px; }
+.bar-btn:hover { background: var(--panel); }
+.segs { flex: 1; display: flex; gap: 4px; align-items: center; min-height: 12px; }
+.segs span { flex: 1; height: 4px; background: var(--line); }
+.segs .past { background: var(--ink); }
+.segs .now { background: var(--accent); }
+.segs .tall { height: 12px; }
+
+.lstep { min-height: 100vh; min-height: 100dvh; padding: 92px var(--gutter) 108px; }
+.lstep > * { max-width: 1080px; margin-inline: auto; }
+html.js .player:not(.all) > .lstep:not(.on) { display: none; }
+.player.all > .lstep { min-height: 0; padding-block: 34px; scroll-margin-top: 50px; }
+.player.all > .lstep.is-start { padding-top: 92px; }
+.player.all > .lstep:last-of-type { padding-bottom: 120px; }
+html:not(.js) .dock, html:not(.js) .bar-btn, html:not(.js) .segs, html:not(.js) .read-as, html:not(.js) .tasks-nav { display: none; }
+[data-head] { outline: none; }
+.lstep .label-row { margin-bottom: 16px; }
+.step-title { font-size: clamp(26px, 2.5vw, 36px); line-height: 1.1; letter-spacing: -0.05em; max-width: 26ch; }
+.step-title.again { font-size: clamp(22px, 1.9vw, 27px); line-height: 1.16; letter-spacing: -0.04em; }
+
+/* The first step */
+.start h1 { font-size: clamp(32px, 3.6vw, 48px); max-width: 22ch; }
+.start .lead { margin: 16px 0 14px; max-width: 62ch; font-size: 18px; line-height: 1.6; }
+.read-as { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.read-as .btn[aria-pressed="true"] { background: var(--active); border-color: var(--active); color: var(--active-ink); }
+.facts-line { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 18px; font-size: 14px; color: var(--ink-2); align-items: center; }
+.textlink { border: 0; background: none; padding: 6px 0; cursor: pointer; color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+.textlink:hover { color: var(--accent); }
+.start-foot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 16px; }
+.start-foot ul { margin: 12px 0 0; }
+.meet { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.meet li { margin: 0; }
+.meet li:has([aria-expanded="true"]) { flex-basis: 100%; }
+.meet .word { min-height: 32px; }
+
+/* Reading: text, and at most one thing beside it */
+.beat { margin-top: 20px; }
+.lstep .prose { font-size: 17px; line-height: 1.62; }
+.say > :is(p, ul, ol) { max-width: 68ch; }
+.say > .codebox { max-width: 760px; margin: 0 0 1.2em; }
+.say > :last-child, .show > :last-child { margin-bottom: 0; }
+.beat > * + * { margin-top: 1.2em; }
+@media (min-width: 1000px) {
+  .beside .beat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr; gap: 0 44px; }
+  .beside .say { grid-column: 1; }
+  .beside .show { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+  .beside .beat > .show:first-child + .more { grid-row: 1; margin-top: 0; }
+}
+
+/* A lab: what to do in one line, then the lab itself */
+.hands .lead { margin-top: 12px; }
+.hands .lead p { max-width: 90ch; margin-bottom: 10px; }
+.tasks { display: flex; gap: 10px 24px; align-items: center; justify-content: space-between; margin: 12px 0 14px; padding: 10px 14px 10px 18px; border-radius: var(--r-tile); background: var(--panel); font-size: 16px; line-height: 1.5; }
+.tasks ol { margin: 0; padding-left: 1.4em; flex: 1; max-width: 84ch; }
+.tasks li { margin: 0; }
+html.js .player:not(.all) .tasks li:not(.on) { display: none; }
+.player.all .tasks { display: block; }
+.player.all .tasks li { margin: 0.35em 0; }
+.player.all .tasks-nav { display: none; }
+.tasks-nav { display: flex; align-items: center; gap: 10px; font-size: 14px; white-space: nowrap; color: var(--ink-2); }
+.player:not(.all) .hands .lead ~ .lab .lab-lead { display: none; }
+.lstep .lab-head { padding-block: 8px; }
+.lstep .chal { margin-top: 20px; }
+@media (min-width: 1000px) {
+  .player .lab-split > * { position: sticky; top: 78px; align-self: start; }
+}
+@media (min-width: 1000px) and (min-height: 760px) {
+  .player:not(.all) .tasks { position: sticky; z-index: 5; top: 72px; }
+  .player:not(.all) .lab-split > * { top: 150px; }
+}
+
+/* Questions and the last step */
+.asking { max-width: 760px !important; }
+.asking .quiz { margin-top: 20px; }
+.ending-cols { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px 56px; margin-top: 20px; }
+.score { margin: 10px 0 16px; font: 700 26px/1.2 var(--font-display); letter-spacing: -0.04em; }
+@media (max-width: 767px) { .ending-cols, .start-foot { grid-template-columns: minmax(0, 1fr); } }
+
+/* The dock */
+.dock { position: fixed; z-index: 25; bottom: 14px; left: 0; right: 0; margin: 0 auto; width: min(620px, 100% - 24px); display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px; border-radius: 999px; background: var(--raised); box-shadow: var(--shadow-object); }
+.player.all .dock { width: max-content; }
+.dock-mid { flex: 1; min-height: 46px; padding: 2px 10px; border: 0; border-radius: 999px; background: none; cursor: pointer; display: grid; gap: 1px; text-align: center; }
+.dock-mid:hover { background: var(--panel); }
+.dock-name { font-size: 14px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.round { flex: none; width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 50%; background: none; cursor: pointer; font-size: 18px; line-height: 1; }
+.round:hover:not(:disabled) { background: var(--panel); }
+.round:disabled { opacity: 0.4; cursor: default; }
+
+/* Panels at the side: all steps, all lessons, the sources */
+.sheet { width: min(600px, 100%); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--bg); color: var(--ink); }
+.sheet::backdrop { background: rgb(34 34 31 / 0.5); }
+.sheet-in { min-height: 100%; padding: 20px clamp(20px, 4vw, 36px) 48px; }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
+.sheet h3 { margin: 26px 0 12px; }
+.sheet .refs li { grid-template-columns: minmax(0, 1fr); }
+.sheet .path summary, .sheet .path li a, .sheet .path li span.off { font-size: 16px; min-height: 44px; align-items: center; }
+.sheet .path .dot { margin-top: 0; }
+.step-list { list-style: none; padding: 0; margin: 0 0 20px; border-bottom: 1px solid var(--line); }
+.step-list li { margin: 0; border-top: 1px solid var(--line); }
+.step-list button { width: 100%; min-height: 50px; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px; border: 0; background: none; text-align: left; cursor: pointer; line-height: 1.4; }
+.step-list button:hover { background: var(--panel); }
+.step-list [aria-current] { font-weight: 600; box-shadow: inset 3px 0 0 var(--accent); }
+.step-list small { display: block; font-size: 13px; font-weight: 400; color: var(--ink-3); }
+.step-list .n { color: var(--ink-3); font-size: 13px; }
+
+@media (max-width: 767px) {
+  .lesson-bar { top: 0; width: 100%; min-height: 54px; gap: 2px; padding: 2px 14px 5px; border-radius: 0; justify-content: space-between; }
+  .lesson-bar .logo { display: none; }
+  .bar-btn { padding: 4px 10px; }
+  .segs { position: absolute; left: 0; right: 0; bottom: 0; gap: 2px; min-height: 4px; }
+  .segs .tall { height: 4px; }
+  .lstep { padding-top: 74px; padding-bottom: 98px; }
+  .lstep .label-row { margin-bottom: 10px; }
+  .tasks { flex-wrap: wrap; }
+  .tasks-nav { width: 100%; justify-content: space-between; }
+  .hands .lab { margin-inline: calc(12px - var(--gutter)); }
+  .lstep .lab-body { padding: 14px; gap: 14px; }
+}
+@media (max-width: 420px) {
+  .lesson-bar { gap: 0; padding-inline: 10px 12px; }
+  .bar-btn { padding-inline: 6px; }
+}
+@media (max-width: 350px) { .lesson-bar { font-size: 13px; } .bar-btn { padding-inline: 4px; } .lesson-bar .menu-btn { width: 44px; } }
+@media print {
+  .lesson-bar, .dock, .sheet, .tasks-nav { display: none !important; }
+  html.js .player > .lstep { display: block !important; min-height: 0; padding-block: 16px; }
+  html.js .player .tasks li { display: list-item !important; }
+}

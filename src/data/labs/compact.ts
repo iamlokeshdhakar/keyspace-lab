@@ -1,0 +1,5 @@
+import type { LabMeta } from "./meta";
+
+export const COMPACT: LabMeta[] = [
+  { id: "zset-tree", variants: [["tree", "Blocks and numbers"], ["compare", "Beside the skip list"]], title: "Inside a B+ tree", module: 8, mode: "Exact calculation", blurb: "Add members until a block is full, find a position, and compare the tree with a skip list.", goal: "Shows how Redis 8.12 keeps a large sorted set in a few blocks of memory, and how it counts positions in them.", start: { tree: "Press Find the position (ZRANK) for fay, and follow the marked blocks. Then press Add (ZADD) and watch a full leaf split.", compare: "Read the table: how many blocks does Redis read to get 100 members? Then move Members that you read in one range to 1." }, limits: "The picture of the tree starts with leaves for only 4 members, so that you see splits soon. In Redis, and in the comparison, it is up to 96 members and at most 4 KB. The bytes for each member are about right, not exact. The number of blocks says how often Redis has to go to another place in memory. It is not a measured time." },
+];

@@ -1,0 +1,131 @@
+[
+ {"title":"Startup and the loop","about":"How Redis starts, and the loop in which it then waits for work and does it.","lessons":["src-init","src-ae","event-loop-basics","file-and-time-events"],"items":[
+  {"file":"server.c","symbol":"main","what":"The start of the program: reads the settings, opens the network port, loads the data and starts the loop"},
+  {"file":"server.c","symbol":"initServerConfig","what":"Gives every setting its default value and prepares the table of commands"},
+  {"file":"server.c","symbol":"initServer","what":"Creates the empty databases and the timer for regular jobs"},
+  {"file":"server.h","symbol":"redisServer","what":"One big struct that holds the whole state of the server"},
+  {"file":"server.c","symbol":"loadDataFromDisk","what":"Reads the saved data (append-only file or snapshot) when the server starts"},
+  {"file":"ae.c","symbol":"aeMain","what":"The endless loop"},
+  {"file":"ae.c","symbol":"aeProcessEvents","what":"One turn of the loop: wait, deal with the network, then run the timers that are due"},
+  {"file":"server.c","symbol":"serverCron","what":"Does the regular jobs, by default 10 times a second"},
+  {"file":"server.c","symbol":"beforeSleep","what":"Runs before the loop waits again: writes the append-only file, sends replies and deletes some expired keys"}
+ ]},
+ {"title":"Command path","about":"What happens to your command between the network and the answer.","lessons":["src-call","command-journey","check-a-command","run-and-reply","resp-wire-format"],"items":[
+  {"file":"networking.c","symbol":"readQueryFromClient","what":"Reads the bytes that a client has sent"},
+  {"file":"networking.c","symbol":"processInputBuffer","what":"Turns these bytes into a command and its arguments"},
+  {"file":"server.h","symbol":"redisCommand","what":"The description of one command: its function, its number of arguments and its counters"},
+  {"file":"server.c","symbol":"populateCommandTable","what":"Fills the table of commands when the server starts"},
+  {"file":"server.c","symbol":"processCommand","what":"Finds the command and makes every check that can refuse it"},
+  {"file":"server.c","symbol":"call","what":"Runs the command, measures its time and passes the change on"},
+  {"file":"server.c","symbol":"propagatePendingCommands","what":"Sends the changes to the replicas and the append-only file. Several changes go together as one transaction."},
+  {"file":"networking.c","symbol":"addReply","what":"Puts the answer into the client's output buffer"},
+  {"file":"networking.c","symbol":"writeToClient","what":"Sends the output buffer over the network"},
+  {"file":"iothread.c","symbol":"IOThreadMain","what":"The loop of an extra thread that helps with the network"}
+ ]},
+ {"title":"Objects and strings","about":"How Redis stores a value together with some facts about it, and how it stores a text.","lessons":["src-objects","strings-sds","strings-encodings","memory-key-cost"],"items":[
+  {"file":"object.h","symbol":"redisObject","what":"The 16 bytes that describe a value: its type, its encoding, its last use and where the data is"},
+  {"file":"object.c","symbol":"kvobjSet","what":"Puts a key and its value together, in one block of memory if they are small"},
+  {"file":"object.c","symbol":"kvobjSetExpire","what":"Adds a time to live to a key. Sometimes the key has to move to a bigger block for that."},
+  {"file":"object.c","symbol":"tryObjectEncodingEx","what":"Looks for the smallest form for a string: first as a whole number, then as a short text"},
+  {"file":"sds.h","symbol":"sdshdr8","what":"The header for short strings, up to 252 bytes: it holds the length and the size of the space for the text"},
+  {"file":"sds.c","symbol":"_sdsMakeRoomFor","what":"Makes room when a string grows: it doubles the space, or adds 1 MB if the string is already that big"}
+ ]},
+ {"title":"Tables of keys","about":"The hash table that finds a value by its key.","lessons":["src-dict","hashes-table","hashes-rehash"],"items":[
+  {"file":"dict.h","symbol":"dict","what":"A hash table. It has two tables, so that it can move to a bigger one step by step."},
+  {"file":"dict.c","symbol":"dictRehash","what":"Moves a few keys from the old table to the new one"},
+  {"file":"dict.c","symbol":"dictExpandIfNeeded","what":"Decides when a table has to grow"},
+  {"file":"dict.c","symbol":"dictScan","what":"Goes through a table in small steps, even if the table changes its size in between"},
+  {"file":"kvstore.c","symbol":"_kvstore","what":"The group of tables that holds all keys. In a cluster there is one table for each slot."},
+  {"file":"kvstore.c","symbol":"kvstoreScan","what":"Goes through all these tables, and remembers in the cursor which one is next"},
+  {"file":"server.c","symbol":"updateDictResizePolicy","what":"Avoids changing the size of tables while a child process saves, because that would copy a lot of memory"}
+ ]},
+ {"title":"Collections","about":"How lists, hashes, sets and sorted sets are stored in memory.","lessons":["src-listpack","src-zset","lists-quicklist","zset-btree","hashes-compact","sets-encodings"],"items":[
+  {"file":"listpack.c","symbol":"lpInsert","what":"Inserts, replaces or deletes one entry of a listpack"},
+  {"file":"quicklist.h","symbol":"quicklistNode","what":"One block of a long list. The blocks are linked to each other."},
+  {"file":"quicklist.c","symbol":"quicklistPushTail","what":"Adds a value to the last block of a list, or to a new block if that one is full"},
+  {"file":"intset.c","symbol":"intsetAdd","what":"Finds the right place in a sorted row of whole numbers and inserts one"},
+  {"file":"t_hash.c","symbol":"hashTemplateGetByFieldsLp","what":"Finds the field names that several compact hashes share"},
+  {"file":"hash_entry.c","symbol":"hEntryCreate","what":"Creates a hash field and its value, in one block of memory if they are small"},
+  {"file":"zset_btree.c","symbol":"zbtScoreInsertAt","what":"Puts a member into the tree of a big sorted set, and splits a full part in two"},
+  {"file":"zset_btree.c","symbol":"zbtScoreRank","what":"Finds the position of a member by adding up how many members are to its left"},
+  {"file":"t_zset.c","symbol":"zslInsertNode","what":"Links a new member into every level of the skip list that it reaches"},
+  {"file":"t_zset.c","symbol":"zslGetRankByNode","what":"Finds the position of a member by counting the distance to the end of the list"}
+ ]},
+ {"title":"More types","about":"How the other types of values are stored: streams, bitmaps, arrays and more.","lessons":["streams-structure","hyperloglog","arrays","bitmaps","vector-sets"],"items":[
+  {"file":"t_stream.c","symbol":"streamAppendItem","what":"Does the work of XADD: adds an entry to the last block of a stream"},
+  {"file":"rax.c","symbol":"raxFind","what":"Looks up a key in a radix tree, a tree that Redis uses for streams and other lists of names"},
+  {"file":"hyperloglog.c","symbol":"hllCount","what":"Calculates the estimate of a HyperLogLog"},
+  {"file":"bitroar.c","symbol":"bitroarSetBit","what":"Sets one bit in a compressed bitmap"},
+  {"file":"sparsearray.c","symbol":"arSet","what":"Finds or creates the right block of an array and saves the value there"},
+  {"file":"geo.c","symbol":"membersOfAllNeighbors","what":"Finds the places near a point: it searches the square around the point and the eight squares next to it"},
+  {"file":"modules/vector-sets/hnsw.c","symbol":"hnsw_search","what":"Finds the most similar elements by following links from one to the next"}
+ ]},
+ {"title":"Memory, expiry and eviction","about":"How keys disappear: because their time is over, or because the memory is full.","lessons":["src-expire-evict","expiration-lazy-active","eviction-policies","eviction-sampling"],"items":[
+  {"file":"db.c","symbol":"expireIfNeeded","what":"Checks the time to live when somebody uses a key, and treats the key as gone if its time is over"},
+  {"file":"expire.c","symbol":"activeExpireCycle","what":"Looks for expired keys in the background and works harder if it finds many"},
+  {"file":"estore.c","symbol":"estoreAdd","what":"Remembers which hashes and sets have a field or member that will expire, and when the first one does"},
+  {"file":"evict.c","symbol":"performEvictions","what":"Deletes keys until the memory is below the limit again"},
+  {"file":"evict.c","symbol":"evictionPoolPopulate","what":"Looks at a few random keys and remembers the 16 best ones to delete"},
+  {"file":"evict.c","symbol":"LFULogIncr","what":"Counts the use of a key. The higher the counter is, the more rarely it grows."},
+  {"file":"bless.c","symbol":"blessIsNoEvict","what":"Checks whether a key is protected from eviction"},
+  {"file":"lazyfree.c","symbol":"freeObjAsync","what":"Gives a big value to a background thread, which frees the memory"},
+  {"file":"defrag.c","symbol":"activeDefragCycle","what":"Moves values out of memory pages that are almost empty, so that the pages can be given back"}
+ ]},
+ {"title":"Persistence","about":"How Redis saves its data to the disk: with snapshots and with the append-only file.","lessons":["src-persistence","rdb-snapshots","aof-write-path","aof-rewrite"],"items":[
+  {"file":"rdb.c","symbol":"rdbSaveBackground","what":"Does the work of BGSAVE: creates a child process, which saves the data"},
+  {"file":"rdb.c","symbol":"rdbSave","what":"Writes a temporary file, puts it on the disk, and only then gives it the final name"},
+  {"file":"rdb.c","symbol":"rdbSaveRio","what":"Writes the contents of the snapshot file"},
+  {"file":"server.c","symbol":"redisFork","what":"Creates a child process and writes down how long that took"},
+  {"file":"aof.c","symbol":"feedAppendOnlyFile","what":"Adds a changed command to the text that waits for the append-only file"},
+  {"file":"aof.c","symbol":"flushAppendOnlyFile","what":"Writes the waiting text into the file, and puts it on the disk as appendfsync says"},
+  {"file":"aof.c","symbol":"rewriteAppendOnlyFileBackground","what":"Does the work of BGREWRITEAOF: a child process writes a shorter file"},
+  {"file":"aof.c","symbol":"loadAppendOnlyFiles","what":"Loads the first part of the append-only file, then all later changes"}
+ ]},
+ {"title":"Replication","about":"How a primary sends its changes to its replicas.","lessons":["src-replication","replication-basics","replication-psync","replication-fullsync","replication-lag","replication-wait","replication-failover"],"items":[
+  {"file":"replication.c","symbol":"replicationFeedSlaves","what":"Adds each change to the stream for the replicas"},
+  {"file":"server.h","symbol":"replBufBlock","what":"One piece of that stream. All replicas share it, so it is in memory only once."},
+  {"file":"replication.c","symbol":"masterTryPartialResynchronization","what":"Decides whether a replica gets only the missing changes, or a full copy"},
+  {"file":"replication.c","symbol":"syncWithMaster","what":"How a replica connects to its primary and asks for the data"},
+  {"file":"replication.c","symbol":"shiftReplicationId","what":"Gives the history of changes a new ID when a replica becomes the primary"},
+  {"file":"replication.c","symbol":"failoverCommand","what":"Switches to a replica in a planned way, without losing changes"},
+  {"file":"sentinel.c","symbol":"sentinelStartFailoverIfNeeded","what":"Decides whether Sentinel should replace a primary"}
+ ]},
+ {"title":"Cluster","about":"How several servers share the keys, talk to each other and choose a new primary.","lessons":["src-cluster","cluster-redirects","cluster-bus","cluster-election","cluster-slot-migration"],"items":[
+  {"file":"cluster.h","symbol":"keyHashSlot","what":"Calculates the slot of a key from its name, or from the part in { }"},
+  {"file":"cluster.c","symbol":"getNodeByQuery","what":"Decides whether this server answers, or sends the client to another one with MOVED or ASK"},
+  {"file":"cluster_legacy.c","symbol":"clusterCron","what":"Runs ten times a second: sends messages to the other servers and notices who doesn't answer"},
+  {"file":"cluster_legacy.c","symbol":"clusterProcessPacket","what":"Handles every message from another server of the cluster"},
+  {"file":"cluster_legacy.c","symbol":"markNodeAsFailingIfNeeded","what":"Declares a server as failed when most primaries say so"},
+  {"file":"cluster_legacy.c","symbol":"clusterHandleSlaveFailover","what":"A replica asks the primaries for their votes, so that it can replace its primary"},
+  {"file":"cluster_legacy.c","symbol":"clusterSendFailoverAuthIfNeeded","what":"A primary decides whether to give a replica its vote"},
+  {"file":"cluster_legacy.c","symbol":"clusterUpdateSlotsConfigWith","what":"Decides who owns a slot when two servers disagree: the one with the newer version number"},
+  {"file":"cluster_asm.c","symbol":"asmSyncWithSource","what":"Fetches whole slots from another server, step by step"}
+ ]},
+ {"title":"Scripts, transactions and messages","about":"How several commands run together, and how clients get messages.","lessons":["tx-multi","tx-watch","lua-eval","lua-functions","pubsub"],"items":[
+  {"file":"multi.c","symbol":"execCommand","what":"Does the work of EXEC: runs the waiting commands, or refuses them"},
+  {"file":"multi.c","symbol":"touchWatchedKey","what":"Marks the clients that watch a key when that key changes"},
+  {"file":"eval.c","symbol":"luaCreateFunction","what":"Prepares a Lua script once and remembers it"},
+  {"file":"script.c","symbol":"scriptCall","what":"Runs redis.call(): makes the checks, then runs the command"},
+  {"file":"functions.c","symbol":"functionsCreateWithLibraryCtx","what":"Does the work of FUNCTION LOAD: runs the code of a library once, to register its functions"},
+  {"file":"pubsub.c","symbol":"pubsubPublishMessage","what":"Sends one message to everybody who listens"},
+  {"file":"tracking.c","symbol":"trackingInvalidateKey","what":"Tells clients that keep their own copy of a key that it has changed"}
+ ]},
+ {"title":"Modules","about":"How extra code is loaded and adds new commands and types.","lessons":["src-modules","json","search-index"],"items":[
+  {"file":"module.c","symbol":"moduleLoad","what":"Loads a module from a file and starts it"},
+  {"file":"module.c","symbol":"RM_CreateCommand","what":"Adds a command of a module to the table of commands"},
+  {"file":"module.c","symbol":"RedisModuleCommandDispatcher","what":"The function that runs first for every command of a module"},
+  {"file":"module.c","symbol":"RM_Call","what":"Lets a module run a normal Redis command"},
+  {"file":"module.c","symbol":"RM_CreateDataType","what":"Adds a new type of value"},
+  {"file":"module.c","symbol":"RM_BlockClient","what":"Lets a client wait while a thread of the module does the work"}
+ ]},
+ {"title":"Configuration, security and insight","about":"How settings, users and measurements work.","lessons":["ops-config","ops-security","ops-monitoring","perf-slowlog","perf-hotkeys"],"items":[
+  {"file":"config.c","symbol":"configSetCommand","what":"Does the work of CONFIG SET: changes all given settings, or none if one is wrong"},
+  {"file":"config.c","symbol":"rewriteConfig","what":"Writes the current settings into redis.conf and keeps your comments"},
+  {"file":"acl.c","symbol":"ACLSetUser","what":"Applies one rule to a user"},
+  {"file":"acl.c","symbol":"ACLCheckAllUserCommandPerm","what":"Checks whether a user may use this command, these keys and these channels"},
+  {"file":"server.c","symbol":"genRedisInfoString","what":"Creates the text of INFO"},
+  {"file":"slowlog.c","symbol":"slowlogPushEntryIfNeeded","what":"Checks whether a command was slow enough for the slow log"},
+  {"file":"latency.c","symbol":"latencyAddSample","what":"Remembers a long delay and its cause"},
+  {"file":"hotkeys.c","symbol":"hotkeyStatsUpdateCurrentCmd","what":"Adds the cost of a command to the counters of its keys"}
+ ]}
+]

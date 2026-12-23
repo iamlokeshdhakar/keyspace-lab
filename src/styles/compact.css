@@ -1,0 +1,24 @@
+/* Extra styles for the compact labs, and the picture of a B+ tree. */
+.bt { overflow-x: auto; padding: 2px 2px 8px; font: 13.5px/1.35 var(--font-mono); }
+.bt small { display: block; font-size: 12px; margin-bottom: 3px; }
+.bt-sub { display: inline-grid; justify-items: start; gap: 14px; }
+.bt-kids { display: flex; gap: 10px; align-items: flex-start; padding-top: 12px; border-top: 1px solid var(--line-strong); }
+.bt-inner { background: var(--server-soft); color: var(--on-fill); padding: 6px 9px; width: max-content; position: sticky; left: 0; }
+.bt-inner div { display: flex; gap: 10px; }
+.bt-inner div span { white-space: nowrap; }
+.bt-inner b { display: block; font-weight: 600; white-space: nowrap; }
+.bt-leaf { display: inline-grid; background: var(--memory-soft); color: var(--on-fill); padding: 6px 9px; min-width: 92px; }
+.bt-leaf span { white-space: nowrap; }
+.bt-leaf .muted { color: inherit; }
+.bt-leaf .hit { background: var(--accent); color: var(--accent-ink); padding: 0 4px; margin: 0 -4px; }
+.bt-inner.on, .bt-leaf.on { box-shadow: inset 0 0 0 2px var(--accent); }
+.bt-cut { align-self: center; white-space: nowrap; color: var(--ink-3); }
+
+.ttl-rows { display: grid; gap: 6px; }
+.ttl-row { display: grid; grid-template-columns: minmax(76px, 1fr) minmax(40px, 2fr) minmax(96px, 160px); gap: 10px; align-items: center; font-size: 14px; }
+.ttl-row > span:first-child { font-family: var(--font-mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ttl-row i { display: block; height: 10px; background: var(--server); min-width: 2px; }
+.ttl-row .track { background: var(--panel-2); }
+.ttl-row.late { color: var(--fail); }
+.ttl-row.late .track { background: var(--fail-soft); }
+.ttl-row.late i { visibility: hidden; }
