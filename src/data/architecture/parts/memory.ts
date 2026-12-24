@@ -1,0 +1,132 @@
+import { f, own, type Part } from "../types.ts";
+/** What keeps memory in bounds. */
+export const MEMORY: Part[] = [
+  {
+    id: "maxmemory", name: "Memory limit", layer: "memory", line: "The line that the data shouldn't cross.",
+    what: [f("The setting maxmemory says how much memory Redis may use.", "redis.conf: Set a memory usage limit to the specified amount of bytes")],
+    why: [f("Without a limit, Redis takes what it needs until the computer has nothing left.", "memory-optimization: it can (gradually) eat up all your free memory")],
+    how: [
+      f("Redis compares its use with the limit before each command.", "server.c processCommand: Handle the maxmemory directive"),
+      f("If there is too much, it removes keys. If the policy forbids that, commands that need more memory get an error.", "redis.conf: Redis will start to reply with errors to commands that would use more memory"),
+    ],
+    inside: [f("Buffers for replicas and for the append-only file don't count. Otherwise deleting keys would fill these buffers, and Redis would delete even more.", "evict.c freeMemoryGetNotCountedMemory: We don't want to count AOF buffers and slaves output buffers as used memory")],
+    mind: [
+      f("Leave room above the limit: for these buffers, for gaps between the blocks, and for the copy while saving.", "eviction: we recommend that you set maxmemory to leave a little RAM free to store the buffers"),
+      f("Replicas ignore the limit. They delete only what the primary tells them to.", "redis.conf: by default a replica will ignore its maxmemory setting"),
+    ],
+    settings: [["maxmemory", "The limit. 0 means no limit."], ["replica-ignore-maxmemory", "Let replicas leave the deleting to the primary."]],
+    lessons: ["eviction-policies", "eviction-running", "memory-estimate"], labs: ["eviction"],
+  },
+  {
+    id: "eviction", name: "Eviction", layer: "memory", line: "Makes room by deleting keys.",
+    what: [f("If memory is over the limit, Redis picks keys and deletes them until there is room.", "eviction: Redis evicts keys according to the chosen eviction policy until the total memory used is back below the limit")],
+    why: [own("A cache should keep what is useful and forget the rest, without anybody having to look after it.")],
+    how: [
+      f("A policy says which keys may go: all keys or only those with an end. It also says which go first: long unused, rarely used, ending soon, or any.", "eviction: Use the maxmemory-policy configuration directive to select the eviction policy you want to use"),
+      f("Redis doesn't sort all keys. It looks at a few that it picks by chance, and removes the best candidate.", "eviction: It samples a small number of keys at random and then evicts the ones with the longest time since last access"),
+      f("Good candidates stay in a small pool for the next time.", "eviction: the algorithm also tracks a pool of good candidates for eviction"),
+    ],
+    inside: [f("The pool has 16 places, sorted by how good a candidate is.", "evict.c EVPOOL_SIZE: #define EVPOOL_SIZE 16")],
+    mind: [
+      f("The work happens before a command and has a time limit. If it isn't done, a timer goes on with it.", "evict.c performEvictions: it's important to evict for a managed period of time - otherwise Redis would become unresponsive while evicting"),
+      f("With the policy noeviction, nothing is deleted. That is right for a queue or a main database.", "eviction: Keys are not evicted but the server will return an error when you try to execute commands that cache new data"),
+    ],
+    settings: [["maxmemory-policy", "Which keys may go, and which go first."], ["maxmemory-samples", "How many keys Redis compares each time."], ["maxmemory-eviction-tenacity", "How long one round may take, from 0 to 100."]],
+    lessons: ["eviction-policies", "eviction-sampling", "eviction-running"], labs: ["eviction"],
+  },
+  {
+    id: "clock", name: "Use counter (LRU and LFU)", layer: "memory", line: "When a key was last used, or how often.",
+    what: [f("24 bits in the header of each key. They hold either the time of the last use or a counter.", "object.h LRU_BITS: #define LRU_BITS 24")],
+    why: [own("To remove the least useful key, Redis has to know something about its use. It should cost almost no memory.")],
+    how: [
+      f("With an LRU policy, each read and write stores the current time.", "db.c lookupKey: Update the access time for the ageing algorithm"),
+      f("With an LFU policy it is a counter from 0 to 255. It goes up by chance, and more rarely the higher it is.", "redis.conf: The LFU counter is just 8 bits per key, it's maximum value is 255"),
+      f("The counter goes down again with time, by one for each minute at the start.", "redis.conf: The counter decay time is the time, in minutes, that must elapse in order for the key counter to be decremented"),
+      f("The LRM policies note only changes, not reads.", "db.c lookupKey: LRM policy should NOT update timestamp on reads"),
+    ],
+    inside: [f("A new key starts at 5, so that it isn't removed at once.", "redis.conf: The counter initial value is 5 in order to give new objects a chance to accumulate hits")],
+    mind: [f("While a child process saves the data, reads don't touch the clock. Otherwise every read would copy memory.", "db.c lookupKey: Don't do it if we have a saving child, as this will trigger a copy on write madness")],
+    settings: [["lfu-log-factor", "How slowly the counter grows."], ["lfu-decay-time", "After how many minutes it goes down by one."]],
+    lessons: ["eviction-sampling", "eviction-lfu"], labs: ["eviction"],
+  },
+  {
+    id: "lazyexpire", name: "Expiry on use", layer: "memory", line: "Is this key still valid? Asked at each use.",
+    what: [f("If a command uses a key whose time is over, Redis deletes it and acts as if it had never been there.", "commands/expire: A key is passively expired when a client tries to access it and the key is timed out")],
+    why: [own("Nobody may ever get an old value, not even one millisecond too late.")],
+    how: [
+      f("The check is part of the search for a key.", "db.c lookupKey: A key gets expired if it reached it's TTL"),
+      f("On a replica the key isn't deleted, but the answer is the same. The replica waits for the DEL from the primary.", "db.c expireIfNeeded: by default replicas do not delete expired keys. They wait for DELs from the master for consistency matters"),
+    ],
+    inside: [f("Redis sends a DEL to the log and to the replicas, and an event to those who listen.", "commands/expire: a DEL operation is synthesized in both the AOF file and gains all the attached replicas nodes")],
+    mind: [f("This alone isn't enough: a key that nobody uses would stay for ever.", "commands/expire: there are expired keys that will never be accessed again")],
+    settings: [["lazyfree-lazy-expire", "Free expired values in the background."]],
+    lessons: ["expiration-lazy-active"], labs: ["expiration"],
+  },
+  {
+    id: "activeexpire", name: "Expiry in the background", layer: "memory", line: "Looks for expired keys that nobody uses.",
+    what: [f("A regular job that looks at some of the keys with an end and deletes those whose time is over.", "commands/expire: periodically, Redis tests a few keys at random amongst the set of keys with an expiration")],
+    why: [own("Memory should come back even if nobody asks for the old keys.")],
+    how: [
+      f("It checks at least 20 keys at a time. If more than one in ten was expired, it goes on at once.", "expire.c ACTIVE_EXPIRE_CYCLE_KEYS_PER_LOOP: Keys for each DB loop", "expire.c ACTIVE_EXPIRE_CYCLE_ACCEPTABLE_STALE: % of stale keys after which we do extra efforts"),
+      f("There is a slow run by the timer, and short extra runs before the loop waits.", "server.c beforeSleep: Run a fast expire cycle"),
+    ],
+    inside: [f("The slow run may take at most a quarter of the time.", "expire.c ACTIVE_EXPIRE_CYCLE_SLOW_TIME_PERC: Max % of CPU to use")],
+    mind: [f("Usually fewer than ten percent of the expired keys still use memory.", "redis.conf: will try to avoid having more than ten percent of expired keys still in memory")],
+    settings: [["active-expire-effort", "How hard Redis looks, from 1 to 10."]],
+    lessons: ["expiration-lazy-active", "expiration-in-practice"], labs: ["expiration"],
+  },
+  {
+    id: "lazyfree", name: "Free in the background", layer: "memory", line: "Large values disappear at once and are freed later.",
+    what: [f("UNLINK takes a key away at once. A background thread gives its memory back later.", "commands/unlink: the command performs the actual memory reclaiming in a different thread, so it is not blocking")],
+    why: [f("A set with millions of members is millions of blocks. DEL frees them one by one, and everybody waits.", "redis.conf: the server can block for a long time (even seconds) in order to complete the operation")],
+    how: [
+      f("Redis first counts roughly how many blocks the value has. Only if there are more than 64, the thread gets the work.", "lazyfree.c LAZYFREE_THRESHOLD: #define LAZYFREE_THRESHOLD 64", "lazyfree.c lazyfreeGetFreeEffort: Return the amount of work needed in order to free an object"),
+      f("The key is gone from the table before that. So no command can see it any more.", "commands/unlink: The command just unlinks the keys from the keyspace"),
+    ],
+    inside: [f("The job runs in the third background thread.", "bio.c: [BIO_LAZY_FREE] = 2")],
+    mind: [f("Settings can make eviction, expiry and DEL work this way, too. All of them are off at the start.", "redis.conf: to instead release memory in a non-blocking way like if UNLINK was called")],
+    settings: [["lazyfree-lazy-eviction", "Free evicted values in the background."], ["lazyfree-lazy-user-del", "Let DEL work like UNLINK."]],
+    lessons: ["problem-big-keys", "loop-background"], labs: ["memory"],
+  },
+  {
+    id: "allocator", name: "Memory allocator (jemalloc)", layer: "memory", line: "Hands out blocks of memory and takes them back.",
+    what: [f("The part that gets memory from the operating system and gives it to Redis in blocks. On Linux this is jemalloc.", "README.md: except for jemalloc being the default on Linux systems")],
+    why: [own("Redis asks for small blocks millions of times. Asking the operating system each time would be far too slow.")],
+    how: [
+      f("Blocks come in fixed sizes. A request is rounded up to the next size.", "deps/jemalloc/include/jemalloc/internal/sc.h: equally spaced in the range, so that each one covers allocations"),
+      f("Redis counts every block, so it always knows how much memory it uses.", "zmalloc.c zmalloc: Allocate memory or panic"),
+    ],
+    inside: [f("Blocks of the same size share pages. A page goes back to the system only when all its blocks are free.", "memory-optimization: most of the removed keys were allocated on the same pages as the other keys that still exist")],
+    mind: [
+      f("After many deletes, the computer can still show much used memory. These gaps are called fragmentation.", "memory-optimization: The fragmentation is calculated as the physical memory actually used (the RSS value) divided by the amount of memory currently in use"),
+      f("Plan for the highest use, not for the average.", "memory-optimization: you need to provision memory based on your peak memory usage"),
+    ],
+    lessons: ["memory-fragmentation", "strings-memory"], labs: ["memory"],
+  },
+  {
+    id: "defrag", name: "Active defragmentation", layer: "memory", line: "Moves blocks together while the server runs.",
+    what: [f("An optional job that copies values into fuller pages, so that empty pages can go back to the system.", "redis.conf: Redis will start to create new copies of the values in contiguous memory regions")],
+    why: [f("Otherwise only a restart would close the gaps.", "redis.conf: Normally a server restart is needed in order to lower the fragmentation")],
+    how: [
+      f("It asks jemalloc for each block whether a move would help. If yes, it copies the block and changes the address.", "defrag.c activeDefragAlloc: when it returns a non-null value, the old pointer was already released and should NOT be accessed"),
+      f("How much it works depends on how large the gaps are.", "defrag.c computeDefragCycles: decide if defrag is needed, and at what CPU effort to invest in it"),
+    ],
+    inside: [f("It works on the main thread, in many small steps.", "defrag.c: aeCreateTimeEvent(server.el, 0, activeDefragTimeProc")],
+    mind: [f("It is off at the start, because most servers don't need it.", "redis.conf: Active defragmentation is disabled by default"), f("It only works with the jemalloc that comes with Redis.", "redis.conf: only works if you compiled Redis to use the copy of Jemalloc we ship with the source code of Redis")],
+    settings: [["activedefrag", "Turn it on."], ["active-defrag-ignore-bytes", "Do nothing below this amount of gaps."], ["active-defrag-threshold-lower", "Do nothing below this percentage of gaps."]],
+    lessons: ["memory-defrag", "memory-fragmentation"], labs: ["memory"],
+  },
+  {
+    id: "clientmem", name: "Memory of the clients", layer: "memory", line: "Buffers count, too. Too much, and a client has to go.",
+    what: [f("All buffers of all clients together can need a lot of memory. One setting limits the sum.", "develop/reference/clients: limit the aggregate memory used by all clients' connections")],
+    why: [f("Thousands of slow clients can fill the memory, even if each one stays below its own limit.", "redis.conf: In some scenarios client connections can hog up memory leading to OOM errors or data eviction")],
+    how: [
+      f("If the sum is over the limit, Redis closes connections. The one with the most memory goes first.", "develop/reference/clients: The mechanism first attempts to disconnect clients that use the most memory"),
+      f("Replicas and the connection to a primary are never closed for this reason.", "develop/reference/clients: replica and master connections aren't affected by the client eviction mechanism"),
+    ],
+    inside: [f("Redis sorts clients into groups by their size. So it finds the largest ones at once.", "networking.c evictClients: Start eviction from topmost bucket (largest clients)")],
+    mind: [f("The setting is off at the start. A connection of your own can ask to be left alone.", "develop/reference/clients: It is possible to flag a specific client connection to be excluded from the client eviction mechanism")],
+    settings: [["maxmemory-clients", "The limit for all clients together, in bytes or as a percentage of maxmemory. 0 means no limit."]],
+    lessons: ["net-buffers"], labs: ["buffers"],
+  },
+];

@@ -1,0 +1,175 @@
+/* The architecture section. Loaded only with its pages. The map on the home page has its rules in site.css. */
+.arch-page { --lit: var(--accent); }
+.arch-top.band { padding-top: 104px; padding-bottom: 8px; }
+.arch-top > .label { margin: 0 auto 10px; }
+.arch-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 8px clamp(24px, 4vw, 60px); align-items: end; }
+.arch-head h1 { margin: 0; font-size: clamp(30px, 3.1vw, 44px); }
+.arch-head p { margin: 0; max-width: 60ch; color: var(--ink-2); }
+.arch-band.band { padding-top: 18px; padding-bottom: clamp(28px, 3vw, 44px); overflow: visible; }
+.arch-wait { display: grid; place-items: center; min-height: 640px; padding: 24px; border-radius: var(--r-panel); background: var(--bg-2); color: var(--ink-2); }
+
+/* ------------------------------------------------------------- the explorer */
+.arch { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.arch :is(p, h2, h3, ul, ol, dl, dd) { margin: 0; padding: 0; }
+.arch-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 24px; }
+.arch-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.arch-pills button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: none; color: inherit; font-size: 14px; line-height: 1.2; cursor: pointer; transition: background 0.2s var(--ease); }
+.arch-pills button:hover { border-color: var(--ink); }
+.arch-pills button[aria-pressed="true"] { background: var(--active); border-color: var(--active); color: var(--active-ink); }
+.arch-where ol { display: flex; list-style: none; }
+.arch-where li { display: flex; align-items: center; margin: 0; }
+.arch-where li + li::before { content: "›"; padding-inline: 1px; color: var(--ink-3); }
+.arch-where button { min-height: 44px; padding: 0 7px; border: 0; background: none; color: var(--ink-3); font-size: 13px; cursor: pointer; }
+.arch-where .in button { color: var(--ink); font-weight: 600; text-decoration: underline 2px var(--lit); text-underline-offset: 5px; }
+.arch-where button:hover { color: var(--ink); }
+.arch-flows { display: flex; align-items: center; gap: 8px 14px; padding: 8px 10px 8px 18px; border-radius: var(--r-panel); background: var(--mist); }
+.arch-flows > .label { flex: none; max-width: 60px; line-height: 1.3; }
+.arch-flows button { border-color: transparent; background: var(--raised); padding-inline: 12px; }
+.arch-stage { display: grid; grid-template-columns: minmax(0, 1fr) clamp(330px, 29vw, 420px); gap: 16px; align-items: stretch; }
+.arch-canvas { position: relative; min-height: 200px; overflow: hidden; overflow: clip; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--raised); touch-action: pan-y; }
+.arch-canvas.zoomed { cursor: grab; }
+.arch-canvas.zoomed:active { cursor: grabbing; }
+.arch-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.glide .arch-world { transition: transform 0.35s var(--ease); }
+.arch-lines { position: absolute; inset: 0; max-width: none; overflow: visible; pointer-events: none; }
+.arch-lines path { fill: none; stroke: var(--ink-3); stroke-width: 1.4; transition: opacity 0.2s; }
+.arch-lines .simplified path:not(.tip) { stroke-dasharray: 5 4; }
+.arch-lines .tip { fill: var(--ink-3); stroke: none; }
+.arch-lines.lit g:not(.on) path { opacity: 0.28; }
+.arch-lines g.on path { stroke: var(--lit); stroke-width: 2.6; }
+.arch-lines g.on .tip { fill: var(--lit); stroke-width: 1; }
+.arch-dot { fill: var(--lit); stroke: var(--raised); stroke-width: 2; }
+
+/* A colour for each group. The sign in the box says the same without colour. */
+.l-access { --hue: var(--field-bg); }
+.l-engine { --hue: var(--hue-mustard); }
+.l-keyspace { --hue: var(--mist); }
+.l-types { --hue: var(--hue-leaf); }
+.l-memory { --hue: var(--hue-coral); }
+.l-disk { --hue: var(--hue-peach); }
+.l-servers { --hue: var(--hue-lilac); }
+.l-programs { --hue: var(--hue-sky); }
+.arch-frame { position: absolute; border: 1px solid var(--line); border-radius: 16px; background: color-mix(in srgb, var(--hue) 26%, transparent); }
+.arch-frame > span { position: absolute; left: 7px; top: 3px; padding: 0 5px; font: 600 10px/16px var(--font-text); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+.arch-box { position: absolute; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 3px 7px; border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--hue); color: var(--ink); font: 600 13px/1.18 var(--font-text); text-align: center; text-wrap: balance; cursor: pointer; transition: opacity 0.2s, box-shadow 0.2s, border-color 0.2s; }
+.arch-glyph { flex: none; opacity: 0.75; }
+.arch-box:hover { border-color: var(--ink); box-shadow: 0 6px 16px rgb(34 34 31 / 0.16); }
+.arch-box:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; z-index: 2; border-radius: 12px; }
+.arch-box.on { border-color: var(--lit); box-shadow: 0 0 0 2.5px var(--lit); z-index: 1; }
+.arch-box.near { border-color: var(--lit); }
+.arch-box.dim { opacity: 0.5; }
+.arch-box.dim:is(:hover, :focus-visible) { opacity: 1; }
+.arch-box.down { border: 1.5px dashed var(--fail); color: var(--fail); background: repeating-linear-gradient(135deg, var(--raised) 0 7px, var(--bg-2) 7px 14px); }
+.arch-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-top: 10px; }
+.arch-tools > div { display: flex; border: 1px solid var(--line-strong); border-radius: 999px; overflow: hidden; }
+.arch-tools button { min-width: 44px; min-height: 44px; padding: 0 14px; border: 0; background: none; color: inherit; font-size: 14px; cursor: pointer; }
+.arch-tools > div button + button { border-left: 1px solid var(--line-strong); }
+.arch-tools > :is(button, select) { min-height: 46px; max-width: 100%; border: 1px solid var(--line-strong); border-radius: 999px; }
+.arch-tools select { width: 200px; padding: 0 14px; background: none; color: inherit; font: 400 14px/1.25 var(--font-text); cursor: pointer; }
+.arch-tools option, .arch-tools optgroup { background: var(--field-bg); color: var(--ink); }
+.arch-tools button:hover:not(:disabled) { background: var(--bg-2); }
+.arch-tools button:disabled { color: var(--ink-3); cursor: not-allowed; }
+.arch-tools .coarse { display: none; }
+
+/* ---------------------------------------------------------------- the panel */
+.arch-panel { position: relative; min-height: 0; contain: size; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--raised); }
+.arch-panel-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 20px 22px 28px; font-size: 15px; line-height: 1.55; }
+.arch-panel h2 { font: 700 24px/1.15 var(--font-display); letter-spacing: -0.04em; }
+.arch-panel h3 { font: 700 14px/1.3 var(--font-text); letter-spacing: 0; }
+.arch-panel-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; }
+.arch-panel-top h2 { grid-column: 1 / 3; }
+.arch-panel-top h2:focus { outline: none; }
+.arch-x { width: 44px; height: 44px; margin: -8px -10px -8px 0; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 26px; line-height: 1; cursor: pointer; }
+.arch-x:hover { background: var(--bg-2); }
+.arch-tag { display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 3px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--hue); font: 600 12px/1.5 var(--font-text); white-space: nowrap; }
+.arch-line { font-size: 17px; }
+.arch-panel section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+.arch-fact { display: grid; gap: 3px; }
+.arch-fact p { margin: 0; }
+.arch-src { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
+.arch-src a { padding-block: 4px; text-underline-offset: 2px; }
+.arch-kind { display: inline-block; padding: 0 8px; border-radius: 999px; font: 500 11px/19px var(--font-text); color: var(--on-fill); background: var(--hue, var(--persist-soft)); }
+.arch-kind.documented { background: #c8db9b; }
+.arch-kind.code { background: #c5c0ed; }
+.arch-kind.simplified { background: #dedbd3; }
+.arch-page .arch-links, .arch-page .arch-more, .arch-page .arch-refs, .arch-page .arch-key { list-style: none; display: grid; margin: 0; padding: 0; }
+.arch-page .arch-links, .arch-page .arch-key { gap: 10px; }
+.arch-page .arch-links li, .arch-page .arch-more li, .arch-page .arch-refs li, .arch-page .arch-key li { margin: 0; }
+.arch-links button { padding: 2px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.arch-links button:hover { color: var(--lit); }
+.arch-page .arch-more { gap: 4px; }
+.arch-more li { display: grid; grid-template-columns: 62px minmax(0, 1fr); align-items: center; }
+.arch-more a, .arch-refs a { padding-block: 5px; }
+.arch-page .arch-refs { font-size: 14px; }
+.arch-key li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.arch-set { display: grid; gap: 10px; margin: 0; }
+.arch-set dd { margin: 2px 0 0; font-size: 14px; }
+.arch-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.arch-steps li { margin: 0; }
+.arch-steps button { width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 50%; background: none; color: inherit; font-weight: 600; cursor: pointer; }
+.arch-steps [aria-current] { background: var(--active); border-color: var(--active); color: var(--active-ink); }
+.arch-step { display: grid; gap: 10px; align-content: start; min-height: 200px; }
+.arch-panel .arch-step-name { font: 700 19px/1.25 var(--font-display); letter-spacing: -0.03em; }
+.arch-play { position: sticky; bottom: 0; padding: 10px 0 2px; background: var(--raised); }
+.arch.large { position: fixed; inset: 0; z-index: 60; max-width: none; margin: 0; padding: 12px 16px; grid-template-rows: auto auto minmax(0, 1fr); background: var(--bg); }
+.arch.large .arch-stage { min-height: 0; }
+.arch.large .arch-left { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+.arch.large .arch-canvas { min-height: 0; touch-action: none; }
+
+/* --------------------------------------------------- around it, and as text */
+.arch-kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; }
+.arch-kinds > div { display: grid; gap: 10px; align-content: start; padding-top: 16px; border-top: 1px solid var(--line-strong); }
+.arch-kinds dd { margin: 0; }
+.arch-kinds .arch-kind { font-size: 13px; line-height: 24px; padding-inline: 11px; }
+.arch-gaps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; margin: 0; padding: 0; }
+.arch-gaps li { display: grid; gap: 6px; align-content: start; margin: 0; padding-top: 14px; border-top: 1px solid var(--line-strong); }
+.arch-gaps :is(h3, p) { margin: 0; }
+.arch-more-line { display: flex; flex-wrap: wrap; gap: 0 16px; font-size: 14px; }
+.arch-more-line a { padding-block: 6px; }
+.arch-ways { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.arch-text { margin-block: 26px 40px; }
+.arch-text > h2 { margin-bottom: 4px; }
+.arch-text details { border-top: 1px solid var(--line); }
+.arch-text summary { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2.6fr); gap: 2px 20px; align-items: center; min-height: 50px; padding: 10px 0; cursor: pointer; }
+.arch-text summary:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.arch-text h3 { margin: 0; font: 700 15px/1.3 var(--font-text); letter-spacing: 0; }
+.arch-text-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 44px; padding: 8px 0 30px; }
+.arch-text-in > div { display: grid; gap: 10px; align-content: start; }
+.arch-text-in ul { margin: 0; }
+.arch-flow-text { display: grid; gap: 18px; margin: 0; padding: 6px 0 28px 22px; }
+.arch-spots { list-style: none; display: grid; gap: 14px; margin: 0; padding: 4px 0 24px; }
+.arch-spots li { display: grid; gap: 4px; margin: 0; }
+.arch-spots q { max-width: 90ch; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+
+@media (hover: none) and (pointer: coarse) {
+  .arch-tools .fine { display: none; }
+  .arch-tools .coarse { display: inline; }
+}
+@media (max-width: 899px) {
+  .arch-stage { grid-template-columns: minmax(0, 1fr); }
+  .arch-panel { contain: none; }
+  .arch.open .arch-panel { position: fixed; z-index: 35; inset: auto 0 0; height: min(52dvh, 480px); border-radius: 22px 22px 0 0; border-width: 1px 0 0; box-shadow: 0 -12px 40px rgb(34 34 31 / 0.24); overscroll-behavior: contain; }
+  .arch.open .arch-panel-top { position: sticky; top: 0; z-index: 1; margin: -20px -22px 0; padding: 14px 22px 8px; background: var(--raised); }
+  .arch-step { min-height: 0; }
+  .arch.large.open .arch-left { padding-bottom: min(46dvh, 440px); }
+  .arch-gaps, .arch-kinds, .arch-ways { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+@media (max-width: 767px) {
+  .arch-top.band { padding: 92px 16px 0; }
+  .arch-head { grid-template-columns: minmax(0, 1fr); }
+  .arch-band.band { padding-inline: 10px; }
+  .arch-canvas { border-radius: 16px; }
+  .arch-views, .arch-flows .arch-pills { flex-wrap: nowrap; overflow-x: auto; margin-inline: -10px; padding: 2px 10px 6px; scrollbar-width: thin; }
+  .arch-views button, .arch-flows button { flex: none; }
+  .arch-views { max-width: calc(100% + 20px); }
+  .arch-flows { display: grid; grid-template-columns: minmax(0, 1fr); padding: 12px 10px 6px; border-radius: 16px; }
+  .arch-flows > .label { max-width: none; }
+  .arch-where { overflow-x: auto; max-width: 100%; }
+  .arch-box { font-size: 12.5px; }
+  .arch-text summary, .arch-text-in { grid-template-columns: minmax(0, 1fr); }
+  .arch.large { padding: 8px 10px; }
+  .arch.large :is(.arch-flows, .arch-where) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glide .arch-world, .arch-box, .arch-lines path { transition: none; }
+}

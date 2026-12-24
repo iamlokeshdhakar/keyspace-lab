@@ -159,7 +159,7 @@ function DurableLab({ variant }: { variant: string }) {
   const never = s.outcome?.lostUnacked ?? 0;
   return (
     <LabFrame id="aof" onReset={() => (setPlay(false), go({ type: "reset" }))}>
-      <div>
+      <div className="side">
         <p style={{ margin: "0 0 8px" }}>When does Redis ask Linux to put the log on the disk? (the setting appendfsync)</p>
         <Seg label="The setting appendfsync" value={s.policy} options={FSYNC} onChange={(policy) => go({ type: "policy", policy })} />
       </div>

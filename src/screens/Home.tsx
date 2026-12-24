@@ -1,11 +1,11 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { ArrowLink, Go, LabelRow, Title, two } from "@/components/brand";
-import { Logo } from "@/components/Shell";
+import { LabTile } from "@/components/Tiles";
 import { ValueView } from "@/components/views";
 import { CHALLENGES } from "@/data/challenges";
-import { lessonContext, READY_LESSONS } from "@/data/curriculum";
+import { isReady, lessonContext, LEVELS, READY_LESSONS } from "@/data/curriculum";
 import { LABS } from "@/data/labs";
 import { PROJECTS } from "@/data/projects";
 import { formatReply } from "@/engine/reply";
@@ -13,7 +13,6 @@ import { fmtBytes } from "@/engine/sizes";
 import { splitArgs } from "@/engine/util";
 import { useProgress } from "@/lib/progress";
 import { useRedis } from "@/lib/useRedis";
-import { LevelList } from "./Learn";
 
 /** What each example command does, in plain words. */
 const TRY = [
@@ -24,7 +23,7 @@ const TRY = [
   { line: "HSET cart apples 3 pears 1", does: "Save a shopping cart: 3 apples and 1 pear, under one name." },
   { line: "ZADD scores 120 ana 90 bo", does: "Save two players with their scores. Redis keeps them in order." },
 ];
-const FEATURED = ["terminal", "visits", "architectures", "string", "eviction", "rdb", "replication", "cluster"];
+const FEATURED = ["terminal", "visits", "string", "eviction", "rdb", "cluster"];
 const KIND: Record<string, string> = { string: "a text or a number", list: "a list", hash: "a group of named fields", set: "a set", zset: "a list of members in order of score", stream: "a stream" };
 
 function TryIt() {
@@ -104,7 +103,8 @@ function TryIt() {
   );
 }
 
-export function HomeScreen() {
+/** The map comes from the server, so that the browser doesn't load all texts of the architecture for a picture. */
+export function HomeScreen({ map, components }: { map: ReactNode; components: number }) {
   const p = useProgress();
   const resume = p.last ? lessonContext(p.last) : null;
   const first = READY_LESSONS[0];
@@ -204,7 +204,29 @@ export function HomeScreen() {
           </p>
         </div>
         <div className="after">
-          <LevelList />
+          <ol className="path-rows">
+            {LEVELS.filter((l) => l.modules.some(isReady)).map((l) => {
+              const ms = l.modules.filter(isReady);
+              return (
+                <li key={l.n}>
+                  <Link href={`/modules/${ms[0]!.slug}`}>
+                    <span className="ghost" aria-hidden>
+                      {two(l.n)}
+                    </span>
+                    <span className="path-name">{l.title}</span>
+                    <span className="muted">{ms.map((m) => m.title).join(", ")}</span>
+                    <span className="meta-label">{l.audience}</span>
+                    <span className="arrow" aria-hidden>
+                      ↗
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+          <p style={{ margin: "20px 0 0" }}>
+            <ArrowLink href="/learn">See the whole path</ArrowLink>
+          </p>
         </div>
       </section>
 
@@ -216,21 +238,10 @@ export function HomeScreen() {
           </h2>
           <p>A lab is a small model of Redis with buttons. You can fill its memory, cut its power or add more servers, and see what happens to the data.</p>
         </div>
-        <div className="tiles after">
-          {FEATURED.map((id) => {
-            const l = LABS.find((x) => x.id === id);
-            return (
-              l && (
-                <Link key={id} className="tile" href={`/labs/${id}`}>
-                  <span aria-hidden>
-                    <span>{two(LABS.indexOf(l) + 1)}</span>
-                    <span>↗</span>
-                  </span>
-                  {l.title}
-                </Link>
-              )
-            );
-          })}
+        <div className="lab-tiles after">
+          {FEATURED.flatMap((id) => LABS.find((x) => x.id === id) ?? []).map((l) => (
+            <LabTile key={l.id} lab={l} />
+          ))}
         </div>
         <p style={{ margin: "26px 0 0" }}>
           <ArrowLink href="/labs">See all {LABS.length} labs</ArrowLink>
@@ -238,7 +249,21 @@ export function HomeScreen() {
       </section>
 
       <section className="band">
-        <LabelRow left="06 / Project" right="You make the decisions" />
+        <LabelRow left="06 / Architecture" right={`${components} components`} />
+        <div className="look-in">
+          <div>
+            <h2 className="pair">
+              <Title text="Look inside Redis" light="Press any part" />
+            </h2>
+            <p>An interactive map, from the first byte of a command to the files on the disk. Follow a write, a full memory or a server that fails, step by step. Each statement says where it comes from.</p>
+            <Go href="/architecture">Open the map</Go>
+          </div>
+          {map}
+        </div>
+      </section>
+
+      <section className="band stone">
+        <LabelRow left="07 / Project" right="You make the decisions" />
         <div className="poster">
           <div>
             <h2 className="pair" style={{ fontSize: "clamp(40px, 5.6vw, 84px)" }}>
@@ -256,7 +281,7 @@ export function HomeScreen() {
       </section>
 
       <section className="band dark">
-        <LabelRow left="07 / Start" right="No sign-up. Your progress stays in this browser" />
+        <LabelRow left="08 / Start" right="No sign-up. Your progress stays in this browser" />
         <div className="closing">
           <h2 className="pair">
             Ready?
@@ -273,15 +298,6 @@ export function HomeScreen() {
           <ArrowLink href="/glossary">Look up a word</ArrowLink>
           <ArrowLink href="/about">About this site</ArrowLink>
         </div>
-        <footer style={{ borderTop: "1px solid var(--line)", paddingTop: 26, display: "flex", flexWrap: "wrap", gap: "16px 40px", justifyContent: "space-between", alignItems: "center" }}>
-          <Logo />
-          <p className="small muted" style={{ margin: 0, maxWidth: "60ch" }}>
-            This is an independent learning project. Redis Ltd. did not make it and does not support it. Redis is a trademark of Redis Ltd.
-          </p>
-          <button type="button" className="btn quiet" onClick={() => window.scrollTo({ top: 0 })}>
-            Back to top ↑
-          </button>
-        </footer>
       </section>
     </>
   );

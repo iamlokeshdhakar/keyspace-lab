@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Btn, Field, LabFrame, Log, Range, Seg, Stats } from "@/components/ui";
+import { Btn, Field, LabFrame, LabParts, Log, Range, Seg, Stats } from "@/components/ui";
 import { kvobjBase, fmtBytes } from "@/engine/sizes";
 import { makeRng } from "@/engine/util";
 import { versionTitle } from "./title";
@@ -13,7 +13,7 @@ export function ArrayLab({ variant = "" }: { variant?: string }) {
   const [key, setKey] = useState(0);
   const Body = variant === "memory" ? MemoryBench : variant === "ring" ? RingBench : SliceBench;
   return (
-    <LabFrame id="array" title={versionTitle("array", variant)} onReset={() => setKey((k) => k + 1)}>
+    <LabFrame inside id="array" title={versionTitle("array", variant)} onReset={() => setKey((k) => k + 1)}>
       <Body key={key} />
     </LabFrame>
   );
@@ -34,7 +34,7 @@ function SliceBench() {
   const m = arMemory(ar);
   const slices = [...ar.slices].sort(([a], [b]) => a - b).slice(0, 12);
   return (
-    <>
+    <LabParts>
       <div className="row end">
         <Seg named label="Places in one slice (array-slice-size)" value={size} options={[["256", "256"], ["1024", "1024"], ["4096", "4096"]]} onChange={(s) => (setSize(s), setAr(arNew(Number(s))), setLog([]))} />
         <Field label="Position" size="w-m" inputMode="numeric" value={idx} onChange={(e) => setIdx(e.target.value)} />
@@ -80,7 +80,7 @@ function SliceBench() {
         })}
       </div>
       <Log entries={log} />
-    </>
+    </LabParts>
   );
 }
 
@@ -107,7 +107,7 @@ function MemoryBench() {
   const most = Math.max(...rows.map(([, b]) => b));
   const best = rows.reduce((x, y) => (y[1] < x[1] ? y : x));
   return (
-    <>
+    <LabParts>
       <div className="row end">
         <Seg named label="Positions of the values" value={pattern} options={[["run", "Side by side"], ["tenth", "Every 10th"], ["scattered", "Random, up to 1,000,000"]]} onChange={setPattern} />
         <Seg named label="Kind of value" value={value} options={[["int", "Numbers"], ["text", "Text"]]} onChange={setValue} />
@@ -135,7 +135,7 @@ function MemoryBench() {
       <p className="muted small" style={{ margin: 0 }}>
         A list can&apos;t have gaps. So your program has to store {Math.max(0, r.len - arCount(r.a)).toLocaleString("en-US")} empty texts here. A hash stores every position as the name of a field.
       </p>
-    </>
+    </LabParts>
   );
 }
 
@@ -151,7 +151,7 @@ function RingBench() {
   };
   const next = ar.insertIdx === null ? 0 : (ar.insertIdx + 1) % size;
   return (
-    <>
+    <LabParts>
       <div className="row end">
         <Range label="Places in the ring" value={size} min={3} max={12} onChange={(s) => (setSize(s), setAr(arNew()), setWrites(0))} />
         <Btn kind="primary" onClick={() => write(1)}>
@@ -181,6 +181,6 @@ function RingBench() {
       <p className="wire" aria-live="polite" style={{ margin: 0 }}>
         &gt; ARLASTITEMS readings 3<br />{arLastItems(ar, 3, size).join(", ") || "(empty array)"}
       </p>
-    </>
+    </LabParts>
   );
 }

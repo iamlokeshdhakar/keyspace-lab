@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { lessonContext, levelOf } from "@/data/curriculum";
 import { termById } from "@/data/glossary";
 import { labById } from "@/data/labs";
+import { moduleLook } from "@/data/look";
 import { hash32 } from "@/engine/util";
 import { goToStep, stepInAddress, watchAddress } from "@/lib/address";
 import { finishLesson, reopenLesson, saveQuiz, saveStep, useProgress, visitLesson } from "@/lib/progress";
@@ -12,8 +13,8 @@ import { questionsOf, toSteps, type Step } from "@/lib/steps";
 import type { Block, Lesson, QuizQuestion } from "@/lib/types";
 import { BlockView } from "./Blocks";
 import { Inline, TermWord } from "./Markdown";
+import { Art, Rings } from "./Art";
 import { LabelRow, Title, two } from "./brand";
-import { PathNav } from "./PathNav";
 import { Logo, Menu, ThemeSwitch } from "./Shell";
 import { Btn } from "./ui";
 
@@ -80,7 +81,6 @@ export function LessonScreen({ lesson, baseline }: { lesson: Lesson; baseline: s
   const [picks, setPicks] = useState<Record<number, string>>({});
   const root = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLDialogElement>(null);
-  const lessons = useRef<HTMLDialogElement>(null);
   const sources = useRef<HTMLDialogElement>(null);
   const shown = useRef<string | null>(null);
 
@@ -154,6 +154,8 @@ export function LessonScreen({ lesson, baseline }: { lesson: Lesson; baseline: s
   );
   const ctx = lessonContext(lesson.id);
   if (!ctx) return null;
+  /** Each kind of step has its own ground, so that a reader sees at once what comes. */
+  const tone = (s: Step) => (s.kind === "start" ? `hue hue-${moduleLook(ctx.module.n).hue}` : s.kind === "finish" ? "dark" : s.kind === "read" && lesson.sections[s.section ?? 0]!.kind === "problem" ? "stone" : "");
   const now = steps[at]!;
   const last = at === steps.length - 1;
   return (
@@ -161,9 +163,9 @@ export function LessonScreen({ lesson, baseline }: { lesson: Lesson; baseline: s
       <div className={`player ${all ? "all" : ""}`} ref={root}>
         <header className="lesson-bar">
           <Logo />
-          <button type="button" className="bar-btn" aria-haspopup="dialog" onClick={() => lessons.current?.showModal()}>
-            Lessons
-          </button>
+          <Link className="bar-back" href={`/modules/${ctx.module.slug}`}>
+            <span aria-hidden>←</span> <span className="bar-name">Module {ctx.module.n}</span>
+          </Link>
           <div className="segs" role="progressbar" aria-label="Place in this lesson" aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={at + 1} aria-valuetext={`Step ${at + 1} of ${steps.length}`}>
             {steps.map((s, i) => (
               <span key={s.id} className={`${i < at ? "past" : i === at ? "now" : ""} ${s.kind === "lab" ? "tall" : ""}`} />
@@ -173,7 +175,7 @@ export function LessonScreen({ lesson, baseline }: { lesson: Lesson; baseline: s
             {all ? "Step by step" : "One page"}
           </button>
           <button type="button" className="bar-btn" aria-haspopup="dialog" onClick={play.openSources}>
-            Sources
+            Sources <span className="count">{lesson.refs.length}</span>
           </button>
           <ThemeSwitch />
           <Menu />
@@ -183,7 +185,7 @@ export function LessonScreen({ lesson, baseline }: { lesson: Lesson; baseline: s
         </p>
 
         {steps.map((s, i) => (
-          <section key={s.id} id={s.id} data-step={i} className={`lstep is-${s.kind} ${i === at ? "on" : ""}`}>
+          <section key={s.id} id={s.id} data-step={i} className={`lstep is-${s.kind} ${tone(s)} ${i === at ? "on" : ""}`}>
             <StepView step={s} n={i} baseline={baseline} />
           </section>
         ))}
@@ -235,12 +237,6 @@ export function LessonScreen({ lesson, baseline }: { lesson: Lesson; baseline: s
             ))}
           </ol>
           <Btn onClick={() => readAs(!all)}>{all ? "Show one step at a time" : "Show everything on one page"}</Btn>
-        </Sheet>
-        <Sheet ref={lessons} title="All lessons">
-          <PathNav current={lesson.id} label="All lessons" />
-          <p>
-            <Link href="/learn">See the whole path</Link>
-          </p>
         </Sheet>
         <Sheet ref={sources} title="Where these facts come from">
           <Sources lesson={lesson} baseline={baseline} />
@@ -357,13 +353,15 @@ function Hands({ step, n }: { step: Step; n: number }) {
   const lab = step.show?.t === "lab" ? step.show : undefined;
   return (
     <div className="hands">
-      <Head step={step} />
-      {step.before.length > 0 && (
-        <div className="prose lead">
-          <Text blocks={step.before} />
-        </div>
-      )}
-      {step.tasks.length > 0 && <Tasks items={step.tasks} />}
+      <div className={`hands-top ${lab ? "dark" : ""}`}>
+        <Head step={step} />
+        {step.before.length > 0 && (
+          <div className="prose lead">
+            <Text blocks={step.before} />
+          </div>
+        )}
+        {step.tasks.length > 0 && <Tasks items={step.tasks} />}
+      </div>
       {!lab || seen ? (
         <BlockView b={step.show!} under={step.title} />
       ) : (
@@ -374,7 +372,7 @@ function Hands({ step, n }: { step: Step; n: number }) {
         </p>
       )}
       {step.after.length > 0 && (
-        <div className="prose">
+        <div className={`prose hands-after ${lab ? "dark" : ""}`}>
           <Text blocks={step.after} />
         </div>
       )}
@@ -420,6 +418,7 @@ function Start({ baseline }: { baseline: string }) {
   const stopped = done ? 0 : Math.max(0, steps.findIndex((s) => s.id === p.steps[lesson.id]));
   return (
     <div className="start">
+      <Rings />
       <LabelRow left={`${two(ctx.module.n)} / ${ctx.module.title}`} right={`Lesson ${inModule.findIndex((l) => l.id === lesson.id) + 1} of ${inModule.length}, ${levelOf(ctx.module).audience}`} />
       <div className="read-as" role="group" aria-label="How do you want to read this lesson?">
         <button type="button" className="btn" aria-pressed={!all} onClick={() => readAs(false)}>
@@ -429,12 +428,17 @@ function Start({ baseline }: { baseline: string }) {
           Everything on one page
         </button>
       </div>
-      <h1 tabIndex={-1} data-head>
-        <Title text={lesson.title} accent />
-      </h1>
-      <p className="lead">
-        <Inline text={lesson.summary} />
-      </p>
+      <div className="start-main">
+        <div>
+          <h1 tabIndex={-1} data-head>
+            <Title text={lesson.title} accent />
+          </h1>
+          <p className="lead">
+            <Inline text={lesson.summary} />
+          </p>
+        </div>
+        <Art name={moduleLook(ctx.module.n).art} />
+      </div>
       <div className="facts-line">
         <span>
           {steps.length} steps, about {lesson.minutes} minutes

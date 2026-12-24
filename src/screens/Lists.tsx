@@ -5,88 +5,139 @@ import { LabelRow, PageHead, Title, two } from "@/components/brand";
 import { ChallengeCard } from "@/components/Challenge";
 import { Seg, Tabs } from "@/components/ui";
 import { CHALLENGES } from "@/data/challenges";
-import { lessonContext, MODULES } from "@/data/curriculum";
+import { isReady, lessonContext, MODULES } from "@/data/curriculum";
+import { labLook, moduleLook } from "@/data/look";
 import { labById, LABS } from "@/data/labs";
 import { PROJECTS } from "@/data/projects";
 import { Lab } from "@/labs/registry";
 import { TerminalLab } from "@/labs/basics";
+import { LabTile, UpNext } from "@/components/Tiles";
 import { useProgress } from "@/lib/progress";
 import { matches } from "@/lib/search";
 import type { AtlasGroup } from "@/lib/types";
 
+/** Labs in groups that a visitor understands without knowing the modules. */
+const LAB_GROUPS: [string, string, string, number, number][] = [
+  ["The basics", "Meet the server", "Send it your first command", 1, 3],
+  ["Types of data", "Open the boxes", "See how each type is stored", 4, 9],
+  ["Memory", "Count the bytes", "Then run out of them", 10, 12],
+  ["Saving to disk", "Pull the plug", "See what is left", 13, 15],
+  ["Speed", "Make it wait", "Then find out why", 16, 19],
+  ["Many servers", "Stop a server", "See who takes over", 20, 24],
+  ["Programs and messages", "Do more in one step", "And tell the others", 25, 28],
+];
+
 export function LabsScreen() {
-  const p = useProgress();
   return (
-    <div className="wrap">
-      <PageHead label="02 / Labs" right={`${LABS.length} labs`} title="Labs" light="Experiments you can press">
-        A lab is a small model of Redis with buttons and sliders. You change something and see what happens. Nothing real can break, and you don&apos;t have to install anything. New here? Start with the first one. Each lab also appears in the lesson that explains it.
-      </PageHead>
-      <details className="reveal">
-        <summary>What do the labels on the right mean?</summary>
-        <ul>
-          <li>
-            <strong>Command simulator:</strong> you type commands, and a small copy of Redis in your browser answers.
-          </li>
-          <li>
-            <strong>Exact calculation:</strong> the numbers come from the same formulas that Redis uses.
-          </li>
-          <li>
-            <strong>Visual simulation:</strong> it shows what happens in the right order. The times are examples, not measurements.
-          </li>
-        </ul>
-      </details>
-      <ul className="items">
-        {LABS.map((l, i) => (
-          <li key={l.id}>
-            <Link className="item" href={`/labs/${l.id}`}>
-              <span className="no">{two(i + 1)}</span>
-              <b>{l.title}</b>
-              <span>{l.blurb}</span>
-              <span className={`tag ${p.labs[l.id] ? "ok" : ""}`}>{p.labs[l.id] ? "used" : l.mode}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <>
+      <div className="page-top wrap">
+        <PageHead label="The labs" right={`${LABS.length} working models`} title="Try things" light="Break them on purpose">
+          A lab is a small model of Redis with buttons and sliders. You change something and see what happens. It runs in your browser, and each lab says what is real in it and what is simplified.
+        </PageHead>
+      </div>
+      {LAB_GROUPS.map(([name, bold, light, from, to], g) => {
+        const mine = LABS.filter((l) => l.module >= from && l.module <= to);
+        const modules = MODULES.filter((m) => m.n >= from && m.n <= to && isReady(m));
+        return (
+          <section key={name} className={`band ${g % 2 ? "" : "dark"}`}>
+            <LabelRow
+              left={`${two(g + 1)} / ${name}`}
+              right={
+                <>
+                  Modules{" "}
+                  {modules.map((m, i) => (
+                    <span key={m.n}>
+                      {i > 0 && ", "}
+                      <Link href={`/modules/${m.slug}`}>{m.n}</Link>
+                    </span>
+                  ))}
+                </>
+              }
+            />
+            <div className="intro">
+              <h2 className="big">
+                <Title text={bold} light={light} />
+              </h2>
+            </div>
+            <div className="lab-tiles">
+              {mine.map((l) => (
+                <LabTile key={l.id} lab={l} />
+              ))}
+            </div>
+          </section>
+        );
+      })}
+    </>
   );
 }
 
+/** What the kinds of labs mean. */
+const MODE: Record<string, string> = {
+  "Command simulator": "You type commands, and a small copy of Redis in your browser answers.",
+  "Exact calculation": "The numbers come from the same formulas that Redis uses.",
+  "Visual simulation": "It shows what happens, in the right order. The times are examples, not measurements.",
+};
 export function LabScreen({ id }: { id: string }) {
   const meta = labById(id);
   const vs = meta?.variants;
   const [v, setV] = useState(vs?.[0][0] ?? "");
   const m = MODULES.find((x) => x.n === meta?.module);
-  if (!meta) return null;
+  if (!meta || !m) return null;
+  const next = LABS[(LABS.indexOf(meta) + 1) % LABS.length]!;
   return (
-    <div className="wrap">
-      <PageHead label={`Lab ${two(LABS.indexOf(meta) + 1)}`} right={m ? `Module ${m.n}: ${m.title}` : undefined} title={meta.title}>
-        {meta.blurb}
-      </PageHead>
-      {vs && <Tabs label="Version of this lab" value={v} options={vs} onChange={setV} />}
-      <h2 className="sr">The lab</h2>
-      <Lab key={v} id={id} variant={v} alone />
-      {m && (
-        <p>
-          Lessons that explain this:{" "}
+    <>
+      <section className={`band page-top lab-top hue hue-${moduleLook(m.n).hue}`}>
+        <div className="lab-cover">
+          <p className="crumb">
+            <Link href="/labs">All labs</Link>, <Link href={`/modules/${m.slug}`}>module {m.n}</Link>
+          </p>
+          <h1>
+            <Title text={meta.title} light={labLook(id).turn} accent />
+          </h1>
+          <div>
+            <p>{meta.blurb}</p>
+            <details className="real">
+              <summary>{meta.mode}. What is real here?</summary>
+              <p>{MODE[meta.mode]}</p>
+              <p>{meta.limits}</p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section className="band lab-bench" aria-label="The lab">
+        {vs && <Tabs label="Version of this lab" value={v} options={vs} onChange={setV} />}
+        <h2 className="sr">The lab</h2>
+        <Lab key={v} id={id} variant={v} alone />
+      </section>
+      <section className="band stone">
+        <LabelRow left="Lessons" right={`Module ${m.n}: ${m.title}`} />
+        <div className="intro">
+          <h2 className="big">
+            <Title text="Want to know why?" light="These lessons explain it" />
+          </h2>
+        </div>
+        <ol className="lab-lessons">
           {m.lessons
             .filter((l) => l.id)
             .map((l, i) => (
-              <span key={l.id}>
-                {i > 0 && ", "}
-                <Link href={`/learn/${l.id}`}>{l.title}</Link>
-              </span>
+              <li key={l.id}>
+                <span className="label">{two(i + 1)}</span>
+                <Link className="arrow-link" href={`/learn/${l.id}`}>
+                  {l.title} <i aria-hidden>↗</i>
+                </Link>
+              </li>
             ))}
-          .
-        </p>
-      )}
-    </div>
+        </ol>
+      </section>
+      <UpNext href={`/labs/${next.id}`} label="Next lab" title={next.title} light={labLook(next.id).turn} />
+    </>
   );
 }
 
 export function PlaygroundScreen() {
   return (
-    <div className="wrap">
-      <PageHead label="04 / Playground" right="A simulated Redis" title="Try any command" light="Nothing can break">
+    <div className="wrap page">
+      <PageHead label="Playground" right="A simulated Redis" title="Try any command" light="Nothing can break">
         This is a small copy of Redis that runs in your browser. It behaves like the real one for more than 100 commands. Nothing you type leaves this page.
       </PageHead>
       <ol style={{ maxWidth: "68ch" }}>
@@ -117,8 +168,8 @@ export function ChallengesScreen() {
   const solved = CHALLENGES.filter((c) => p.challenges[c.id]).length;
   const list = CHALLENGES.filter((c) => f === "all" || !p.challenges[c.id] || c.id === open);
   return (
-    <div className="wrap">
-      <PageHead label="03 / Challenges" right={`${solved} of ${CHALLENGES.length} solved`} title="Small exercises" light="Checked for you">
+    <div className="wrap page">
+      <PageHead label="Challenges" right={`${solved} of ${CHALLENGES.length} solved`} title="Small exercises" light="Checked for you">
         Press a title to open the exercise. The page tells you if your answer is right, and you can try as often as you like. They are in the same order as the lessons. Read the lesson first if you are new to the topic.
       </PageHead>
       <div className="row">
@@ -156,8 +207,8 @@ export function ChallengesScreen() {
 
 export function ProjectsScreen() {
   return (
-    <div className="wrap">
-      <PageHead label="05 / Projects" right={`${PROJECTS.filter((x) => x.href).length} ready, ${PROJECTS.filter((x) => !x.href).length} planned`} title="Build something real" light="One decision at a time">
+    <div className="wrap page">
+      <PageHead label="Projects" right={`${PROJECTS.filter((x) => x.href).length} ready, ${PROJECTS.filter((x) => !x.href).length} planned`} title="Build something real" light="One decision at a time">
         In a project you design a part of a real system. You choose between designs, send test requests through a simulation and see what goes wrong. You don&apos;t write code. It helps if you know the basic commands from module 2.
       </PageHead>
       <ul className="items">
@@ -192,8 +243,8 @@ export function InternalsScreen({ atlas, baseline }: { atlas: AtlasGroup[]; base
   const hit = (s: string) => matches(q, s);
   const groups = atlas.map((g) => ({ ...g, items: g.items.filter((i) => hit(`${i.file} ${i.symbol} ${i.what} ${g.title}`)) })).filter((g) => g.items.length);
   return (
-    <div className="wrap">
-      <PageHead label="08 / Source code map" right={`Redis ${baseline}`} title="Where things are" light="In the Redis source code">
+    <div className="wrap page">
+      <PageHead label="Source code map" right={`Redis ${baseline}`} title="Where things are" light="In the Redis source code">
         This page is for people who want to read the code of Redis itself, which is written in the language C. You don&apos;t need it for the lessons. It lists the most important functions, says what each one does, and links to the exact line on GitHub.
       </PageHead>
       <label className="field" style={{ maxWidth: 420 }}>

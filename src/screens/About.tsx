@@ -8,8 +8,8 @@ import { BASELINE } from "@/engine/redis";
 export function AboutScreen() {
   const planned = LEVELS.flatMap((l) => l.modules).filter((m) => !m.lessons.some((x) => x.id));
   return (
-    <div className="wrap prose" style={{ maxWidth: 860 }}>
-      <PageHead label="10 / About" right="Free, no sign-up" title="About this site">
+    <div className="wrap page about">
+      <PageHead label="About" right="Free, no sign-up" title="About this site">
         Keyspace Lab is a free course about Redis, a very fast database that keeps its data in memory.
       </PageHead>
       <section className="section">

@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Btn, Field, LabFrame, Range, Seg, Stats } from "@/components/ui";
+import { Btn, Field, LabFrame, LabParts, Range, Seg, Stats } from "@/components/ui";
 import { bloomAdd, bloomExists, bloomHash, bloomNew, bloomPositions, bucketsOf, cuckooAdd, cuckooDel, cuckooExists, cuckooNew, setBits, type Cuckoo } from "@/sims/sketch";
 import { CmsPanel, TopKPanel } from "./sketch-counts";
 import { versionTitle } from "./title";
@@ -13,7 +13,7 @@ export function SketchLab({ variant = "" }: { variant?: string }) {
   const [key, setKey] = useState(0);
   const Panel = v === "cuckoo" ? CuckooPanel : v === "cms" ? CmsPanel : v === "topk" ? TopKPanel : BloomPanel;
   return (
-    <LabFrame id="sketch" title={versionTitle("sketch", v)} onReset={() => setKey((k) => k + 1)}>
+    <LabFrame inside id="sketch" title={versionTitle("sketch", v)} onReset={() => setKey((k) => k + 1)}>
       <Panel key={key} />
     </LabFrame>
   );
@@ -59,7 +59,7 @@ function BloomPanel() {
   const answer = asked ? bloomExists(f.b, asked) : null;
   const wasAdded = asked ? /^user:(\d+)$/.test(asked) && Number(asked.slice(5)) < n : false;
   return (
-    <>
+    <LabParts>
       <div className="row end">
         <Range label="Items that you expect" value={capacity} min={50} max={500} step={50} onChange={(c) => (setCapacity(c), setN(0))} />
         <Seg named label="Wrong yes answers you accept" value={error} options={[["0.1", "10%"], ["0.01", "1%"], ["0.001", "0.1%"]]} onChange={(e) => (setError(e), setN(0))} />
@@ -108,7 +108,7 @@ function BloomPanel() {
           </p>
         )}
       </div>
-    </>
+    </LabParts>
   );
 }
 
@@ -143,7 +143,7 @@ function CuckooPanel() {
   const rows = Math.ceil(s.c.numBuckets / per);
   const w = s.c.bucketSize * 20 + 6;
   return (
-    <>
+    <LabParts>
       <div className="row end">
         <Range label="Items that you expect" value={capacity} min={64} max={512} step={64} onChange={(c) => (setCapacity(c), setOps([]))} />
         <Seg named label="Places in one bucket" value={b} options={[["1", "1"], ["2", "2"], ["4", "4"]]} onChange={(x) => (setB(x), setOps([]))} />
@@ -200,6 +200,6 @@ function CuckooPanel() {
         {s.refused > 0 && <p className="verdict no">The filter refused {s.refused} {s.refused === 1 ? "item" : "items"}, because it can&apos;t grow any more.</p>}
         {s.grew > 0 && <p className="verdict no">There was no room any more, not even after moving {s.c.maxIterations} items. So a second filter was added, and every question now has to look there too.</p>}
       </div>
-    </>
+    </LabParts>
   );
 }

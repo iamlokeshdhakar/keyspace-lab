@@ -23,7 +23,8 @@ content/*.md  ->  build-content.mjs  ->  lessons.generated.json  ->  static less
 src/engine    a small Redis: commands, encodings, memory arithmetic, RESP
 src/sims      pure models: persistence, replication, cluster, event loop, eviction, limiter
 src/labs      React labs on top of engine and sims, each loaded on demand
-src/screens   pages: home, path, labs, projects, internals, playground, challenges, progress
+src/data/architecture   components, connections, views and questions of the architecture, with sources
+src/screens   pages: home, path, labs, architecture, projects, internals, playground, challenges, progress
 src/lib       progress in localStorage, small hooks
 ```
 
@@ -256,8 +257,8 @@ The site follows your portfolio's design system. `docs/DESIGN.md` lists the colo
 | Failure | Errors, lost writes, slow commands |
 
 - **Type:** Manrope for headings, DM Sans for reading, JetBrains Mono for anything Redis would print. All are bundled, so no font is fetched from another site.
-- **Lessons:** one step at a time, without a sidebar. A bar on top holds all lessons, the place in the lesson, "One page" and the sources. A dock at the bottom holds the way back and on. Each step has its own address.
-- **Other pages:** a sidebar with all places. On phones a menu card replaces it. Labs and the playground use the full width.
+- **Lessons:** one step at a time, without a sidebar. A bar on top holds the way back to the module, the place in the lesson, "One page" and the sources. A dock at the bottom holds the way back and on. Each step has its own address.
+- **Other pages:** no sidebar. A floating bar on top holds the main places, and its menu holds every page. The path lists all modules, each module has a page of its own, and the labs stand in groups. The look follows Nearest Lab.
 - **Motion:** only state changes move, and `prefers-reduced-motion` is respected.
 - **Themes:** light and dark. The first visit follows the system setting.
 - **Honesty in the interface:** every lab carries its mode and one sentence on what it leaves out. Planned lessons are labelled and never open an empty page.
@@ -299,6 +300,8 @@ You asked for one module at a time, so the roadmap is a queue. A module is finis
 | Module 25 | Transactions and atomicity: 4 lessons (1 added), 1 new lab with 2 views, 4 challenges | Done |
 | Module 26 | Lua and Functions: 5 lessons (2 added), 1 new lab with 5 views, 5 challenges | Done |
 | Module 27 | Pub/Sub and Streams: 5 lessons (2 added), 1 new lab with 5 views, 5 challenges | Done |
+| Design like Nearest Lab | No sidebar: a floating bar, a path, a page for each module, the labs in groups, lab pages in the colour of their module | Done |
+| Architecture | How Redis is built inside: an interactive diagram with nine views, a panel for each of 92 components, 16 questions step by step, all of it as text, a list of what the documentation leaves open, all sources | Done |
 | Modules 28 to 35 | Everything else in the table above | Planned. Drafts exist outside the site |
 | 12 more projects | One by one, with the module they build on | Planned |
 | Real Redis sandbox | Section 7 | Designed. Needs hosting |
@@ -306,6 +309,7 @@ You asked for one module at a time, so the roadmap is a queue. A module is finis
 
 ## 10. In this release
 
+- An architecture section: nine diagrams, 92 components, 146 connections and 16 questions step by step, each statement with its source
 - Home page whose first control is a working command line
 - 153 lessons across 27 modules, step by step or on one page, each with sources and official docs
 - 54 labs, 153 checked challenges, a playground

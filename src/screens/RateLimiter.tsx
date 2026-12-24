@@ -149,7 +149,7 @@ export function RateLimiterScreen() {
   const incrOnly = atomic === "incr" && algo !== "fixed";
   const secs = (ms: number) => Number((ms / 1000).toFixed(ms < 10_000 ? 1 : 0));
   return (
-    <div className="wrap" style={{ maxWidth: 940 }}>
+    <div className="wrap page" style={{ maxWidth: 940 }}>
       <PageHead label="Project 1 / Rate limiter" right="Nine steps" title="Build a rate limiter" light="Step by step">
         A rate limiter is a rule that stops somebody from sending too many requests. For example: each user may send 10 requests a minute. On this page you choose how to count the requests, and you see what each choice lets through.
       </PageHead>

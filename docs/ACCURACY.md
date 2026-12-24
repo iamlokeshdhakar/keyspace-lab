@@ -39,7 +39,8 @@ Each lab's own limits are in `src/data/labs/` and appear under the lab.
 2. Run `npm run content`. Any symbol that moved or vanished is listed by lesson.
 3. Read the release notes against the files the lessons cite. Update the text and the `versions` line.
 4. Run `node scripts/build-reference.mjs <docs checkout>` to refresh the command reference.
-5. Run `npm run verify:redis -- <new binary>` and `npm test`.
+5. Run `REDIS_DOCS=<docs checkout> REDIS_SRC=<redis checkout> npm run verify:architecture -- --write` and correct each statement that it names.
+6. Run `npm run verify:redis -- <new binary>` and `npm test`.
 
 ## Module 1
 
@@ -268,6 +269,20 @@ Member expiration is new in 8.12. That lesson follows the source and the officia
 - **One difference:** after a trim, 7.0.15 still counted removed entries in the lag. The source of 8.12.2 counts only what is left, and the lab does the same.
 - **Calculated, not measured:** the copies in a cluster, and how long a limit lasts.
 - **Advice, not facts:** five tries before you put an entry aside, and an alarm at half of the limit.
+
+## The architecture section
+
+Every statement there carries its source. `src/data/architecture/` holds the page or file and the words that support it.
+
+- **Officially documented** (423 statements): the documentation at redis.io says it, or the commented `redis.conf`, which the documentation names as its reference.
+- **From the source code** (212): the documentation doesn't say it. It was read in the source of 8.12.2, and the link leads to the line.
+- **Simplified** (89): our own short picture.
+
+`npm run verify:architecture` searches all 686 quoted places in a checkout of the documentation (21 December 2026) and of the source. It also compares the default of each of the 90 settings with `config.c`, and searches 899 pages for the 12 topics that the page lists as left open. The last run had no errors.
+
+- **What the script can't check:** whether a sentence says the same as the words it quotes. That was read by hand.
+- **Where the documentation and the code differ:** the page on latency says that the background expiry repeats a round above 25 percent expired keys. The code of 8.12.2 uses 10 percent. The page on sorted sets describes a skip list, but 8.12 uses a B+ tree for large sets. The section says so in both places.
+- **Links to redis.io** lead to the live pages, which can change. The website itself couldn't be reached by the script, so the links were built from the files of the documentation.
 
 ## The audit in simple English
 

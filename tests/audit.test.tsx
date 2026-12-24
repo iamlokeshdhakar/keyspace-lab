@@ -202,10 +202,10 @@ describe("The stylesheets", () => {
     };
     // Only a rule for the class alone can reach a lab. ".theme-switch .track" can't.
     const alone = (c: string) => new RegExp(`(^|[},\\n])\\s*\\.${c}\\s*[{,]`).test(css);
-    const frame = new Set([...classes(join("src", "components", "Shell.tsx"))].filter(alone));
-    expect(frame.has("app")).toBe(true);
+    const frame = new Set([join("src", "components", "Shell.tsx"), join("src", "components", "Tiles.tsx"), join("src", "screens", "Learn.tsx"), join("src", "screens", "Module.tsx")].flatMap((f) => [...classes(f)]).filter(alone));
+    expect(frame.has("float")).toBe(true);
     // Small helpers that are meant for every place.
-    const shared = new Set(["row", "btn", "small", "muted", "sr-only"]);
+    const shared = new Set(["row", "btn", "small", "muted", "sr-only", "cap"]);
     const clash = files(join("src", "labs")).flatMap((f) => [...classes(f)].filter((c) => frame.has(c) && !shared.has(c)).map((c) => `${f}: ${c}`));
     expect(clash).toEqual([]);
   });

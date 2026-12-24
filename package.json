@@ -15,6 +15,7 @@
     "typecheck": "npm run content && next typegen && tsc --noEmit",
     "lint": "eslint .",
     "test": "npm run content && vitest run",
+    "verify:architecture": "node scripts/verify-architecture.mjs",
     "verify:redis": "node scripts/verify-redis.mjs",
     "verify:ext": "node scripts/verify-ext.mjs"
   },

@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Btn, Range, Seg, Stats } from "@/components/ui";
+import { Btn, LabParts, Range, Seg, Stats } from "@/components/ui";
 import { makeRng } from "@/engine/util";
 import { cmsIncr, cmsNew, cmsQuery, topkAdd, topkList, topkNew, trueCounts, zipfStream } from "@/sims/sketch";
 
@@ -25,7 +25,7 @@ export function CmsPanel() {
   }, [width, depth, n]);
   const cell = Math.max(2, Math.floor(560 / width));
   return (
-    <>
+    <LabParts>
       <div className="row end">
         <Range label="Counters in one row (width)" value={width} min={20} max={400} step={20} onChange={setWidth} />
         <Range label="Rows (depth)" value={depth} min={1} max={8} onChange={setDepth} />
@@ -77,7 +77,7 @@ export function CmsPanel() {
       <p className="muted small" aria-live="polite" style={{ margin: 0 }}>
         The answer is the smallest of {depth} {depth === 1 ? "counter" : "counters"}, one from each row. It is never too low. The first five items in the table are the most frequent ones. The last three were seen only once.
       </p>
-    </>
+    </LabParts>
   );
 }
 
@@ -101,7 +101,7 @@ export function TopKPanel() {
     return { list, truth: new Map(truth), topTrue: truth.slice(0, k), hits: list.filter((x) => top.has(x.item)).length, expelled };
   }, [k, width, decay, n]);
   return (
-    <>
+    <LabParts>
       <div className="row end">
         <Range label="How many to find (k)" value={k} min={3} max={10} onChange={setK} />
         <Range label="Places in one row (width)" value={width} min={4} max={64} step={4} onChange={setWidth} />
@@ -146,6 +146,6 @@ export function TopKPanel() {
       <p className="muted small" aria-live="polite" style={{ margin: 0 }}>
         The numbers can be a little too low, because items that share a place make each other smaller.
       </p>
-    </>
+    </LabParts>
   );
 }

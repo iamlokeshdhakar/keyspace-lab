@@ -1,12 +1,49 @@
 "use client";
-import { createContext, useContext, useEffect, useId, useRef, type ReactNode } from "react";
+import { Children, cloneElement, createContext, Fragment, isValidElement, useContext, useEffect, useId, useRef, type ReactNode } from "react";
 import { labById } from "@/data/labs";
 import { Title } from "./brand";
 import { markLab } from "@/lib/progress";
 
 export const LabContext = createContext<{ variant?: string; alone: boolean; run: number; restart?: () => void }>({ alone: false, run: 0 });
 
-export function LabFrame({ id, title, onReset, children }: { id: string; title?: string; onReset?: () => void; children: ReactNode }) {
+/** What starts a lab and only sets something: it goes to the side, and the picture gets the room. */
+const isControl = (c: ReactNode) => {
+  if (!isValidElement<{ className?: string }>(c)) return false;
+  if (c.type === Range || c.type === Seg || c.type === Pick || c.type === Field || c.type === Btn || c.type === Tabs) return true;
+  return typeof c.type === "string" && /(^| )(row|check|presets|seg|seg-named|side)( |$)/.test(c.props.className ?? "");
+};
+/** The parts of a lab, also those inside a fragment. */
+const flat = (children: ReactNode, under = ""): ReactNode[] =>
+  Children.toArray(children).flatMap((c) => {
+    if (!isValidElement<{ children?: ReactNode }>(c)) return [c];
+    const key = `${under}${c.key}`;
+    return c.type === Fragment ? flat(c.props.children, key) : [under ? cloneElement(c, { key }) : c];
+  });
+/** How many parts at the start belong to the side: controls, and a sentence that leads to one. */
+function sideParts(parts: ReactNode[]): number {
+  let n = 0;
+  while (n < parts.length && (isControl(parts[n]) || (isValidElement(parts[n]) && (parts[n] as { type: unknown }).type === "p" && isControl(parts[n + 1])))) n++;
+  return n < parts.length ? n : 0;
+}
+
+/** The controls of a lab at the side, and the rest on the dark stage. */
+export function LabParts({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
+  const parts = flat(children);
+  const cut = wide ? 0 : sideParts(parts);
+  return (
+    <div className={`lab-body ${cut ? "beside" : ""}`}>
+      {cut > 0 && <div className="lab-side">{parts.slice(0, cut)}</div>}
+      <div className="lab-stage dark">{parts.slice(cut)}</div>
+    </div>
+  );
+}
+
+/**
+ * The frame of every lab: the controls at the side, the picture on a dark stage. A lab writes its parts one below the other,
+ * and the controls that it begins with move to the side. In a narrow place they stand above the stage. `wide` keeps
+ * everything on the stage. With `inside`, the lab brings its own LabParts.
+ */
+export function LabFrame({ id, title, onReset, wide = false, inside = false, children }: { id: string; title?: string; onReset?: () => void; wide?: boolean; inside?: boolean; children: ReactNode }) {
   const meta = labById(id);
   const { variant, alone, run, restart } = useContext(LabContext);
   const reset = useRef<HTMLButtonElement>(null);
@@ -15,22 +52,24 @@ export function LabFrame({ id, title, onReset, children }: { id: string; title?:
     if (run) reset.current?.focus({ preventScroll: true });
   }, [run]);
   const start = typeof meta?.start === "object" ? meta.start[variant || (meta.variants?.[0][0] ?? "")] : meta?.start;
+  const again = onReset && (
+    <button ref={reset} type="button" className="btn quiet reset" onClick={() => (onReset(), restart?.())}>
+      Reset <span aria-hidden>↺</span>
+    </button>
+  );
   return (
-    <div role="group" className="lab" aria-label={`${title ?? meta?.title} lab`} onClickCapture={(e) => !reset.current?.contains(e.target as Node) && markLab(id)} onChangeCapture={() => markLab(id)}>
+    <div role="group" className={`lab ${alone ? "alone" : ""}`} aria-label={`${title ?? meta?.title} lab`} onClickCapture={(e) => !reset.current?.contains(e.target as Node) && markLab(id)} onChangeCapture={() => markLab(id)}>
       <div className="lab-head">
-        <h3>
+        {/* On its own page, the lab has its name at the top already. */}
+        <h3 className={alone && (!title || title === meta?.title) ? "sr" : ""}>
           <Title text={title ?? meta?.title ?? id} />
         </h3>
-        <span className="tag">{meta?.mode}</span>
-        {onReset && (
-          <button ref={reset} type="button" className="btn quiet" onClick={() => (onReset(), restart?.())}>
-            Reset
-          </button>
-        )}
+        {!alone && <span className="tag">{meta?.mode}</span>}
+        {again}
       </div>
       {(meta?.goal || (alone && start)) && (
         <div className="lab-lead">
-          {meta?.goal && <p>{meta.goal}</p>}
+          {meta?.goal && !alone && <p>{meta.goal}</p>}
           {alone && start && (
             <p>
               <strong>Start here:</strong> {start}
@@ -38,10 +77,12 @@ export function LabFrame({ id, title, onReset, children }: { id: string; title?:
           )}
         </div>
       )}
-      <div className="lab-body">{children}</div>
-      <p className="lab-foot" style={{ margin: 0 }}>
-        <strong>What is simplified here:</strong> {meta?.limits}
-      </p>
+      {inside ? children : <LabParts wide={wide}>{children}</LabParts>}
+      {!alone && (
+        <p className="lab-foot">
+          <strong>What is simplified here:</strong> {meta?.limits}
+        </p>
+      )}
     </div>
   );
 }

@@ -91,3 +91,12 @@ You write sections and blocks. `src/lib/steps.ts` cuts them into steps. No text 
 ## Adding a source walkthrough
 
 `content/walkthroughs/<id>.json` holds a short excerpt and its steps. A lesson shows it with `:::lab source <id>`.
+
+## The architecture section
+
+Each component stands in `src/data/architecture/parts/`, each connection in `links.ts`, the pictures in `views.ts` and the questions in `flows.ts`.
+
+- `f("Statement.", "page: words from the page")` is documented. `f("Statement.", "file.c function: words from a comment")` comes from the source code. `own("Statement.")` is simplified.
+- Quote the words that prove the statement, not the title of the page. Write the statement in your own simple words.
+- A component needs all sections, at least one connection, one lesson and a place in one view.
+- Run `npm run verify:architecture -- --write` with `REDIS_DOCS` and `REDIS_SRC`. It finds the section or the line for each quote and writes `sources.generated.json`. Then run `npm test`.

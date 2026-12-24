@@ -108,10 +108,10 @@ describe("walking through a lesson", () => {
     press("Next task");
     expect(document.querySelector(".tasks li.on")!.textContent).toBe(document.querySelectorAll(".tasks li")[1]!.textContent);
   });
-  it("lists the steps and all lessons, and marks the lesson as finished at the end", () => {
+  it("lists the steps, leads back to the module, and marks the lesson as finished at the end", () => {
     open(`#${steps.at(-1)!.id}`);
     expect(document.querySelectorAll(".step-list li")).toHaveLength(steps.length);
-    expect(document.querySelectorAll('.sheet .path a[href^="/learn/"]').length).toBe(content.lessons.length);
+    expect(document.querySelector(".bar-back")?.getAttribute("href")).toMatch(/^\/modules\/lists/);
     const next = document.querySelector<HTMLAnchorElement>(".dock a")!;
     expect(next.textContent).toContain("Next lesson");
     next.addEventListener("click", (e) => e.preventDefault());
@@ -141,7 +141,7 @@ describe("one page and the panels", () => {
     open();
     const panel = document.querySelector<HTMLDialogElement>('dialog[aria-label="Where these facts come from"]')!;
     expect(panel.open).toBe(false);
-    press("Sources");
+    press(/^Sources/);
     expect(panel.open).toBe(true);
     expect(panel.querySelectorAll('a[href^="https://"]')).toHaveLength(lesson.refs.length);
     press("Close: Where these facts come from");

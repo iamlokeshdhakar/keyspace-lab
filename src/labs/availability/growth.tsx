@@ -35,7 +35,7 @@ function PlanLab({ variant }: { variant: string }) {
   const fits = p.first.used <= 1;
   return (
     <LabFrame id="growth" title={TITLES[variant] ?? TITLES.capacity} onReset={() => setS(start)}>
-      <div className="cols2">
+      <div className="cols2 side">
         <div role="group" className="stack" aria-label="The program">
           <h4>The program</h4>
           <Range label="Commands in a second" value={s.ops} min={10} max={1000} step={10} unit="k" onChange={set("ops")} />

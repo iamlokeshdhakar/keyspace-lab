@@ -1,6 +1,9 @@
 /* A lesson is walked, not scrolled: one step fills the screen, with a bar on top and the way on at the bottom. */
 .lesson-bar { position: fixed; z-index: 30; top: 12px; left: 0; right: 0; margin: 0 auto; width: min(1180px, 100% - 30px); min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 3px 18px 3px 22px; border-radius: 999px; background: var(--raised); box-shadow: var(--shadow-nav); font-size: 14px; }
 .lesson-bar .logo { font-size: 22px; }
+.bar-back { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 16px; border: 1px solid var(--line-strong); border-radius: 999px; text-decoration: none; white-space: nowrap; }
+.bar-back:hover { background: var(--panel); color: inherit; }
+.bar-btn .count { display: inline-grid; place-items: center; min-width: 24px; height: 24px; margin-left: 4px; padding: 0 6px; border-radius: 12px; background: var(--panel); font-size: 12px; }
 .bar-btn { min-height: 44px; padding: 4px 14px; border: 1px solid transparent; border-radius: 999px; background: none; cursor: pointer; white-space: nowrap; }
 .bar-btn.framed { border-color: var(--line-strong); min-height: 40px; }
 .bar-btn:hover { background: var(--panel); }
@@ -10,8 +13,19 @@
 .segs .now { background: var(--accent); }
 .segs .tall { height: 12px; }
 
-.lstep { min-height: 100vh; min-height: 100dvh; padding: 92px var(--gutter) 108px; }
-.lstep > * { max-width: 1080px; margin-inline: auto; }
+.lstep { position: relative; min-height: 100vh; min-height: 100dvh; padding: 92px var(--gutter) 108px; overflow: clip; }
+.lstep > * { max-width: 1240px; margin-inline: auto; }
+/* Each kind of step has its own ground */
+.lstep.stone { background: var(--bg-2); }
+.lstep:is(.is-check, .is-challenge) { background: var(--mist); --line: #9c9db3; --panel: color-mix(in srgb, var(--mist) 60%, var(--bg)); }
+:root[data-theme="dark"] .lstep:is(.is-check, .is-challenge) { --line: #5a5c7c; }
+.lstep.is-lab { background: var(--stage); }
+/* No box of its own, so that the tasks can stay in view while the lab scrolls. */
+.hands-top { display: contents; }
+.hands-after.dark { background: none; }
+.is-challenge .chal { background: var(--bg); border-color: transparent; --line: var(--line-strong); }
+.is-check .opt { border-top-color: transparent; border-radius: var(--r-tile); margin-bottom: 8px; padding-inline: 16px; }
+.is-check .opt:not(.right, .wrong) { background: var(--bg); }
 html.js .player:not(.all) > .lstep:not(.on) { display: none; }
 .player.all > .lstep { min-height: 0; padding-block: 34px; scroll-margin-top: 50px; }
 .player.all > .lstep.is-start { padding-top: 92px; }
@@ -23,7 +37,10 @@ html:not(.js) .dock, html:not(.js) .bar-btn, html:not(.js) .segs, html:not(.js) 
 .step-title.again { font-size: clamp(22px, 1.9vw, 27px); line-height: 1.16; letter-spacing: -0.04em; }
 
 /* The first step */
-.start h1 { font-size: clamp(32px, 3.6vw, 48px); max-width: 22ch; }
+.start h1 { font-size: clamp(32px, 3.9vw, 56px); line-height: 1.02; letter-spacing: -0.06em; max-width: 20ch; }
+.start-main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(140px, 19vw, 240px); gap: 16px clamp(24px, 4vw, 64px); align-items: center; }
+.start-main .art { width: 100%; height: auto; }
+.lstep .rings { position: absolute; margin: 0; max-width: none; }
 .start .lead { margin: 16px 0 14px; max-width: 62ch; font-size: 18px; line-height: 1.6; }
 .read-as { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
 .read-as .btn[aria-pressed="true"] { background: var(--active); border-color: var(--active); color: var(--active-ink); }
@@ -63,7 +80,7 @@ html.js .player:not(.all) .tasks li:not(.on) { display: none; }
 .player.all .tasks-nav { display: none; }
 .tasks-nav { display: flex; align-items: center; gap: 10px; font-size: 14px; white-space: nowrap; color: var(--ink-2); }
 .player:not(.all) .hands .lead ~ .lab .lab-lead { display: none; }
-.lstep .lab-head { padding-block: 8px; }
+.lstep.is-lab .lab { margin: 0; }
 .lstep .chal { margin-top: 20px; }
 @media (min-width: 1000px) {
   .player .lab-split > * { position: sticky; top: 78px; align-self: start; }
@@ -78,7 +95,7 @@ html.js .player:not(.all) .tasks li:not(.on) { display: none; }
 .asking .quiz { margin-top: 20px; }
 .ending-cols { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px 56px; margin-top: 20px; }
 .score { margin: 10px 0 16px; font: 700 26px/1.2 var(--font-display); letter-spacing: -0.04em; }
-@media (max-width: 767px) { .ending-cols, .start-foot { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 767px) { .start-main .art { display: none; } .ending-cols, .start-foot, .start-main { grid-template-columns: minmax(0, 1fr); } }
 
 /* The dock */
 .dock { position: fixed; z-index: 25; bottom: 14px; left: 0; right: 0; margin: 0 auto; width: min(620px, 100% - 24px); display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px; border-radius: 999px; background: var(--raised); box-shadow: var(--shadow-object); }
@@ -97,8 +114,6 @@ html.js .player:not(.all) .tasks li:not(.on) { display: none; }
 .sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
 .sheet h3 { margin: 26px 0 12px; }
 .sheet .refs li { grid-template-columns: minmax(0, 1fr); }
-.sheet .path summary, .sheet .path li a, .sheet .path li span.off { font-size: 16px; min-height: 44px; align-items: center; }
-.sheet .path .dot { margin-top: 0; }
 .step-list { list-style: none; padding: 0; margin: 0 0 20px; border-bottom: 1px solid var(--line); }
 .step-list li { margin: 0; border-top: 1px solid var(--line); }
 .step-list button { width: 100%; min-height: 50px; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px; border: 0; background: none; text-align: left; cursor: pointer; line-height: 1.4; }
@@ -118,7 +133,6 @@ html.js .player:not(.all) .tasks li:not(.on) { display: none; }
   .tasks { flex-wrap: wrap; }
   .tasks-nav { width: 100%; justify-content: space-between; }
   .hands .lab { margin-inline: calc(12px - var(--gutter)); }
-  .lstep .lab-body { padding: 14px; gap: 14px; }
 }
 @media (max-width: 420px) {
   .lesson-bar { gap: 0; padding-inline: 10px 12px; }

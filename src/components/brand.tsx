@@ -47,14 +47,17 @@ export function LabelRow({ left, right }: { left: ReactNode; right?: ReactNode }
   );
 }
 
+/** The top of a page: a label, the name in two weights, and one paragraph beside it. */
 export function PageHead({ label, right, title, light, children }: { label: string; right?: ReactNode; title: string; light?: string; children?: ReactNode }) {
   return (
     <header className="head-block">
       <LabelRow left={label} right={right} />
-      <h1>
-        <Title text={title} light={light} accent />
-      </h1>
-      {children && <p>{children}</p>}
+      <div className="intro">
+        <h1 className="mega">
+          <Title text={title} light={light} accent />
+        </h1>
+        {children && <p className="lead-in">{children}</p>}
+      </div>
     </header>
   );
 }

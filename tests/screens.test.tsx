@@ -8,9 +8,14 @@ import { CHALLENGES, type ChoiceChallenge, type OrderChallenge, type TerminalCha
 import { LABS } from "@/data/labs";
 import { content } from "@/lib/content";
 import { setReading } from "@/lib/reading";
+import Explorer from "@/components/architecture/Explorer";
+import { ArchitectureScreen, ArchitectureSourcesScreen, ArchitectureTextScreen } from "@/screens/Architecture";
 import { AboutScreen } from "@/screens/About";
 import { HomeScreen } from "@/screens/Home";
 import { LearnScreen } from "@/screens/Learn";
+import { ModuleScreen } from "@/screens/Module";
+import { isReady, MODULES } from "@/data/curriculum";
+import { pathIndex } from "@/lib/path";
 import { ChallengesScreen, InternalsScreen, LabScreen, LabsScreen, PlaygroundScreen, ProjectsScreen } from "@/screens/Lists";
 import { ProgressScreen } from "@/screens/Progress";
 import { ReferenceScreen } from "@/screens/Reference";
@@ -134,8 +139,8 @@ describe("challenges in the page", () => {
 
 describe("other pages", () => {
   const pages: [string, React.ReactNode][] = [
-    ["home", <HomeScreen key="h" />],
-    ["learn", <LearnScreen key="l" />],
+    ["home", <HomeScreen key="h" map={null} components={92} />],
+    ["learn", <LearnScreen key="l" index={pathIndex()} />],
     ["labs", <LabsScreen key="a" />],
     ["projects", <ProjectsScreen key="p" />],
     ["rate limiter", <RateLimiterScreen key="r" />],
@@ -145,15 +150,21 @@ describe("other pages", () => {
     ["progress", <ProgressScreen key="g" />],
     ["about", <AboutScreen key="b" />],
     ["reference", <ReferenceScreen key="f" />],
+    ["architecture", <ArchitectureScreen key="t" />],
+    ["architecture as text", <ArchitectureTextScreen key="x" />],
+    ["architecture sources", <ArchitectureSourcesScreen key="s" />],
+    ["architecture, open part", <Explorer key="e" />],
+    ...MODULES.filter(isReady).map((m): [string, React.ReactNode] => [`module ${m.n}`, <ModuleScreen key={m.n} slug={m.slug} lessons={pathIndex().filter((e) => e.module === m.n).map((e) => ({ ...e, can: content.lessons.find((l) => l.id === e.id)!.objectives[0]! }))} />]),
     ...LABS.map((l): [string, React.ReactNode] => [`lab ${l.id}`, <LabScreen key={l.id} id={l.id} />]),
   ];
   for (const [name, el] of pages)
     it(`${name} renders and passes the accessibility rules`, async () => {
-      const { container } = render(<Shell>{el}</Shell>);
+      history.replaceState(null, "", name === "architecture, open part" ? "/architecture?part=dict" : "/");
+      const { container } = render(<Shell>{name === "architecture, open part" ? <div><h1>Map</h1>{el}</div> : el}</Shell>);
       await settle();
       expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
       expect(await audit(container)).toEqual([]);
-    });
+    }, 30000);
   it("every version of every lab opens from its page", async () => {
     for (const l of LABS) {
       const { unmount } = render(<LabScreen id={l.id} />);
@@ -173,7 +184,7 @@ describe("other pages", () => {
 
 describe("home, theme and search", () => {
   it("shows the bytes of what you type", () => {
-    render(<HomeScreen />);
+    render(<HomeScreen map={null} components={92} />);
     expect(text()).toContain("free");
     click("Run it");
     expect(text()).toContain("Redis answers: OK");

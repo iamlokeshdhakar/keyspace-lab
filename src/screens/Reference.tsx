@@ -95,8 +95,8 @@ export function ReferenceScreen() {
   const counts: Record<Part, number> = { commands: cmds.length, topics: topics.flatMap((g) => g.items).length, settings: settings.flatMap((g) => g.items).length, errors: errors.length };
   const name = (p: Part, s: string): [Part, string] => [p, q ? `${s} (${counts[p]})` : s];
   return (
-    <div className="wrap">
-      <PageHead label="06 / Look up a command" right={`Redis ${BASELINE}`} title="Look up a command" light="Or a topic, a setting, an error">
+    <div className="wrap page">
+      <PageHead label="Look up a command" right={`Redis ${BASELINE}`} title="Look up a command" light="Or a topic, a setting, an error">
         Type a word in the search box, or choose a group. Press a command to see how to write it, and to find the lesson and the official page about it.
       </PageHead>
       <details className="reveal">

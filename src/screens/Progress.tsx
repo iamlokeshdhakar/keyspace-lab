@@ -31,8 +31,8 @@ export function ProgressScreen() {
   const started = MODULES.filter((m) => m.lessons.some((l) => l.id));
   const days = streak(p.days);
   return (
-    <div className="wrap">
-      <PageHead label="09 / My progress" right="Saved in this browser" title="My progress" light="Only you can see it">
+    <div className="wrap page">
+      <PageHead label="My progress" right="Saved in this browser" title="My progress" light="Only you can see it">
         This page remembers what you finished. It is saved only in this browser, on this device. If you clear the browser&apos;s data or use another computer, it starts from zero.
       </PageHead>
       {resume ? (

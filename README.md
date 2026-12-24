@@ -71,6 +71,7 @@ Your progress and your choice of light or dark are saved only in your browser. T
 | `npm test` | Tests the simulated Redis, the labs, the pages, accessibility and the language rules |
 | `npm run typecheck`, `npm run lint` | TypeScript and ESLint |
 | `npm run verify:redis`, `npm run verify:ext` | Compare the simulated Redis with a real `redis-server` on your computer (optional) |
+| `npm run verify:architecture` | Search every quoted source of the architecture section in a checkout of the Redis documentation and source (optional) |
 
 | Folder or file | What is in it |
 |---|---|
@@ -78,6 +79,7 @@ Your progress and your choice of light or dark are saved only in your browser. T
 | `src/engine/` | The simulated Redis: commands, memory sizes, replies |
 | `src/sims/`, `src/labs/` | The models behind the labs, and the labs themselves |
 | `src/screens/`, `src/app/` | The pages |
+| `src/data/architecture/` | The components, connections, views and questions of the architecture section |
 | `src/data/` | Lists of lessons, labs, exercises, projects and commands |
 | `docs/PLAIN-ENGLISH.md` | How to write for this site |
 | `docs/AUTHORING.md` | How to add a lesson, a lab or an exercise |

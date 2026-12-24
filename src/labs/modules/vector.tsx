@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Btn, LabFrame, Range, Seg, Stats } from "@/components/ui";
+import { Btn, LabFrame, LabParts, Range, Seg, Stats } from "@/components/ui";
 import { makeRng } from "@/engine/util";
 import { versionTitle } from "./title";
 import { build, samplePoints, search, type Graph, type Quant } from "@/sims/hnsw";
@@ -19,7 +19,7 @@ export function VectorLab({ variant = "" }: { variant?: string }) {
   const [key, setKey] = useState(0);
   const Body = variant === "tradeoffs" ? Tradeoffs : Layers;
   return (
-    <LabFrame id="vector" title={versionTitle("vector", variant)} onReset={() => setKey((k) => k + 1)}>
+    <LabFrame inside id="vector" title={versionTitle("vector", variant)} onReset={() => setKey((k) => k + 1)}>
       <Body key={key} />
     </LabFrame>
   );
@@ -53,8 +53,10 @@ function Layers() {
   const seen = new Set(r.layers.slice(0, at + 1).flatMap((x) => x.visited));
   const perLayer = Array.from({ length: g.maxLevel + 1 }, (_, l) => g.nodes.filter((x) => x.level >= l).length);
   return (
-    <>
-      <Controls m={m} setM={(v) => (setM(v), setStep(0))} efc={efc} setEfc={(v) => (setEfc(v), setStep(0))} quant={quant} setQuant={(q) => (setQuant(q), setStep(0))} />
+    <LabParts>
+      <div className="side">
+        <Controls m={m} setM={(v) => (setM(v), setStep(0))} efc={efc} setEfc={(v) => (setEfc(v), setStep(0))} quant={quant} setQuant={(q) => (setQuant(q), setStep(0))} />
+      </div>
       <div className="row end">
         <Range label="Your point: left to right" value={qx} min={-1} max={1} step={0.05} onChange={(v) => (setQx(v), setStep(0))} />
         <Range label="Your point: bottom to top" value={qy} min={-1} max={1} step={0.05} onChange={(v) => (setQy(v), setStep(0))} />
@@ -97,7 +99,7 @@ function Layers() {
           : "No points."}
         {last && r.recall < 1 ? ` The dashed circles are nearer points that the search didn't find.` : ""}
       </p>
-    </>
+    </LabParts>
   );
 }
 
@@ -116,8 +118,10 @@ function Tradeoffs() {
   );
   const links = g.nodes.reduce((s, x) => s + x.links.reduce((a, l) => a + l.length, 0), 0);
   return (
-    <>
-      <Controls m={m} setM={setM} efc={efc} setEfc={setEfc} quant={quant} setQuant={setQuant} />
+    <LabParts>
+      <div className="side">
+        <Controls m={m} setM={setM} efc={efc} setEfc={setEfc} quant={quant} setQuant={setQuant} />
+      </div>
       <Stats
         items={[
           ["Points", g.nodes.length],
@@ -151,6 +155,6 @@ function Tradeoffs() {
       <p className="muted small" style={{ margin: 0 }}>
         These are averages of 60 searches. The points here have only two numbers, so BIN keeps only two bits of each point. Real vectors have hundreds of numbers, so BIN works much better there.
       </p>
-    </>
+    </LabParts>
   );
 }

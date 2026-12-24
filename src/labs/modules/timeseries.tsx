@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Btn, LabFrame, Log, Range, Seg, Stats } from "@/components/ui";
+import { Btn, LabFrame, LabParts, Log, Range, Seg, Stats } from "@/components/ui";
 import { versionTitle } from "./title";
 import { newSeries, reading, tsAdd, visible, type Agg, type Clock, type Dup, type Series, type Shape, type TsBits } from "@/sims/timeseries";
 
@@ -11,7 +11,7 @@ export function TimeSeriesLab({ variant = "" }: { variant?: string }) {
   const [key, setKey] = useState(0);
   const Body = variant === "retention" ? Retention : Compression;
   return (
-    <LabFrame id="timeseries" title={versionTitle("timeseries", variant)} onReset={() => setKey((k) => k + 1)}>
+    <LabFrame inside id="timeseries" title={versionTitle("timeseries", variant)} onReset={() => setKey((k) => k + 1)}>
       <Body key={key} />
     </LabFrame>
   );
@@ -40,7 +40,7 @@ function Compression() {
   const bits = coded.reduce((n, r) => n + (r.bits as TsBits).tsBits + (r.bits as TsBits).valBits, 0);
   const per = coded.length ? bits / coded.length : 0;
   return (
-    <>
+    <LabParts>
       <div className="row end">
         <Seg named label="When the numbers arrive" value={clock} options={[["regular", "Exactly every second"], ["jittery", "A little early or late"]]} onChange={(c) => (setClock(c), restart())} />
         <Seg named label="The numbers" value={shape} options={[["steady", "Always 21.5"], ["drift", "Sometimes 0.1 more"], ["noisy", "Always different"]]} onChange={(x) => (setShape(x), restart())} />
@@ -86,7 +86,7 @@ function Compression() {
         </table>
       </div>
       {!rows.length && <p className="muted small">Add a sample. The first one is stored without compression, in 128 bits.</p>}
-    </>
+    </LabParts>
   );
 }
 
@@ -120,7 +120,7 @@ function Retention() {
   };
   const shown = visible(s).length;
   return (
-    <>
+    <LabParts>
       <div className="row end">
         <Seg named label="Size of a chunk" value={chunk} options={[["128", "128 B"], ["512", "512 B"], ["4096", "4 KB"]]} onChange={(c) => (setChunk(c), restart(c))} />
         <Range label="Keep for (RETENTION)" unit=" s" value={retention} min={0} max={60} step={5} onChange={(r) => (setRetention(r), restart(chunk, r))} />
@@ -167,6 +167,6 @@ function Retention() {
         </div>
       )}
       <Log entries={log} />
-    </>
+    </LabParts>
   );
 }

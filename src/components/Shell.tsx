@@ -3,22 +3,27 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { BASELINE } from "@/engine/redis";
-import { lessonContext } from "@/data/curriculum";
+import { lessonContext, READY_LESSONS } from "@/data/curriculum";
+import { useProgress } from "@/lib/progress";
 import { SITE } from "@/site";
-import { Go, two } from "./brand";
+import { ArrowLink, Go, two } from "./brand";
 
+/** Every page, for the menu and the foot of the site. */
 export const NAV = [
-  ["/learn", "Lessons"],
+  ["/learn", "Path"],
   ["/labs", "Labs"],
-  ["/challenges", "Challenges"],
-  ["/playground", "Playground"],
+  ["/architecture", "Architecture"],
   ["/system-design", "Projects"],
+  ["/challenges", "Challenges"],
   ["/reference", "Look up a command"],
+  ["/playground", "Playground"],
   ["/glossary", "Word list"],
   ["/internals", "Source code map"],
   ["/progress", "My progress"],
   ["/about", "About this site"],
 ] as const;
+/** The places in the bar at the top. The rest is one press away, in the menu. */
+const MAIN = NAV.slice(0, 5);
 
 /**
  * Runs before the first paint: says that scripts work, and sets the theme, so that the page never flashes the wrong one.
@@ -52,15 +57,11 @@ export function ThemeSwitch() {
         }
       }}
     >
-      <span className="track" aria-hidden>
-        <svg className="sun" width="16" height="16" viewBox="0 0 16 16">
-          <circle cx="8" cy="8" r="3" fill="currentColor" />
-          <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5L13 13M13 3l-1.5 1.5M4.5 11.5L3 13" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-        </svg>
-        <svg className="moon" width="16" height="16" viewBox="0 0 16 16">
-          <path d="M13.2 10A5.8 5.8 0 0 1 6 2.8a5.8 5.8 0 1 0 7.2 7.2z" fill="currentColor" />
-        </svg>
-      </span>
+      {/* A circle, half filled. The side that is filled changes with the theme. */}
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden>
+        <circle cx="9" cy="9" r="7.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        <path d="M9 1.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" />
+      </svg>
     </button>
   );
 }
@@ -73,7 +74,7 @@ export function Logo({ onClick }: { onClick?: () => void }) {
   );
 }
 
-const here = (path: string, href: string) => (path === href || path.startsWith(`${href}/`) ? "page" : undefined);
+const here = (path: string, href: string) => (path === href || path.startsWith(`${href}/`) || (href === "/learn" && path.startsWith("/modules/")) ? "page" : undefined);
 
 function MenuButton({ open, toggle }: { open: boolean; toggle: () => void }) {
   return (
@@ -158,91 +159,69 @@ export function Menu() {
   );
 }
 
+/** Start, or go back to where the reader was. */
+function Resume() {
+  const { last } = useProgress();
+  const id = last && lessonContext(last) ? last : null;
+  return <Go href={`/learn/${id ?? READY_LESSONS[0]!.id}`}>{id ? "Continue" : "Start"}</Go>;
+}
+
+function Foot() {
+  return (
+    <footer className="foot dark">
+      <div className="foot-in">
+        <div className="foot-row">
+          <Logo />
+          <nav aria-label="All pages, at the end">
+            {NAV.map(([href, label]) => (
+              <ArrowLink key={href} href={href}>
+                {label}
+              </ArrowLink>
+            ))}
+            {SITE.home && <a href={SITE.home}>All labs</a>}
+          </nav>
+        </div>
+        <div className="foot-row line">
+          <p>
+            Checked against Redis {BASELINE}. An independent learning project: Redis Ltd. did not make it and does not support it. Redis is a trademark of Redis Ltd. <Link href="/about">How the facts were checked</Link>
+          </p>
+          <button type="button" className="btn quiet" onClick={() => window.scrollTo({ top: 0 })}>
+            Back to top ↑
+          </button>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
 export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname() ?? "/";
-  const skip = (
-    <button type="button" className="skip" onClick={() => document.getElementById("content")?.focus()}>
-      Skip the menu
-    </button>
-  );
-  if (path === "/")
-    return (
-      <>
-        {skip}
+  // A lesson brings its own bar and its own way on.
+  const lesson = path.startsWith("/learn/") && !!lessonContext(path.slice(7).replace(/\/$/, ""));
+  return (
+    <>
+      <button type="button" className="skip" onClick={() => document.getElementById("content")?.focus()}>
+        Skip the menu
+      </button>
+      {!lesson && (
         <header className="float">
           <Logo />
           <nav aria-label="Main">
-            {NAV.slice(0, 5).map(([href, label]) => (
-              <Link key={href} href={href}>
+            {MAIN.map(([href, label]) => (
+              <Link key={href} href={href} aria-current={here(path, href)}>
                 {label}
               </Link>
             ))}
           </nav>
           <ThemeSwitch />
-          <Go href="/learn">Start learning</Go>
+          <Resume />
           <Menu />
         </header>
-        <main id="content" tabIndex={-1} style={{ outline: "none" }}>
-          {children}
-        </main>
-      </>
-    );
-  // A lesson brings its own bar and its own way on, so nothing stands beside it.
-  if (path.startsWith("/learn/") && lessonContext(path.slice(7).replace(/\/$/, "")))
-    return (
-      <>
-        {skip}
-        <main id="content" tabIndex={-1} style={{ outline: "none" }}>
-          {children}
-        </main>
-      </>
-    );
-  return (
-    <>
-      {skip}
-      <div className="app">
-        <header className="phone-bar">
-          <Logo />
-          <ThemeSwitch />
-          <Menu />
-        </header>
-        <div className="sidebar">
-          <div className="side-top">
-            <Logo />
-            <ThemeSwitch />
-          </div>
-          <nav aria-label="Main">
-            <ul className="side-nav">
-              {NAV.map(([href, label]) => (
-                <li key={href}>
-                  <Link href={href} aria-current={here(path, href)}>
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-        <div>
-          <main id="content" tabIndex={-1} className="app-main">
-            {children}
-          </main>
-          <footer className="foot wrap">
-            <div className="in">
-              <p>This is an independent learning project. Redis Ltd. did not make it and does not support it. Redis is a trademark of Redis Ltd.</p>
-              <p>
-                Free to use, with no sign-up. The lessons describe Redis {BASELINE}. <Link href="/about">How the facts were checked</Link>
-                {SITE.home && (
-                  <>
-                    {" "}
-                    <a href={SITE.home}>All labs</a>
-                  </>
-                )}
-              </p>
-            </div>
-          </footer>
-        </div>
-      </div>
+      )}
+      <main id="content" tabIndex={-1}>
+        {children}
+      </main>
+      {!lesson && <Foot />}
     </>
   );
 }
