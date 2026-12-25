@@ -160,6 +160,23 @@ export default function Explorer() {
     setPlaying(false);
     requestAnimationFrame(() => heading.current?.focus({ preventScroll: true }));
   };
+  /* On a small screen the text covers the lower half. The lit parts of each step move into the free upper half. */
+  useEffect(() => {
+    const on = flowId && FLOWS.find((f) => f.id === flowId)?.steps[step]?.on;
+    if (!on || large || innerWidth >= 900) return;
+    const f = requestAnimationFrame(() => {
+      const rects = on.flatMap((k) => boxEl(k)?.getBoundingClientRect() ?? []);
+      if (!rects.length) return;
+      const top = Math.min(...rects.map((r) => r.top));
+      const bottom = Math.max(...rects.map((r) => r.bottom));
+      const [from, to] = [76, innerHeight - Math.min(innerHeight * 0.52, 480) - 8];
+      if (top >= from && bottom <= to) return;
+      // If they don't all fit, the last one counts: that is where the step leads.
+      const by = bottom - top <= to - from ? top - from - (to - from - bottom + top) / 2 : rects.at(-1)!.bottom - to;
+      scrollBy({ top: by, behavior: calm() ? "auto" : "smooth" });
+    });
+    return () => cancelAnimationFrame(f);
+  }, [flowId, step, large]);
   useEffect(() => {
     if (!playing || !flow) return;
     const t = setTimeout(() => {
@@ -387,9 +404,7 @@ export default function Explorer() {
               {view.frames.map((f) => {
                 const r = f[shape];
                 return (
-                  <div key={f.name} className={`arch-frame l-${f.layer}`} style={{ left: r[0], top: r[1], width: r[2], height: r[3] }}>
-                    <span>{f.name}</span>
-                  </div>
+                  <div key={f.name} className={`arch-frame l-${f.layer}`} style={{ left: r[0], top: r[1], width: r[2], height: r[3] }} />
                 );
               })}
               <svg className={`arch-lines ${key || now ? "lit" : ""}`} width={sw} height={sh} viewBox={`0 0 ${sw} ${sh}`} aria-hidden>
@@ -409,10 +424,17 @@ export default function Explorer() {
                   </circle>
                 )}
               </svg>
+              {/* The names of the groups lie over the lines, so that no line runs through a word. */}
+              {view.frames.map((f) => (
+                <span key={f.name} className={`arch-group l-${f.layer}`} style={{ left: f[shape][0] + 8, top: f[shape][1] + 3 }}>
+                  {f.name}
+                </span>
+              ))}
               {view.boxes.map((b) => {
                 const p = partOf(b.part),
                   r = b[shape],
-                  st = stateOf(b);
+                  st = stateOf(b),
+                  role = now?.now?.[b.key];
                 return (
                   <button
                     key={b.key}
@@ -421,12 +443,12 @@ export default function Explorer() {
                     className={`arch-box l-${p.layer} ${st}`}
                     style={{ left: r[0], top: r[1], width: r[2], height: r[3] }}
                     aria-pressed={b.key === key}
-                    aria-label={`${b.label && b.label !== p.name ? `${b.label} (${p.name})` : p.name}. ${p.line}${st === "down" ? " Out of order in this step." : ""}`}
+                    aria-label={`${b.label && b.label !== p.name ? `${b.label} (${p.name})` : p.name}. ${role ? `In this step: ${role}. ` : ""}${p.line}${st === "down" ? " Out of order in this step." : ""}`}
                     onClick={() => (b.key === key ? close() : pick(b.key))}
                     onFocus={() => reveal(b.key)}
                   >
                     <Glyph layer={p.layer} />
-                    <span>{b.label ?? p.name}</span>
+                    <span>{role ?? b.label ?? p.name}</span>
                   </button>
                 );
               })}

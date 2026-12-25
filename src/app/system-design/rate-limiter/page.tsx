@@ -1,7 +1,13 @@
-import type { Metadata } from "next";
+import { Facts } from "@/components/Facts";
+import { meta } from "@/lib/meta";
 import { RateLimiterScreen } from "@/screens/RateLimiter";
 
-export const metadata: Metadata = { title: "Build a rate limiter" };
+export const metadata = meta("/system-design/rate-limiter");
 export default function Page() {
-  return <RateLimiterScreen />;
+  return (
+    <>
+      <Facts path="/system-design/rate-limiter" />
+      <RateLimiterScreen />
+    </>
+  );
 }

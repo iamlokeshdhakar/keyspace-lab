@@ -21,7 +21,7 @@ export function BlockView({ b, under }: { b: Block; under?: string }) {
     case "ol": {
       const T = b.t;
       return (
-        <T>
+        <T {...(b.start && { start: b.start })}>
           {b.items.map((x, i) => (
             <li key={i}>
               <Inline text={x} />

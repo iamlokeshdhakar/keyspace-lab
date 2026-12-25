@@ -28,7 +28,7 @@ export function GlossaryScreen() {
         <section key={g} className="section">
           <LabelRow left={`${two(i + 1)} / ${g}`} />
           <h2 className="sr">{g}</h2>
-          <dl className="words big">
+          <dl className="words full">
             {found
               .filter((t) => t.group === g)
               .map((t) => (

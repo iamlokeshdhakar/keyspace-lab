@@ -1,7 +1,7 @@
 /* Extra styles for the operations labs. */
 
 /* A source excerpt. The lit lines also carry a bar, so that colour isn't the only sign. */
-.src { overflow-x: auto; background: var(--term-bg); color: var(--term-ink); border-radius: var(--r-tile); padding: 14px 0; font: 13.5px/1.65 var(--font-mono); font-variant-ligatures: none; }
+.src { position: relative; max-height: clamp(220px, 42vh, 460px); overflow: auto; color-scheme: dark; background: var(--term-bg); color: var(--term-ink); border-radius: var(--r-tile); padding: 14px 0; font: 13.5px/1.65 var(--font-mono); font-variant-ligatures: none; }
 .src > div { display: flex; width: max-content; min-width: 100%; border-left: 4px solid transparent; padding-right: 18px; }
 .src > div:not(.on) code { opacity: 0.78; }
 .src > div.on { border-left-color: var(--lilac); background: var(--night-2); }

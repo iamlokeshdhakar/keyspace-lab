@@ -122,7 +122,7 @@ This part is for people who like to read code. You don't need it for the questio
 
 ## challenge: Add them up
 
-:::challenge count-connections
+:::challenge connections-in-update
 
 ## next: When everything is too much
 

@@ -2,6 +2,7 @@
 import { Children, cloneElement, createContext, Fragment, isValidElement, useContext, useEffect, useId, useRef, type ReactNode } from "react";
 import { labById } from "@/data/labs";
 import { Title } from "./brand";
+import { MoreBelow } from "./MoreBelow";
 import { markLab } from "@/lib/progress";
 
 export const LabContext = createContext<{ variant?: string; alone: boolean; run: number; restart?: () => void }>({ alone: false, run: 0 });
@@ -47,6 +48,7 @@ export function LabFrame({ id, title, onReset, wide = false, inside = false, chi
   const meta = labById(id);
   const { variant, alone, run, restart } = useContext(LabContext);
   const reset = useRef<HTMLButtonElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   // Reset draws the lab again from the start, so the focus has to be given back to the button.
   useEffect(() => {
     if (run) reset.current?.focus({ preventScroll: true });
@@ -58,7 +60,7 @@ export function LabFrame({ id, title, onReset, wide = false, inside = false, chi
     </button>
   );
   return (
-    <div role="group" className={`lab ${alone ? "alone" : ""}`} aria-label={`${title ?? meta?.title} lab`} onClickCapture={(e) => !reset.current?.contains(e.target as Node) && markLab(id)} onChangeCapture={() => markLab(id)}>
+    <div ref={root} role="group" className={`lab ${alone ? "alone" : ""}`} aria-label={`${title ?? meta?.title} lab`} onClickCapture={(e) => !reset.current?.contains(e.target as Node) && markLab(id)} onChangeCapture={() => markLab(id)}>
       <div className="lab-head">
         {/* On its own page, the lab has its name at the top already. */}
         <h3 className={alone && (!title || title === meta?.title) ? "sr" : ""}>
@@ -83,6 +85,7 @@ export function LabFrame({ id, title, onReset, wide = false, inside = false, chi
           <strong>What is simplified here:</strong> {meta?.limits}
         </p>
       )}
+      <MoreBelow lab={root} />
     </div>
   );
 }
@@ -98,7 +101,7 @@ export function Range({ label, value, min, max, step = 1, unit = "", onChange }:
       <span>
         {label}
         <output>
-          {value}
+          {value.toLocaleString("en-US")}
           {unit}
         </output>
       </span>

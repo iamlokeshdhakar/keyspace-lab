@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Btn, LabFrame } from "@/components/ui";
 import { WALKTHROUGHS } from "@/data/walkthroughs";
 
@@ -9,12 +9,22 @@ export function SourceLab({ variant = "" }: { variant?: string }) {
   const [at, setAt] = useState(0);
   const step = w.steps[at];
   const lit = (i: number) => i + 1 >= step.from && i + 1 <= step.to;
+  const box = useRef<HTMLDivElement>(null);
+  // The code scrolls in its own box, so the bright lines stay in view and the page doesn't move.
+  useEffect(() => {
+    const el = box.current;
+    const first = el?.querySelector<HTMLElement>(".on");
+    if (el && first) el.scrollTop = Math.max(0, first.offsetTop - el.clientHeight / 5);
+  }, [at]);
   // What each value was before this step, to show what has changed.
   const before: Record<string, string> = Object.assign({}, ...w.steps.slice(0, at).map((s) => s.vars));
   const vars = Object.entries(step.vars);
   const range = step.from === step.to ? `line ${w.line + step.from - 1}` : `lines ${w.line + step.from - 1} to ${w.line + step.to - 1}`;
   return (
     <LabFrame id="source" title={w.title} onReset={() => setAt(0)}>
+      <p style={{ margin: 0 }}>
+        <strong>What happens here:</strong> {w.intro}
+      </p>
       <div className="row">
         <Btn onClick={() => setAt(at - 1)} disabled={at === 0}>
           Back
@@ -42,10 +52,7 @@ export function SourceLab({ variant = "" }: { variant?: string }) {
           </dl>
         )}
       </div>
-      <p style={{ margin: 0 }}>
-        <strong>What happens here:</strong> {w.intro}
-      </p>
-      <div className="src" tabIndex={0} role="group" aria-label={`${w.symbol} in ${w.file}, from line ${w.line}`}>
+      <div ref={box} className="src" tabIndex={0} role="group" aria-label={`${w.symbol} in ${w.file}, from line ${w.line}`}>
         {w.lines.map((l, i) => (
           <div key={i} className={lit(i) ? "on" : undefined}>
             <span className="no" aria-hidden>

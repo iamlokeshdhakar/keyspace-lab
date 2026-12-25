@@ -124,7 +124,7 @@ Don't let people that you don't trust use `RESTORE`. It takes bytes from a clien
 
 ## challenge: Read the bytes
 
-:::challenge listpack-bytes
+:::challenge listpack-in-c
 
 ## next: Keys that must go
 

@@ -137,19 +137,19 @@ This part is for people who like to read code. You don't need it for the questio
 ## check: Check yourself
 
 :::quiz
-? A user has the rules ~cart:* +@read. What does KEYS * give?
+? A user has the rules `~cart:* +@read`. What does `KEYS *` give?
 - [ ] An error
 - [ ] The names that begin with cart:
 - [x] The names of all keys
-> KEYS is a command for reading, and it names no key. So there is nothing to compare with cart:*.
+> KEYS is a command for reading, and it names no key. So there is nothing to compare with `cart:*`.
 ? You want to turn off the default user. What do you do first?
 - [ ] Turn protected mode off
 - [x] Make an admin user, and check that you can log in
 - [ ] Delete all other users
 > Without another user, you lock yourself out.
-? The user app has the keys ~old:*. You type ACL SETUSER app ~new:*. Which keys can it reach?
-- [ ] Only new:*
-- [x] Both old:* and new:*
+? The user app has the keys `~old:*`. You type `ACL SETUSER app ~new:*`. Which keys can it reach?
+- [ ] Only `new:*`
+- [x] Both `old:*` and `new:*`
 - [ ] None, until the restart
 > New rules are added. Write resetkeys before the new pattern to remove the old one.
 :::

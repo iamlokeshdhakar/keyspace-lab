@@ -224,6 +224,8 @@ def("OBJECT ENCODING|IDLETIME|FREQ|REFCOUNT key", -2, "keys", "O(1)", "Inspect h
 
 const str = (r: MiniRedis, k: string, mode: "read" | "write" = "read") => r.typed(k, "string", mode);
 
+/** The size that the notes before it name is without this. */
+const ENDS = "The moment when this key ends takes 8 more bytes, in front of the data.";
 def("SET key value [NX|XX] [GET] [EX s|PX ms|EXAT t|PXAT t|KEEPTTL]", -3, "string", "O(1)", "Store a string, replacing whatever was there", "wm", (r, a) => {
   let nx = false;
   let xx = false;
@@ -251,7 +253,10 @@ def("SET key value [NX|XX] [GET] [EX s|PX ms|EXAT t|PXAT t|KEEPTTL]", -3, "strin
   if (old && old.value.type !== "string") r.note(`SET replaced the ${old.value.type} that was stored under this name. A plain SET can replace a value of any type.`);
   if (old && old.expireAt !== null && !keep && when === null) r.note("This key had an end time (a TTL), and SET removed it. Add KEEPTTL to the command if you want to keep the time.");
   const kv = r.put(a[1], r.makeString(a[1], a[2]), keep);
-  if (when !== null) kv.expireAt = when;
+  if (when !== null) {
+    kv.expireAt = when;
+    r.note(ENDS);
+  }
   return get ? prev : OK;
 });
 def("GET key", 2, "string", "O(1)", "Read a string", "", (r, a) => {
@@ -279,6 +284,7 @@ for (const [n, u] of [["SETEX", 1000], ["PSETEX", 1]] as const)
     const t = num(a[2]);
     if (t <= 0) return err(`ERR invalid expire time in '${n.toLowerCase()}' command`);
     r.put(a[1], r.makeString(a[1], a[3])).expireAt = r.now() + t * u;
+    r.note(ENDS);
     return OK;
   });
 def("MSET key value [key value ...]", -3, "string", "O(N) keys", "Store several strings atomically", "wm", (r, a) => {

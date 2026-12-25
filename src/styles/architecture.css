@@ -50,8 +50,8 @@
 .l-servers { --hue: var(--hue-lilac); }
 .l-programs { --hue: var(--hue-sky); }
 .arch-frame { position: absolute; border: 1px solid var(--line); border-radius: 16px; background: color-mix(in srgb, var(--hue) 26%, transparent); }
-.arch-frame > span { position: absolute; left: 7px; top: 3px; padding: 0 5px; font: 600 10px/16px var(--font-text); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
-.arch-box { position: absolute; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 3px 7px; border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--hue); color: var(--ink); font: 600 13px/1.18 var(--font-text); text-align: center; text-wrap: balance; cursor: pointer; transition: opacity 0.2s, box-shadow 0.2s, border-color 0.2s; }
+.arch-group { position: absolute; padding: 0 5px; border-radius: 4px; background: color-mix(in srgb, var(--hue) 26%, var(--raised)); white-space: nowrap; pointer-events: none; font: 600 10px/13px var(--font-text); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+.arch-box { position: absolute; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 3px 5px; border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--hue); color: var(--ink); font: 600 13px/1.18 var(--font-text); text-align: center; text-wrap: balance; overflow-wrap: normal; cursor: pointer; transition: opacity 0.2s, box-shadow 0.2s, border-color 0.2s; }
 .arch-glyph { flex: none; opacity: 0.75; }
 .arch-box:hover { border-color: var(--ink); box-shadow: 0 6px 16px rgb(34 34 31 / 0.16); }
 .arch-box:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; z-index: 2; border-radius: 12px; }
@@ -70,6 +70,21 @@
 .arch-tools button:hover:not(:disabled) { background: var(--bg-2); }
 .arch-tools button:disabled { color: var(--ink-3); cursor: not-allowed; }
 .arch-tools .coarse { display: none; }
+
+/* On a laptop the picture should start high on the screen, so what stands above it is smaller there. */
+@media (min-width: 1000px) and (hover: hover) and (pointer: fine) {
+  .arch-top.band { padding-top: 88px; padding-bottom: 0; }
+  .arch-top > .label { margin-bottom: 6px; }
+  .arch-head h1 { font-size: 32px; }
+  .arch-head p { font-size: 14px; line-height: 1.5; }
+  .arch-band.band { padding-top: 12px; }
+  .arch { gap: 8px; }
+  .arch-bar { gap: 4px 24px; }
+  .arch-pills { gap: 5px; }
+  .arch-pills button, .arch-where button { min-height: 34px; padding-block: 5px; }
+  .arch-pills button { padding-inline: 11px; font-size: 13.5px; }
+  .arch-flows { padding: 6px 8px 6px 16px; }
+}
 
 /* ---------------------------------------------------------------- the panel */
 .arch-panel { position: relative; min-height: 0; contain: size; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--raised); }
@@ -130,7 +145,9 @@
 .arch-text { margin-block: 26px 40px; }
 .arch-text > h2 { margin-bottom: 4px; }
 .arch-text details { border-top: 1px solid var(--line); }
-.arch-text summary { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2.6fr); gap: 2px 20px; align-items: center; min-height: 50px; padding: 10px 0; cursor: pointer; }
+.arch-text summary { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2.6fr); position: relative; gap: 2px 20px; align-items: center; min-height: 50px; padding: 10px 34px 10px 0; cursor: pointer; }
+.arch-text summary::after { content: "+" / ""; position: absolute; right: 4px; top: 13px; font: 400 22px/1 var(--font-text); }
+.arch-text details[open] > summary::after { content: "\2212" / ""; }
 .arch-text summary:hover b { text-decoration: underline; text-underline-offset: 3px; }
 .arch-text h3 { margin: 0; font: 700 15px/1.3 var(--font-text); letter-spacing: 0; }
 .arch-text-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 44px; padding: 8px 0 30px; }
@@ -152,6 +169,8 @@
   .arch.open .arch-panel-top { position: sticky; top: 0; z-index: 1; margin: -20px -22px 0; padding: 14px 22px 8px; background: var(--raised); }
   .arch-step { min-height: 0; }
   .arch.large.open .arch-left { padding-bottom: min(46dvh, 440px); }
+  .arch.large .arch-stage { grid-template-rows: minmax(0, 1fr); }
+  .arch.large:not(.open) .arch-panel { display: none; }
   .arch-gaps, .arch-kinds, .arch-ways { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 }
 @media (max-width: 767px) {
@@ -165,9 +184,10 @@
   .arch-flows { display: grid; grid-template-columns: minmax(0, 1fr); padding: 12px 10px 6px; border-radius: 16px; }
   .arch-flows > .label { max-width: none; }
   .arch-where { overflow-x: auto; max-width: 100%; }
-  .arch-box { font-size: 12.5px; }
+  .arch-box { gap: 4px; padding: 3px 4px; font-size: 12px; }
+  .arch-box > .arch-glyph { width: 11px; height: 11px; }
   .arch-text summary, .arch-text-in { grid-template-columns: minmax(0, 1fr); }
-  .arch.large { padding: 8px 10px; }
+  .arch.large { padding: 8px 10px; grid-template-rows: auto minmax(0, 1fr); }
   .arch.large :is(.arch-flows, .arch-where) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {

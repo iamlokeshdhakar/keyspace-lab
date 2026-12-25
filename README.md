@@ -57,14 +57,9 @@ npm start
 
 Any host for Next.js can run it. If you make it public, read the trademark rules of Redis Ltd. first.
 
-### On Vercel, with visitor numbers
+Its public address stands in `src/site.ts`, in the line `url`. Change it there if the site moves, and build again. The sitemap, the pictures of shared links and `llms.txt` are made from it.
 
-1. Make a project in Vercel from this folder. The preset is Next.js, and no other setting has to change.
-2. Open the project in the Vercel dashboard, then **Analytics**, and press **Enable**.
-3. Deploy, or deploy again. The address of the counting script comes only with the next deployment after step 2.
-4. Open the real address and visit two pages. The numbers appear under **Analytics**. In the network list of the browser you can also see a request that ends in `/view`.
-
-If no numbers come, look in the project settings under Environment Variables. The box "Enable access to System Environment Variables" has to be ticked. Some ad blockers also stop the counting for their users.
+`docs/HOSTING.md` has the steps for Vercel, the visitor numbers, Google Search Console and a move to another address.
 
 ## What the site stores
 
@@ -83,6 +78,7 @@ Next.js, the tool that builds the site, sends anonymous numbers about the build 
 | `npm run build` | Checks the lessons and builds the site |
 | `npm test` | Tests the simulated Redis, the labs, the pages, accessibility and the language rules |
 | `npm run typecheck`, `npm run lint` | TypeScript and ESLint |
+| `npm run verify:site` | Checks every finished page after a build: title, description, address, picture, links, sitemap and `llms.txt` |
 | `npm run verify:redis`, `npm run verify:ext` | Compare the simulated Redis with a real `redis-server` on your computer (optional) |
 | `npm run verify:architecture` | Search every quoted source of the architecture section in a checkout of the Redis documentation and source (optional) |
 
@@ -92,11 +88,13 @@ Next.js, the tool that builds the site, sends anonymous numbers about the build 
 | `src/engine/` | The simulated Redis: commands, memory sizes, replies |
 | `src/sims/`, `src/labs/` | The models behind the labs, and the labs themselves |
 | `src/screens/`, `src/app/` | The pages |
+| `src/site.ts` | The name of the site and the addresses around it |
 | `src/data/architecture/` | The components, connections, views and questions of the architecture section |
 | `src/data/` | Lists of lessons, labs, exercises, projects and commands |
 | `content/walkthroughs/` | Short pieces of the C source of Redis, with an explanation for each step |
 | `docs/PLAIN-ENGLISH.md` | How to write for this site |
 | `docs/AUTHORING.md` | How to add a lesson, a lab or an exercise |
+| `docs/HOSTING.md` | How to put the site online, and what to do after that |
 | `docs/DESIGN.md` | Colours, type and building blocks |
 | `docs/ACCURACY.md` | How the facts were checked, and what was not checked |
 | `docs/AUDIT.md` | The audit of 22 December 2026: what was wrong and what changed |

@@ -1,6 +1,6 @@
 {
   "name": "keyspace-lab",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "A hands-on laboratory for Redis internals and system design",
   "engines": {
@@ -16,6 +16,7 @@
     "lint": "eslint .",
     "test": "npm run content && vitest run",
     "verify:architecture": "node scripts/verify-architecture.mjs",
+    "verify:site": "node scripts/verify-site.mjs",
     "verify:redis": "node scripts/verify-redis.mjs",
     "verify:ext": "node scripts/verify-ext.mjs"
   },
@@ -23,6 +24,8 @@
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/manrope": "^5.3.2",
     "@vercel/analytics": "^2.0.1",
     "next": "^16.5.3",
     "react": "^19.3.1",

@@ -142,7 +142,10 @@ export function LessonScreen({ lesson, baseline }: { lesson: Lesson; baseline: s
         if (q in picks) return;
         const next = { ...picks, [q]: text };
         setPicks(next);
-        if (Object.keys(next).length === questions.length) saveQuiz(lesson.id, questions.filter((x, i) => correct(x) === next[i]).length, questions.length);
+        // Saved when all are answered, and at once when one is wrong, so that "Read these again" doesn't have to wait.
+        const right = questions.filter((x, i) => correct(x) === next[i]).length;
+        const answered = Object.keys(next).length;
+        if (answered === questions.length || right < answered) saveQuiz(lesson.id, right, answered);
       },
       again: () => {
         setPicks({});

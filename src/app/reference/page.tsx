@@ -1,7 +1,13 @@
-import type { Metadata } from "next";
+import { Facts } from "@/components/Facts";
+import { meta } from "@/lib/meta";
 import { ReferenceScreen } from "@/screens/Reference";
 
-export const metadata: Metadata = { title: "Look up a command" };
+export const metadata = meta("/reference");
 export default function Page() {
-  return <ReferenceScreen />;
+  return (
+    <>
+      <Facts path="/reference" />
+      <ReferenceScreen />
+    </>
+  );
 }

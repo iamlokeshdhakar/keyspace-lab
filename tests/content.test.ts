@@ -54,6 +54,10 @@ describe("curriculum", () => {
     expect(content.lessons.filter((l) => !l.refs.some((r) => r.kind === "doc" && r.url.startsWith("https://redis.io/docs/"))).map((l) => l.id)).toEqual([]);
     expect(LABS.filter((l) => !labs.has(l.id)).map((l) => l.id)).toEqual([]);
     expect(CHALLENGES.filter((c) => !ch.has(c.id)).map((c) => c.id)).toEqual([]);
+    // Every exercise has an id of its own and stands in the lesson that it names. Two with one id would show the same exercise twice.
+    const shown = content.lessons.flatMap((l) => l.sections.flatMap((s) => s.blocks).flatMap((b) => (b.t === "challenge" ? [`${b.id} in ${l.id}`] : [])));
+    expect(CHALLENGES.map((c) => `${c.id} in ${c.lesson}`).filter((x) => !shown.includes(x))).toEqual([]);
+    expect(new Set(CHALLENGES.map((c) => c.id)).size).toBe(CHALLENGES.length);
     for (const l of LABS) expect(MODULES.some((m) => m.n === l.module && m.lessons.some((x) => x.id)), l.id).toBe(true);
   });
 });

@@ -80,7 +80,7 @@ function SnapshotLab({ variant }: { variant: string }) {
               const copied = c?.copied.includes(p);
               const written = c ? p < c.written : false;
               return (
-                <div key={p} className={`page ${copied ? "copied" : written ? "written" : ""}`}>
+                <div key={p} className={`mem-page ${copied ? "copied" : written ? "written" : ""}`}>
                   <span className="cap">
                     page {p + 1}
                     {c ? (copied ? ", copied" : p < c.pages ? ", shared" : ", new, not in this save") : ""}

@@ -238,7 +238,7 @@ export const PERFORMANCE: Challenge[] = [
     ],
   },
   {
-    id: "count-connections",
+    id: "connections-in-update",
     lesson: "problem-connections",
     type: "answer",
     title: "Add them up",

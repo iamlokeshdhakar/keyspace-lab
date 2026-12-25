@@ -89,7 +89,7 @@ export function AboutScreen() {
           All {MODULES.length} modules are ready. Of the {PROJECTS.length} <Link href="/system-design">projects</Link>, {PROJECTS.length - planned.length === 1 ? "one is" : `${PROJECTS.length - planned.length} are`} ready. These are still planned: {planned.map((x) => x.title).join(", ")}.
         </p>
       </section>
-      <section className="section">
+      <section className="section" id="your-data">
         <LabelRow left="06 / Your data" />
         <h2>
           <Title text="What the site knows about you" />

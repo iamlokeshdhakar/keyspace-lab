@@ -374,3 +374,11 @@ The tests drive the pages and labs in jsdom, a simulated browser, and apply the 
 The first release was then opened in headless Chromium: every linked page at 1366 px in the dark theme and at 390 px in the light one, with no errors, and controls in every lab responded. One lesson scrolled sideways on a phone because of a long file path in its sources. The fix was checked in a static rendering at 390 and 360 px.
 
 It hasn't been opened in Safari or Firefox. Do that before a launch. Automated browser tests are on the roadmap. The rewritten pages were checked in jsdom, with the axe rules and in static renderings. They were also opened in headless Chromium at both widths. That showed a broken terminal, which the tests had missed. The fix was checked in static renderings, in both themes.
+
+### The check of the live site, 25 December 2026
+
+The public site was opened in Chromium, at the size of a laptop and at a width of 500 pixels. That found 13 faults and 19 small ones. All are changed, among them the large view of the architecture map on a phone, the size of the text in the word list, and the frame around eleven pages. `tests/livecheck.test.tsx` and `tests/styles.test.ts` hold what a test can see of them. The changes in the layout have not been opened in a browser again.
+
+While these were fixed, two pairs of exercises turned out to have the same id, so the lessons "No free connections" and "quicklist and listpack" showed an exercise of another lesson. Each has its own now, and a test checks it.
+
+Not opened in a browser: Safari, Firefox, a real phone, about 40 of the 60 labs and most of the lessons.

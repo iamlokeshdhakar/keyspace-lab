@@ -5,7 +5,7 @@ import { LabelRow, PageHead, Title, two } from "@/components/brand";
 import { ChallengeCard } from "@/components/Challenge";
 import { Seg, Tabs } from "@/components/ui";
 import { CHALLENGES } from "@/data/challenges";
-import { isReady, lessonContext, MODULES } from "@/data/curriculum";
+import { isReady, lessonContext, MODULES, READY_LESSONS } from "@/data/curriculum";
 import { labLook, moduleLook } from "@/data/look";
 import { labById, LABS } from "@/data/labs";
 import { PROJECTS } from "@/data/projects";
@@ -86,6 +86,8 @@ export function LabScreen({ id }: { id: string }) {
   const m = MODULES.find((x) => x.n === meta?.module);
   if (!meta || !m) return null;
   const next = LABS[(LABS.indexOf(meta) + 1) % LABS.length]!;
+  /** Its own module, and every module that has no other lab. */
+  const homes = MODULES.filter((x) => x === m || (x.labIds.length > 0 && x.labIds.every((l) => l === id)));
   return (
     <>
       <section className={`band page-top lab-top hue hue-${moduleLook(m.n).hue}`}>
@@ -112,14 +114,15 @@ export function LabScreen({ id }: { id: string }) {
         <Lab key={v} id={id} variant={v} alone />
       </section>
       <section className="band stone">
-        <LabelRow left="Lessons" right={`Module ${m.n}: ${m.title}`} />
+        <LabelRow left="Lessons" right={homes.length > 1 ? `Modules ${homes[0]!.n} to ${homes.at(-1)!.n}` : `Module ${m.n}: ${m.title}`} />
         <div className="intro">
           <h2 className="big">
             <Title text="Want to know why?" light="These lessons explain it" />
           </h2>
         </div>
         <ol className="lab-lessons">
-          {m.lessons
+          {homes
+            .flatMap((x) => x.lessons)
             .filter((l) => l.id)
             .map((l, i) => (
               <li key={l.id}>
@@ -163,12 +166,16 @@ export function PlaygroundScreen() {
 }
 
 const KIND = { terminal: "Type commands", answer: "Calculate a number", choice: "Choose the right answers", order: "Put steps in order" } as const;
+const PLACE = new Map(READY_LESSONS.map((l, i) => [l.id, i]));
+/** In the order of the lessons. Two exercises of one lesson keep the order of the data. */
+const IN_ORDER = [...CHALLENGES].sort((a, b) => PLACE.get(a.lesson)! - PLACE.get(b.lesson)!);
 export function ChallengesScreen() {
   const p = useProgress();
   const [f, setF] = useState<"all" | "open">("all");
   const [open, setOpen] = useState<string | null>(null);
   const solved = CHALLENGES.filter((c) => p.challenges[c.id]).length;
-  const list = CHALLENGES.filter((c) => f === "all" || !p.challenges[c.id] || c.id === open);
+  const [module, setModule] = useState(0);
+  const list = IN_ORDER.filter((c) => (!module || lessonContext(c.lesson)?.module.n === module) && (f === "all" || !p.challenges[c.id] || c.id === open));
   return (
     <div className="wrap page">
       <PageHead label="Challenges" right={`${solved} of ${CHALLENGES.length} solved`} title="Small exercises" light="Checked for you">
@@ -176,14 +183,25 @@ export function ChallengesScreen() {
       </PageHead>
       <div className="row">
         <Seg label="Show" value={f} options={[["all", "All"], ["open", "Not solved yet"]]} onChange={setF} />
+        <label className="field">
+          Module
+          <select value={module} onChange={(e) => setModule(Number(e.target.value))}>
+            <option value={0}>All modules</option>
+            {MODULES.map((m) => (
+              <option key={m.n} value={m.n}>
+                {m.n}. {m.title}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
       <ul className="items">
-        {list.map((c, i) => {
+        {list.map((c) => {
           const ctx = lessonContext(c.lesson);
           return (
             <li key={c.id}>
               <button type="button" className="item item-btn" aria-expanded={open === c.id} onClick={() => setOpen(open === c.id ? null : c.id)}>
-                <span className="no">{two(i + 1)}</span>
+                <span className="no">{two(IN_ORDER.indexOf(c) + 1)}</span>
                 <b>{c.title}</b>
                 <span>
                   {KIND[c.type]}, module {ctx?.module.n}: {ctx?.module.title}
@@ -201,7 +219,7 @@ export function ChallengesScreen() {
             </li>
           );
         })}
-        {list.length === 0 && <li style={{ padding: "18px 0" }}>You&apos;ve solved them all.</li>}
+        {list.length === 0 && <li style={{ padding: "18px 0" }}>{module ? "You've solved all exercises of this module." : "You've solved them all."}</li>}
       </ul>
     </div>
   );

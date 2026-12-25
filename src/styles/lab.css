@@ -8,7 +8,10 @@
 .lab-head h3 { margin-right: auto; }
 .lab-lead { max-width: 90ch; margin-bottom: 12px; }
 .lab-lead p { margin: 0 0 4px; }
+.reset { margin-left: auto; }
 .reset span { margin-left: 4px; }
+/* Above the bar of a lesson, which stands at the bottom of the screen. */
+.more-below { position: fixed; z-index: 24; left: 50%; bottom: 92px; transform: translateX(-50%); min-height: 40px; box-shadow: 0 8px 26px rgb(34 34 31 / 0.28); }
 .lab-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
 .lab-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .lab-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: clamp(14px, 1.6vw, 22px); border-radius: var(--r-panel); background: var(--stage); }

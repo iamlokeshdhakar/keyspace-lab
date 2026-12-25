@@ -60,6 +60,8 @@ describe("knowledge check and progress", () => {
       const el = [...document.querySelectorAll<HTMLButtonElement>(".opt")].find((b) => b.textContent?.includes(plain(want.text)) && b.getAttribute("aria-disabled") !== "true")!;
       fireEvent.click(el);
       expect(text()).toContain(plain(q.why).slice(0, 30));
+      // The first answer is wrong. "Read these again" knows it at once, not only after the last question.
+      if (i === 0) expect(saved().quiz[l.id]).toEqual({ right: 0, total: 1 });
     });
     expect(saved().quiz[l.id]).toEqual({ right: qs.length - 1, total: qs.length });
     click("Mark as finished");

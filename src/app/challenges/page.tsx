@@ -1,7 +1,13 @@
-import type { Metadata } from "next";
+import { Facts } from "@/components/Facts";
+import { meta } from "@/lib/meta";
 import { ChallengesScreen } from "@/screens/Lists";
 
-export const metadata: Metadata = { title: "Challenges" };
+export const metadata = meta("/challenges");
 export default function Page() {
-  return <ChallengesScreen />;
+  return (
+    <>
+      <Facts path="/challenges" />
+      <ChallengesScreen />
+    </>
+  );
 }

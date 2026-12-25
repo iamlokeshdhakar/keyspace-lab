@@ -118,7 +118,7 @@ Eleven levels, 35 modules, 181 lessons. The brief numbers 31 of them. Its last l
 | **29. Caching architectures**. The main ways to use Redis in front of a slower database, and how to keep the copy correct. | Read and write strategies (**ready**)<br>Invalidation and consistency (**ready**)<br>Stampedes, negative caching and warming (**ready**) | Cache strategy lab |
 | **30. Building systems with Redis**. How to get from a requirement to a working design. | From a requirement to a data model (**ready**) (added) | Who is watching? |
 | **31. Distributed locks**. How to let only one program at a time do a job, and where that can go wrong. | SET NX and safe release (**ready**)<br>Leases, pauses and fencing tokens (**ready**)<br>Redlock and the arguments about it (**ready**) | Lock contention lab |
-| **32. Production operations**. Security, monitoring, backups and upgrades. | Configuration and dangerous commands (**ready**)<br>ACLs, TLS and network isolation (**ready**)<br>Monitoring and alerts (**ready**)<br>Upgrades and incident response (**ready**) | Operations room |
+| **32. Production operations**. Settings, security, monitoring and upgrades. | Configuration and dangerous commands (**ready**)<br>ACLs, TLS and network isolation (**ready**)<br>Monitoring and alerts (**ready**)<br>Upgrades and incident response (**ready**) | Operations room |
 
 ### Level 11: Reading the Redis source code (Expert)
 
@@ -316,7 +316,9 @@ You asked for one module at a time, so the roadmap is a queue. A module is finis
 | Module 35 | Subsystems in C: 4 lessons, 7 more views in the lab with C code, 4 challenges | Done |
 | Design like Nearest Lab | No sidebar: a floating bar, a path, a page for each module, the labs in groups, lab pages in the colour of their module | Done |
 | Architecture | How Redis is built inside: an interactive diagram with nine views, a panel for each of 92 components, 16 questions step by step, all of it as text, a list of what the documentation leaves open, all sources | Done |
-| Visitor numbers | Vercel Web Analytics: page views and visitors, no cookies, no custom events. Loaded only in a build on Vercel. The steps are in the README | Done. To see numbers, the site has to be deployed |
+| Visitor numbers | Vercel Web Analytics: page views and visitors, no cookies, no custom events. Loaded only in a build on Vercel. The steps are in `docs/HOSTING.md` | Done. Analytics has to be enabled in Vercel |
+| Ready for the public | `robots.txt`, a sitemap, `llms.txt`, a title and description for each page, pictures for shared links, icons, facts for search engines, a helpful 404 page, safety headers, and a check of all finished pages | Done. Opens on 1 January 2027 |
+| Check of the live site in a browser | 32 faults found and changed, see `docs/ACCURACY.md` | Done. The new version needs one more look |
 | 12 more projects | One by one, with the module they build on | Planned |
 | Real Redis sandbox | Section 7 | Designed. Needs hosting |
 | Automated browser tests, Safari and Firefox | | Planned |
@@ -332,6 +334,7 @@ You asked for one module at a time, so the roadmap is a queue. A module is finis
 - A start file for Windows, and one for macOS and Linux
 - One complete system design project
 - A map of the Redis source with links to exact lines
+- A title, a description and a picture of its own for each page, for search engines and shared links
 - Progress, milestones, weak areas and resume, in the browser
 
 Out of scope on purpose: accounts, comments, certificates, payments, a public Redis server, and any lesson that would have shipped without its lab.
@@ -340,4 +343,4 @@ Out of scope on purpose: accounts, comments, certificates, payments, a public Re
 
 1. **Is the text easy enough now?** The lessons of Modules 1 to 35 are the pattern for the rest.
 2. **Do you want the real Redis sandbox?** It is the first part that costs money to run.
-3. **Is Keyspace Lab the name to keep?** The name is in `Shell.tsx`, `layout.tsx` and a few sentences.
+3. **Is Keyspace Lab the name to keep?** The name is in `src/site.ts`, `Shell.tsx` and a few sentences.

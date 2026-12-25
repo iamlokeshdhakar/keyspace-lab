@@ -80,6 +80,7 @@ function CommandRow({ c }: { c: Command }) {
   );
 }
 
+const NAMES: [Part, string][] = [["commands", "Commands"], ["topics", "Topics"], ["settings", "Settings"], ["errors", "Errors"]];
 export function ReferenceScreen() {
   const [part, setPart] = useState<Part>("commands");
   const [group, setGroup] = useState("Strings");
@@ -93,7 +94,18 @@ export function ReferenceScreen() {
   const settings = SETTINGS.map((g) => ({ ...g, items: g.items.filter((s) => !q || has(s.n, s.what, g.title)) })).filter((g) => g.items.length);
   const errors = ERRORS.filter((e) => !q || has(e.code, e.when, e.fix));
   const counts: Record<Part, number> = { commands: cmds.length, topics: topics.flatMap((g) => g.items).length, settings: settings.flatMap((g) => g.items).length, errors: errors.length };
-  const name = (p: Part, s: string): [Part, string] => [p, q ? `${s} (${counts[p]})` : s];
+  const others = NAMES.filter(([p]) => p !== part && counts[p] > 0);
+  /** Nothing here, but maybe under another tab: one press leads there. */
+  const elsewhere = (
+    <div className="row" style={{ marginTop: 18 }}>
+      <span className="muted">{part === "commands" ? "No command matches." : "Nothing matches here."} {others.length ? "There are results in:" : "Try a shorter word."}</span>
+      {others.map(([p, s]) => (
+        <button key={p} type="button" className="btn" onClick={() => setPart(p)}>
+          {s} ({counts[p]})
+        </button>
+      ))}
+    </div>
+  );
   return (
     <div className="wrap page">
       <PageHead label="Look up a command" right={`Redis ${BASELINE}`} title="Look up a command" light="Or a topic, a setting, an error">
@@ -123,7 +135,7 @@ export function ReferenceScreen() {
         Search
         <input type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="expire, maxmemory, MOVED" autoComplete="off" spellCheck={false} />
       </label>
-      <Tabs label="Part of the reference" value={part} options={[name("commands", "Commands"), name("topics", "Topics"), name("settings", "Settings"), name("errors", "Errors")]} onChange={setPart} />
+      <Tabs label="Part of the reference" value={part} options={NAMES.map(([p, s]) => [p, q ? `${s} (${counts[p]})` : s] as const)} onChange={setPart} />
       <div aria-live="polite" className="sr">
         {q ? `${counts[part]} results` : ""}
       </div>
@@ -141,7 +153,7 @@ export function ReferenceScreen() {
               <CommandRow key={c.n} c={c} />
             ))}
           </div>
-          {!cmds.length && <p className="muted">No command matches. Try a shorter word, or press Topics.</p>}
+          {!cmds.length && elsewhere}
           {cmds.length > 120 && <p className="muted">Showing 120 of {cmds.length}. Type more to narrow it down.</p>}
         </>
       )}
@@ -211,7 +223,7 @@ export function ReferenceScreen() {
           ))}
         </ul>
       )}
-      {part !== "commands" && !counts[part] && <p className="muted">Nothing matches here. The other tabs show how many results they have.</p>}
+      {part !== "commands" && !counts[part] && elsewhere}
       <p className="small muted" style={{ marginTop: 40 }}>
         How to write each command, its version and its cost come from the official Redis docs of 21 December 2026. The descriptions are written for this site.
       </p>

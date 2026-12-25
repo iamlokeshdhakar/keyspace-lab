@@ -101,6 +101,8 @@ export interface Step {
   move?: string[];
   /** Boxes that are out of order in this step. */
   down?: string[];
+  /** Boxes that have another role in this step, such as a replica that has become the primary. */
+  now?: Record<string, string>;
 }
 export interface Flow {
   id: string;

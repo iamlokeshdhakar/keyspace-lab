@@ -3,7 +3,8 @@ import type { PathEntry } from "@/screens/Learn";
 import { content, lessonById } from "./content";
 import { toSteps } from "./steps";
 
-const plain = (s: string) => s.replace(/\[\[([^\]|]+)(\|[^\]]+)?\]\]/g, "$1").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*`]/g, "");
+/** A text without the marks of the lesson files. */
+export const plain = (s: string) => s.replace(/\[\[([^\]|]+)(\|[^\]]+)?\]\]/g, "$1").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*`]/g, "");
 const entry = (id: string, module: number): PathEntry => {
   const l = lessonById(id)!;
   return {

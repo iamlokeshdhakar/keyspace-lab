@@ -1,8 +1,14 @@
-import type { Metadata } from "next";
+import { Facts } from "@/components/Facts";
+import { meta } from "@/lib/meta";
 import { ArchitectureScreen } from "@/screens/Architecture";
 import "@/styles/architecture.css";
 
-export const metadata: Metadata = { title: "Architecture of Redis", description: "Explore how Redis works inside: nine interactive views and 92 components, each statement with its source." };
+export const metadata = meta("/architecture");
 export default function Page() {
-  return <ArchitectureScreen />;
+  return (
+    <>
+      <Facts path="/architecture" />
+      <ArchitectureScreen />
+    </>
+  );
 }

@@ -5,7 +5,7 @@ export interface QuizQuestion {
 }
 export type Block =
   | { t: "p"; text: string }
-  | { t: "ul" | "ol"; items: string[] }
+  | { t: "ul" | "ol"; start?: number; items: string[] }
   | { t: "code"; lang: string; text: string }
   | { t: "table"; head: string[]; rows: string[][] }
   | { t: "lab"; id: string; opts: string }

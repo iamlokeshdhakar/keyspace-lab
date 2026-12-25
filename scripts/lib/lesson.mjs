@@ -129,12 +129,14 @@ export function blocks(text, fail, ctx) {
       out.push({ t: "table", head: rows[0], rows: rows.slice(2) });
     } else if (/^(- |\d+\. )/.test(l)) {
       const ordered = /^\d/.test(l);
+      // A list goes on with its own number after a code box in between.
+      const start = Number.parseInt(l, 10);
       const items = [];
       for (; i < lines.length && /^(- |\d+\. |  )/.test(lines[i]); i++) {
         if (/^  /.test(lines[i])) items[items.length - 1] += " " + lines[i].trim();
         else items.push(lines[i].replace(/^(- |\d+\. )/, ""));
       }
-      out.push({ t: ordered ? "ol" : "ul", items });
+      out.push({ t: ordered ? "ol" : "ul", ...(start > 1 && { start }), items });
     } else {
       const buf = [];
       for (; i < lines.length && lines[i].trim() && !/^(```|:::|\||- |\d+\. )/.test(lines[i]); i++) buf.push(lines[i].trim());

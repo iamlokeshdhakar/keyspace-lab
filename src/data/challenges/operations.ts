@@ -145,7 +145,7 @@ export const OPERATIONS: Challenge[] = [
     explain: "9 + (50 + 61 + 58) + 900 = 1,078.",
   },
   {
-    id: "listpack-bytes",
+    id: "listpack-in-c",
     lesson: "src-listpack",
     type: "choice",
     title: "Read the bytes",

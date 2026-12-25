@@ -84,6 +84,8 @@ You write sections and blocks. `src/lib/steps.ts` cuts them into steps. No text 
 3. Describe it in `src/data/labs/<area>.ts`, limits and versions included. `goal` says what the lab shows and `start` says what to press first. Then register it in `src/labs/<area>/index.tsx`.
 4. Add a test that uses the controls.
 
+A title for search engines goes into `LAB_TITLES` in `src/data/titles.ts`. A lesson needs one there only if its heading doesn't say "Redis" or is longer than 52 letters.
+
 ## Adding a challenge
 
 `src/data/challenges/<area>.ts` has four types: `terminal` (goals check the state left behind), `answer`, `choice` and `order`. The tests replay each terminal solution and check that an empty attempt fails.

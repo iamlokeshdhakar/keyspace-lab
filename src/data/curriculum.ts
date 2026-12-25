@@ -330,7 +330,7 @@ export const LEVELS: Level[] = [
         ["lock-fencing", "Leases, pauses and fencing tokens"],
         ["lock-redlock", "Redlock and the arguments about it"],
       ]),
-      mod(32, "operations", "Production operations", "Security, monitoring, backups and upgrades.", "Operations room", ["operations"], [
+      mod(32, "operations", "Production operations", "Settings, security, monitoring and upgrades.", "Operations room", ["operations"], [
         ["ops-config", "Configuration and dangerous commands"],
         ["ops-security", "ACLs, TLS and network isolation"],
         ["ops-monitoring", "Monitoring and alerts"],

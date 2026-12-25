@@ -40,8 +40,8 @@ export const VIEWS: View[] = [
     frames: [frame("Reading", "access", [[1, 0.3], [2, 1.5]], [[0, 1.2], [1, 3.4]]), frame("Checking and running", "engine", [[3, 0.3], [5, 1.5]], [[1.99, 1.2], [2, 5.5]]), frame("The event loop", "engine", [[2, 2.7], [3, 3.9]], [[0, 6.6], [2, 6.6]])],
     boxes: [
       box("client", [0, 0.3], [0, 0]), box("listener", [0, 1.5], [1, 0]), box("conn", [1, 1.5], [1, 1.2]), box("querybuf", [1, 0.3], [0, 1.2]), box("resp", [2, 0.3], [0, 2.3]), box("iothreads", [2, 1.5], [1, 2.3]),
-      box("table", [3, 0.3], [2, 1.2]), box("checks", [4, 0.3], [2, 2.3], { label: "Checks" }), box("acl", [5, 0.3], [2, 3.4], { label: "Rights (ACL)" }), box("call", [4, 1.5], [1, 3.4], { label: "Run the command" }), box("observe", [5, 1.5], [2, 4.5]), box("blocked", [3, 1.5], [2, 5.5]),
-      box("reply", [1, 2.7], [0, 4.5]), box("before", [2, 2.7], [0, 6.6]), box("loop", [2, 3.9], [1, 6.6]), box("cron", [3, 3.9], [2, 6.6], { label: "Timer" }), box("propagate", [4, 2.7], [1, 4.5]), box("bio", [5, 2.7], [2, 7.7]),
+      box("table", [3, 0.3], [2, 1.2]), box("checks", [4, 0.3], [2, 2.3], { label: "Checks" }), box("acl", [5, 0.3], [2, 3.4], { label: "Rights (ACL)" }), box("call", [4, 1.5], [1, 3.4], { label: "Run the command" }), box("observe", [5, 1.5], [2, 4.5], { label: "Measuring" }), box("blocked", [3, 1.5], [2, 5.5]),
+      box("reply", [1, 2.7], [0, 4.5]), box("before", [2, 2.7], [0, 6.6], { label: "Before waiting" }), box("loop", [2, 3.9], [1, 6.6]), box("cron", [3, 3.9], [2, 6.6], { label: "Timer" }), box("propagate", [4, 2.7], [1, 4.5]), box("bio", [5, 2.7], [2, 7.7]),
     ],
     arrows: arrows("client>querybuf client>listener listener>conn conn>querybuf! querybuf>resp iothreads>resp resp>table! table>checks checks>acl checks>call call>observe! call>blocked! call>propagate call>reply! before>reply! reply>client! loop>before! loop>cron", {
       "call>reply": { wide: [[X(4) - 30, H(2.7)], [X(1) + 34, H(2.7)]] }, "reply>client": { wide: [[G(1), Y(2.7)], [G(1), Y(0.95)], [X(0) + 40, Y(0.95)]] },
@@ -52,7 +52,7 @@ export const VIEWS: View[] = [
     frames: [frame("One database", "keyspace", [[1, 0.3], [2, 3.9]], [[0, 1.2], [2, 3.4]]), frame("The value", "types", [[4, 1.5], [5, 3.9]], [[0, 5.6], [2, 7.7]])],
     boxes: [
       box("call", [0, 0.3], [0, 0], { label: "Run the command" }), box("db", [0, 1.5], [1, 0]), box("cron", [0, 2.7], [2, 0], { label: "Timer" }),
-      box("keytable", [1, 0.3], [1, 1.2], { label: "Main table" }), box("dict", [2, 0.3], [2, 1.2]), box("rehash", [2, 1.5], [2, 2.3], { label: "Rehashing" }), box("expires", [1, 1.5], [0, 1.2]), box("fieldttl", [1, 2.7], [0, 2.3]),
+      box("keytable", [1, 0.3], [1, 1.2], { label: "Main table" }), box("dict", [2, 0.3], [2, 1.2]), box("rehash", [2, 1.5], [2, 2.3], { label: "Rehashing" }), box("expires", [1, 1.5], [0, 1.2]), box("fieldttl", [1, 2.7], [0, 2.3], { label: "Field end times" }),
       box("lazyexpire", [2, 2.7], [2, 3.4]), box("activeexpire", [1, 3.9], [0, 3.4], { label: "Background expiry" }),
       box("kvobj", [3, 0.3], [1, 4.5], { label: "Key and value" }), box("clock", [4, 0.3], [2, 4.5], { label: "Use counter" }), box("encoding", [3, 2.7], [1, 5.6]), box("allocator", [5, 0.3], [0, 4.5], { label: "Allocator" }),
       box("sds", [4, 1.5], [0, 5.6], { label: "SDS text" }), box("listpack", [4, 2.7], [0, 6.65]), box("btree", [4, 3.9], [2, 6.65]), box("string", [5, 1.5], [0, 7.7]), box("hash", [5, 2.7], [1, 7.7]), box("zset", [5, 3.9], [2, 7.7]),
@@ -81,8 +81,8 @@ export const VIEWS: View[] = [
     boxes: [
       box("checks", [0, 0.3], [1, 0], { label: "Checks" }), box("maxmemory", [1, 0.3], [0, 1.2]), box("eviction", [2, 0.3], [1, 1.2]), box("clock", [3, 0.3], [2, 1.2], { label: "Use counter" }), box("clientmem", [4, 0.3], [2, 0], { label: "Client memory" }), box("reply", [5, 0.3], [2, 2.3], { label: "Reply buffers" }),
       box("keytable", [2, 1.5], [1, 2.3], { label: "Main table" }), box("expires", [1, 1.5], [0, 2.3]), box("kvobj", [2, 2.7], [2, 3.4], { label: "Key and value" }),
-      box("lazyexpire", [0, 2.7], [1, 3.4]), box("activeexpire", [1, 2.7], [0, 3.4], { label: "Background expiry" }), box("cron", [0, 3.9], [0, 5.6], { label: "Timer" }), box("fieldttl", [1, 3.9], [0, 4.5]),
-      box("lazyfree", [3, 1.5], [1, 5.6]), box("bio", [4, 1.5], [2, 5.6]), box("allocator", [4, 2.7], [2, 6.65]), box("defrag", [4, 3.9], [1, 7.7]),
+      box("lazyexpire", [0, 2.7], [1, 3.4]), box("activeexpire", [1, 2.7], [0, 3.4], { label: "Background expiry" }), box("cron", [0, 3.9], [0, 5.6], { label: "Timer" }), box("fieldttl", [1, 3.9], [0, 4.5], { label: "Field end times" }),
+      box("lazyfree", [3, 1.5], [1, 5.6]), box("bio", [4, 1.5], [2, 5.6]), box("allocator", [4, 2.7], [2, 6.65], { label: "Allocator" }), box("defrag", [4, 3.9], [1, 7.7], { label: "Active defrag" }),
     ],
     arrows: arrows("checks>maxmemory maxmemory>eviction eviction>clock eviction>keytable eviction>expires! eviction>lazyfree! clientmem>reply! checks>clientmem! keytable>kvobj! lazyexpire>expires! activeexpire>expires activeexpire>fieldttl cron>activeexpire! lazyfree>bio bio>allocator kvobj>allocator! allocator>defrag defrag>kvobj!", {
       "checks>clientmem": { wide: [[X(0), H(0.3) - 6], [X(4), H(0.3) - 6]] }, "lazyexpire>expires": { wide: [[X(0), Y(1.5)]] },
@@ -92,7 +92,7 @@ export const VIEWS: View[] = [
     id: "disk", name: "Saving to disk", asks: "How do the data survive a restart?", line: "Two ways lead to the disk. The log writes down each change. The snapshot stores everything at one moment. At the next start, Redis reads one of them.", scope: ["server", "db"], size: size(3.9, 7.7),
     frames: [frame("The log", "disk", [[1, 0.3], [3, 1.5]], [[0, 1.2], [1, 3.4]]), frame("The snapshot", "disk", [[1, 2.7], [3, 2.7]], [[0, 4.5], [1, 5.6]]), frame("On the disk", "disk", [[5, 0.9], [5, 2.7]], [[2, 2.3], [2, 5.6]])],
     boxes: [
-      box("call", [0, 0.3], [0, 0], { label: "Run the command" }), box("propagate", [1, 0.3], [1, 0]), box("aofbuf", [2, 0.3], [1, 1.2]), box("fsync", [3, 0.3], [0, 1.2], { label: "fsync" }), box("bio", [4, 0.3], [0, 2.3]), box("before", [2, 1.5], [2, 1.2]),
+      box("call", [0, 0.3], [0, 0], { label: "Run the command" }), box("propagate", [1, 0.3], [1, 0]), box("aofbuf", [2, 0.3], [1, 1.2]), box("fsync", [3, 0.3], [0, 1.2], { label: "fsync" }), box("bio", [4, 0.3], [0, 2.3]), box("before", [2, 1.5], [2, 1.2], { label: "Before waiting" }),
       box("cron", [0, 1.5], [0, 3.4], { label: "Timer" }), box("rewrite", [3, 1.5], [1, 3.4]), box("child", [3, 2.7], [1, 4.5], { label: "Child process" }), box("saverules", [1, 2.7], [0, 4.5]),
       box("aoffiles", [5, 0.9], [2, 2.3], { label: "Append-only files" }), box("rdb", [5, 2.7], [2, 5.6], { label: "Snapshot" }), box("loading", [4, 3.9], [1, 6.65]), box("db", [2, 3.9], [1, 7.7]),
     ],
@@ -101,33 +101,33 @@ export const VIEWS: View[] = [
     }),
   },
   {
-    id: "copies", name: "Copies and Sentinel", asks: "What happens when a server fails?", line: "A primary sends each change to its replicas. Sentinels watch them all, agree when the primary is gone, and make a replica the new one.", scope: ["server"], size: size(4.2, 7.7),
+    id: "copies", name: "Copies and Sentinel", asks: "What happens when a server fails?", line: "A primary sends each change to its replicas. Sentinels watch them all, agree when the primary is gone, and make a replica the new one.", scope: ["server"], size: size(4.2, 6.9),
     frames: [frame("Primary", "servers", [[1, 0.3], [2, 1.5]], [[0, 1.2], [1, 2.3]]), frame("Coming back", "servers", [[3, 0.3], [3, 1.5]], [[2, 1.2], [2, 2.3]]), frame("Replicas", "servers", [[4.4, 0.3], [4.4, 1.5]], [[0, 3.5], [2, 3.5]]), frame("Sentinels", "servers", [[0, 3], [2, 4.2]], [[0, 4.7], [2, 5.8]])],
     boxes: [
       box("client", [0, 0.3], [1, 0]), box("wait", [0, 1.5], [2, 0], { label: "WAIT" }), box("primary", [1, 0.3], [0, 1.2]), box("replid", [2, 0.3], [1, 1.2], { label: "ID and offset" }), box("backlog", [2, 1.5], [1, 2.3], { label: "Backlog" }),
       box("fullsync", [3, 0.3], [2, 1.2]), box("psync", [3, 1.5], [2, 2.3], { label: "PSYNC" }), box("replica", [4.4, 0.3], [0, 3.5], { label: "Replica 1" }), box("replica2", [4.4, 1.5], [2, 3.5], { part: "replica", label: "Replica 2" }),
       box("s1", [0, 3], [0, 4.7], { part: "sentinel", label: "Sentinel 1" }), box("s2", [1, 3], [1, 4.7], { part: "sentinel", label: "Sentinel 2" }), box("s3", [2, 3], [2, 4.7], { part: "sentinel", label: "Sentinel 3" }),
-      box("quorum", [1, 4.2], [1, 5.8]), box("leader", [2.4, 4.2], [2, 5.8]), box("failover", [4.4, 4.2], [1, 6.9]),
+      box("quorum", [1, 4.2], [1, 5.8]), box("leader", [2, 4.2], [2, 5.8]), box("failover", [4.4, 4.2], [1, 6.9]),
     ],
     arrows: arrows("client>primary client>wait wait>replica2! primary>replid primary>backlog primary>replica primary>replica2! replica2>psync psync>backlog psync>fullsync fullsync>replica! s2>primary! s1>quorum s2>quorum s3>quorum quorum>leader leader>failover failover>replica2!", {
       "primary>replica": { wide: [[X(1), H(0.3) - 6], [X(4.4), H(0.3) - 6]] }, "primary>replica2": { wide: [[X(1) - 20, H(2.7) - 2], [X(4.4) - 30, H(2.7) - 2]] }, "wait>replica2": { wide: [[X(0), H(2.7) + 14], [X(4.4) + 10, H(2.7) + 14]] },
     }),
   },
   {
-    id: "cluster", name: "Cluster", asks: "How do many servers share the keys?", line: "Every key belongs to a slot, and every slot to one primary. The servers watch each other, and clients find the right one themselves.", scope: ["cluster", "server"], size: size(4.2, 7.7),
+    id: "cluster", name: "Cluster", asks: "How do many servers share the keys?", line: "Every key belongs to a slot, and every slot to one primary. The servers watch each other, and clients find the right one themselves.", scope: ["cluster", "server"], size: size(4.2, 5.8),
     frames: [frame("Three primaries, each with a replica", "servers", [[2, 0.3], [4, 1.5]], [[0, 2.4], [2, 3.5]]), frame("When a server fails", "servers", [[2, 4.2], [4, 4.2]], [[0, 5.8], [2, 5.8]])],
     boxes: [
       box("cclient", [0, 0.3], [0, 0]), box("cluster", [0, 1.5], [2, 0]), box("slots", [1, 1.5], [1, 0]), box("redirect", [1, 0.3], [0, 1.1]), box("asm", [5, 0.3], [2, 1.1], { label: "Moving slots" }),
       box("a", [2, 0.3], [0, 2.4], { part: "node", label: "Server A" }), box("b", [3, 0.3], [1, 2.4], { part: "node", label: "Server B" }), box("c", [4, 0.3], [2, 2.4], { part: "node", label: "Server C" }),
       box("ra", [2, 1.5], [0, 3.5], { part: "replica", label: "Replica of A" }), box("rb", [3, 1.5], [1, 3.5], { part: "replica", label: "Replica of B" }), box("rc", [4, 1.5], [2, 3.5], { part: "replica", label: "Replica of C" }),
-      box("bus", [2, 3, 3], [0, 4.6, 3]), box("failflag", [2, 4.2], [0, 5.8]), box("election", [3, 4.2], [1, 5.8]), box("epoch", [4, 4.2], [2, 5.8]),
+      box("bus", [2, 3, 3], [0, 4.6, 3]), box("failflag", [2, 4.2], [0, 5.8]), box("election", [3, 4.2], [1, 5.8], { label: "Election" }), box("epoch", [4, 4.2], [2, 5.8]),
     ],
     arrows: arrows("cclient>slots cclient>a! a>redirect! redirect>cclient cluster>slots a>ra b>rb c>rc bus>failflag failflag>election election>epoch asm>c c>bus! b>bus! a>bus! election>rb!", {
-      "cclient>a": { wide: [[X(0), H(0.3) - 6], [X(2), H(0.3) - 6]] }, "a>bus": { wide: [[G(2) + 4, Y(0.3) + 30], [G(2) + 4, H(3) - 4], [X(2) - 20, H(3) - 4]] }, "b>bus": { wide: [[G(3) + 0, Y(0.9)], [G(3) + 0, H(3) - 4], [G(3) + 30, H(3) - 4]] }, "c>bus": { wide: [[G(5), Y(0.3) + 14], [G(5), H(3) - 4], [X(4) + 30, H(3) - 4]] }, "election>rb": { wide: [[X(3) - 30, H(4.2)], [G(5) + 14, H(4.2)], [G(5) + 14, H(3) - 14], [X(3) + 40, H(3) - 14]] },
+      "cclient>a": { wide: [[X(0), H(0.3) - 6], [X(2), H(0.3) - 6]] }, "a>bus": { wide: [[G(2) + 4, Y(0.3) + 30], [G(2) + 4, H(3) - 4], [X(2) - 20, H(3) - 4]] }, "b>bus": { wide: [[G(3) + 0, Y(0.9)], [G(3) + 0, H(3) - 4], [G(3) + 30, H(3) - 4]] }, "c>bus": { wide: [[G(5), Y(0.3) + 14], [G(5), H(3) - 4], [X(4) + 30, H(3) - 4]] }, "election>rb": { wide: [[X(3), H(4.2) + 4], [G(5) + 14, H(4.2) + 4], [G(5) + 14, H(3) - 14], [X(3), H(3) - 14]] },
     }),
   },
   {
-    id: "programs", name: "Scripts and messages", asks: "What can run inside Redis, and how do programs hear from each other?", line: "Above are the ways to run several steps in one go. Below are the ways to pass messages on.", scope: ["server"], size: size(3.9, 7.7),
+    id: "programs", name: "Scripts and messages", asks: "What can run inside Redis, and how do programs hear from each other?", line: "Above are the ways to run several steps in one go. Below are the ways to pass messages on.", scope: ["server"], size: size(3.9, 6.8),
     frames: [frame("Several steps in one go", "programs", [[1, 0.3], [4, 0.3]], [[0, 1.2], [2, 2.3]]), frame("Messages", "programs", [[1, 2.7], [4, 3.9]], [[0, 4.6], [2, 5.7]])],
     boxes: [
       box("client", [0, 1.5], [1, 0], { label: "Client" }), box("multi", [1, 0.3], [0, 1.2], { label: "MULTI and EXEC" }), box("lua", [2, 0.3], [1, 1.2]), box("functions", [3, 0.3], [2, 1.2]), box("modules", [4, 0.3], [2, 2.3]), box("watch", [1, 1.5], [0, 2.3]),
