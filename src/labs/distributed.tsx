@@ -92,7 +92,7 @@ function LoopLab({ variant = "simple" }: { variant?: string }) {
           on its way, there or back
         </span>
         <span>
-          <i style={{ background: "var(--fail-soft)", boxShadow: "inset 0 0 0 1px var(--fail)" }} />
+          <i className="wait" />
           waiting for the main thread
         </span>
         <span>

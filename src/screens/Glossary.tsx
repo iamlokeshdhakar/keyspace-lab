@@ -13,7 +13,7 @@ export function GlossaryScreen() {
   const groups = [...new Set(found.map((t) => t.group))];
   return (
     <div className="wrap page">
-      <PageHead label="Word list" right={`${GLOSSARY.length} words`} title="Technical words, in plain English">
+      <PageHead label="Word list" right={`${GLOSSARY.length} words`} title="Redis words, in plain English">
         The special words of the lessons, each with a short meaning. Most also have an example. In a lesson you can also press a word with a dotted line under it to see its meaning.
       </PageHead>
       <label className="field" style={{ maxWidth: 420 }}>

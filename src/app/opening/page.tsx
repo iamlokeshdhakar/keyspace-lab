@@ -10,13 +10,20 @@ import { SITE } from "@/site";
 import "@/styles/opening.css";
 
 const at = origin();
-/** Every address shows this page before the opening. The home page may already be listed by search engines, the others say "noindex" in src/proxy.ts. */
+/** Every address shows this page before the opening. The home page may already be listed by search engines, the others say "noindex". src/proxy.ts sends that, and also the main address of the home page. */
 export const metadata: Metadata = {
   title: { absolute: OPENING.title },
   description: OPENING.description,
   openGraph: { type: "website", locale: "en_US", siteName: SITE.name, title: OPENING.title, description: OPENING.description, url: `${at}/`, images: [{ url: at + pictureOf(OPENING.path), width: 1200, height: 630, type: "image/png", alt: `${OPENING.heading[0]}. ${OPENING.heading[1]}` }] },
   twitter: { card: "summary_large_image" },
 };
+/** Tells search engines the name of the site before it is open. */
+const site = { "@context": "https://schema.org", "@type": "WebSite", "@id": `${at}/#site`, name: SITE.name, url: `${at}/`, description: OPENING.description, inLanguage: "en" };
 export default function Page() {
-  return <Countdown at={opening() ?? 0} day={openingDay()} time={openingTime()} inside={`${READY_LESSONS.length} short lessons, ${LABS.length} labs and ${CHALLENGES.length} exercises`} />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(site).replace(/</g, "\\u003c") }} />
+      <Countdown at={opening() ?? 0} day={openingDay()} time={openingTime()} inside={`${READY_LESSONS.length} short lessons, ${LABS.length} labs and ${CHALLENGES.length} exercises`} />
+    </>
+  );
 }

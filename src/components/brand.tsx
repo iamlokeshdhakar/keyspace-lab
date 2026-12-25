@@ -6,6 +6,8 @@ export function Title({ text, light, accent = false }: { text: string; light?: s
   return (
     <>
       <Stopped text={text} accent={accent && !light} />
+      {/* The space keeps the two sentences apart for search engines and screen readers. On the screen each has its own line. */}
+      {light && " "}
       {light && (
         <span className="light">
           <Stopped text={light} accent={accent} />

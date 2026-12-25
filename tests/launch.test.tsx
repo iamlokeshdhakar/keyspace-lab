@@ -1,9 +1,10 @@
 /** What search engines, shared links and AI tools read, all made from one address in src/site.ts. */
 import { render } from "@testing-library/react";
 import { existsSync, globSync, readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { structured } from "@/components/Facts";
 import { Shell } from "@/components/Shell";
+import { Title } from "@/components/brand";
 import { ART_NAMES } from "@/components/Art";
 import { LABS } from "@/data/labs";
 import { MODULES, READY_LESSONS } from "@/data/curriculum";
@@ -15,6 +16,9 @@ import sitemap from "@/app/sitemap";
 import { lessonById } from "@/lib/content";
 import { llms } from "@/lib/llms";
 import { meta } from "@/lib/meta";
+import { moved } from "@/lib/moved";
+import { NextRequest } from "next/server";
+import { proxy } from "@/proxy";
 import { origin, reportsLink } from "@/lib/origin";
 import { allPages, brief, pictureOf } from "@/lib/pages";
 import { SITE } from "@/site";
@@ -49,6 +53,7 @@ describe("titles and descriptions", () => {
       expect(p.title, p.path).toMatch(/Redis|redis-/);
       expect(p.title.length, p.title).toBeLessThanOrEqual(52);
       expect(p.description.length, p.path).toBeGreaterThan(50);
+      expect(p.description.length, p.path).toBeLessThanOrEqual(160);
       expect(`${p.title} ${p.description}`, p.path).not.toMatch(/[`*]|\[\[|undefined|[\u2013\u2014]/);
       expect(ART_NAMES).toContain(p.art);
     }
@@ -118,5 +123,31 @@ describe("the foot and the page for a wrong address", () => {
     const inside = [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")!);
     expect(inside).toContain("/learn");
     expect(inside.filter((h) => !pages.some((p) => p.path === h))).toEqual([]);
+  });
+});
+
+describe("the old names of the site", () => {
+  it("lead every address to the same one on the new domain, for good", () => {
+    expect(moved("https://new.example", ["old.example.app"])).toEqual([{ source: "/:path*", has: [{ type: "host", value: "old\\.example\\.app" }], destination: "https://new.example/:path*", permanent: true }]);
+    expect(moved("https://old.example.app", ["old.example.app"])).toEqual([]);
+    expect(SITE.before).not.toContain(new URL(SITE.url).host);
+    for (const name of SITE.before) expect(name).toMatch(/^[a-z0-9.-]+$/);
+  });
+});
+describe("the countdown and search engines", () => {
+  const ask = (path: string) => proxy(new NextRequest(`https://site.example${path}`, { headers: { host: "site.example" } })).headers;
+  it("names the main address at home, and keeps every other address out of the results", () => {
+    vi.useFakeTimers({ now: Date.parse(SITE.opens) - 60_000, toFake: ["Date"] });
+    expect(ask("/").get("link")).toBe(`<${SITE.url}/>; rel="canonical"`);
+    expect(ask("/").get("x-robots-tag")).toBeNull();
+    expect(ask("/learn/json").get("link")).toBeNull();
+    expect(ask("/learn/json").get("x-robots-tag")).toBe("noindex");
+    vi.useRealTimers();
+  });
+});
+describe("headings", () => {
+  it("say Redis on every overview page, and keep their two sentences apart", () => {
+    render(<Title text="Redis labs" light="Break things on purpose" />);
+    expect(document.body.textContent).toBe("Redis labs. Break things on purpose.");
   });
 });

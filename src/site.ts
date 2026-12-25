@@ -5,7 +5,9 @@ export const SITE = {
    * The address where the site lives. The sitemap, the canonical addresses, the pictures of shared links and llms.txt are all made from it.
    * After a move to another domain, write the new address here, build and deploy again. It starts with https:// and has no path. A wrong one stops the build.
    */
-  url: "https://keyspace-lab.vercel.app",
+  url: "https://keyspacelab.lokeshdhakar.in",
+  /** Names under which the site was public before. Every address there leads to the same page under `url`, for people and for search engines. Only the names, without https://. */
+  before: ["keyspace-lab.vercel.app"],
   /**
    * THE OPENING. Until this moment every address of the public site shows the countdown, and then the site opens by itself, without a new build.
    * It is one moment for the whole world: date, time and the distance to UTC, which is +05:30 for India. While it is empty, there is no countdown.

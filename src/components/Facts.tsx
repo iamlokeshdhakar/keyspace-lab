@@ -17,7 +17,7 @@ export function structured(path: string) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      ...(home ? [{ "@type": "WebSite", "@id": site, name: SITE.name, url: here, description: p.description, inLanguage: "en" }] : []),
+      ...(home ? [{ "@type": "WebSite", "@id": site, name: SITE.name, alternateName: ["Keyspace", new URL(at).hostname], url: here, description: p.description, inLanguage: "en" }] : []),
       {
         "@type": learning ? ["WebPage", "LearningResource"] : "WebPage",
         "@id": here,

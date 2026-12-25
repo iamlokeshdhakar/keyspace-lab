@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Btn, LabFrame } from "@/components/ui";
 import { WALKTHROUGHS } from "@/data/walkthroughs";
+import { calm, freeView } from "@/lib/view";
 
 /** A short piece of the C source: one step at a time, with the values that change. */
 export function SourceLab({ variant = "" }: { variant?: string }) {
@@ -10,11 +11,21 @@ export function SourceLab({ variant = "" }: { variant?: string }) {
   const step = w.steps[at];
   const lit = (i: number) => i + 1 >= step.from && i + 1 <= step.to;
   const box = useRef<HTMLDivElement>(null);
-  // The code scrolls in its own box, so the bright lines stay in view and the page doesn't move.
+  const note = useRef<HTMLDivElement>(null);
+  const shown = useRef(at);
+  // The code scrolls in its own box, so the bright lines stay in view.
   useEffect(() => {
     const el = box.current;
     const first = el?.querySelector<HTMLElement>(".on");
     if (el && first) el.scrollTop = Math.max(0, first.offsetTop - el.clientHeight / 5);
+    // The page moves only as far as the code and its explanation need, and not when the lab has just been opened.
+    if (!el || !note.current || shown.current === at) return;
+    shown.current = at;
+    const rects = [el, note.current].map((x) => x.getBoundingClientRect());
+    const [top, bottom] = [Math.min(...rects.map((r) => r.top)), Math.max(...rects.map((r) => r.bottom))];
+    const free = freeView();
+    const by = top < free.top ? top - free.top - 10 : Math.min(bottom - free.bottom + 10, top - free.top - 10);
+    if (top < free.top || bottom > free.bottom) scrollBy({ top: by, behavior: calm() ? "auto" : "smooth" });
   }, [at]);
   // What each value was before this step, to show what has changed.
   const before: Record<string, string> = Object.assign({}, ...w.steps.slice(0, at).map((s) => s.vars));
@@ -33,7 +44,7 @@ export function SourceLab({ variant = "" }: { variant?: string }) {
           Next step
         </Btn>
       </div>
-      <div className="side src-note" aria-live="polite">
+      <div ref={note} className="side src-note" data-follows aria-live="polite">
         <h4>
           Step {at + 1} of {w.steps.length}, {range}
         </h4>
@@ -52,7 +63,7 @@ export function SourceLab({ variant = "" }: { variant?: string }) {
           </dl>
         )}
       </div>
-      <div ref={box} className="src" tabIndex={0} role="group" aria-label={`${w.symbol} in ${w.file}, from line ${w.line}`}>
+      <div ref={box} className="src" data-follows tabIndex={0} role="group" aria-label={`${w.symbol} in ${w.file}, from line ${w.line}`}>
         {w.lines.map((l, i) => (
           <div key={i} className={lit(i) ? "on" : undefined}>
             <span className="no" aria-hidden>

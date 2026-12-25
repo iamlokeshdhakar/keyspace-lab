@@ -19,7 +19,7 @@ const size = (rows: number, tall: number): View["size"] => ({ wide: [882, 36 + 8
 
 export const VIEWS: View[] = [
   {
-    id: "overview", name: "The whole server", asks: "What are the main parts?", line: "Redis in one picture. Commands come in on the left, run in the middle, and leave as answers. Changes go on to the disk and to other servers on the right.", scope: ["server", "db", "kvobj", "encoding"], size: size(5.1, 10.4),
+    id: "overview", name: "The whole server", asks: "What are the main parts?", line: "Redis in one picture. A command comes in from the client, runs in the middle, and leaves as an answer. Changes go on to the disk and to other servers.", scope: ["server", "db", "kvobj", "encoding"], size: size(5.1, 10.4),
     frames: [frame("One Redis server", "engine", [[1, 0.3], [4, 5.1]], [[0, 1.5], [2, 8]], 11), frame("On the disk", "disk", [[5, 3.9], [5, 5.1]], [[0, 9.2], [1, 9.2]]), frame("Other servers", "servers", [[5, 0.3], [5, 2.7]], [[0, 10.4], [2, 10.4]])],
     boxes: [
       box("client", [0, 1.5], [1, 0], { label: "Client" }),

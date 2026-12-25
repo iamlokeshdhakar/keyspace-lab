@@ -4,9 +4,11 @@
 .av-box.cut { border: 2px dashed var(--fail); }
 .av-box h4, .av-box p { margin: 0; }
 .av-box .node { min-width: 0; }
+/* One below the other in every room, so that the servers start at the same height. */
+.av-box > .row > .btn { flex: 1 1 100%; }
 .av-scroll { overflow-x: auto; }
 .av-know { border-collapse: separate; border-spacing: 3px; font: 600 13px/1 var(--font-mono); }
-.av-know th { font: 600 13px/1 var(--font-display); color: var(--ink-2); padding: 4px 6px; text-align: center; }
+.av-know th { vertical-align: middle; font: 600 13px/1 var(--font-display); color: var(--ink-2); padding: 4px 6px; text-align: center; }
 .av-know td { min-width: 30px; height: 30px; text-align: center; border-radius: 4px; background: var(--panel); color: var(--ink-2); }
 .av-know td.k { background: var(--server-soft); color: var(--on-fill); }
 .av-know td.p { background: var(--memory-soft); color: var(--on-fill); }

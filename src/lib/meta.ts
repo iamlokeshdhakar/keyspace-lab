@@ -8,8 +8,10 @@ export function meta(path: string): Metadata {
   const p = pageInfo(path);
   const at = origin();
   const { title, description } = p;
+  // Search results have room for about 60 letters. The name of the site stands beside them anyway, so it goes first.
+  const named = `${title} | ${SITE.name}`;
   return {
-    title: { absolute: `${title} | ${SITE.name}` },
+    title: { absolute: named.length > 60 ? title : named },
     description,
     robots: p.hidden ? { index: false, follow: true } : { index: true, follow: true, "max-image-preview": "large" },
     alternates: { canonical: at + path },

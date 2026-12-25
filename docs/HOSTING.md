@@ -45,7 +45,7 @@ If no numbers come, look in the project settings under Environment Variables. Th
 
 Do this once, after the new version is online. Before the opening you can do steps 1 and 2. The rest has to wait until the site is open.
 
-1. Open [Google Search Console](https://search.google.com/search-console) and add the address as a **URL prefix**. The other kind, "Domain", needs a DNS entry, and an address that ends in `vercel.app` belongs to Vercel, so it doesn't work there.
+1. Open [Google Search Console](https://search.google.com/search-console). If your main domain is already there as a **Domain**, it covers every name under it, so this site too, and you can go to step 3. If not, add the full address with `https://` as a **URL prefix**.
 2. Choose **HTML tag** as the proof. Google shows a line with `content="..."`. Copy only the part between the quotes into `google` in `src/site.ts`, deploy again, and then press **Verify**.
 3. Under **Sitemaps**, hand in `sitemap.xml`.
 4. Under **URL inspection**, ask for the home page and two or three lessons.
@@ -60,7 +60,7 @@ Nobody can promise a place in the results. A new address starts without links fr
 
 | What | Where it comes from |
 |---|---|
-| Titles in search results and browser tabs | `src/data/titles.ts`. The headings on the pages are shorter and stay as they are |
+| Titles in search results and browser tabs | `src/data/titles.ts`. The name of the site follows when both fit into 60 letters. The headings on the pages are shorter and stay as they are |
 | Descriptions | The first sentences of each lesson's summary, and `src/lib/pages.ts` for the other pages |
 | Pictures of shared links, 1200 by 630 | `src/lib/picture.tsx`. The build draws one for every page from its colour, drawing and heading |
 | Addresses, share tags and the robots tag | `src/lib/meta.ts` |
@@ -84,9 +84,12 @@ Left out on purpose:
 
 ## Moving to another address
 
-1. Add the new domain in Vercel, in the project settings under Domains, and let the old address lead to it.
-2. Write the new address into `url` in `src/site.ts`. It stands nowhere else in the code. A wrong one stops the build.
-3. Deploy, then add the new address in Search Console and hand in the sitemap there.
+1. Add the new domain in Vercel, in the project settings under Domains. Keep the old one there too, or its links stop working.
+2. In `src/site.ts`, write the new address into `url` and add the old name to the list `before`. The address stands nowhere else in the code. A wrong one stops the build.
+3. Deploy. Every page under the old name now leads to the same page under the new one, for good (status 308). `src/lib/moved.ts` makes these rules. No setting in Vercel is needed. If you also set a redirect there, let it lead from the old name to the new one. The other way round would send visitors in a circle.
+4. Add the new address in Search Console and hand in the sitemap there.
+
+Progress is saved in the browser for each address, so it doesn't move along.
 
 Copies of the site that Vercel makes for a preview carry the main address in their tags, so search engines treat them as copies.
 

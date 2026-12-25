@@ -11,7 +11,7 @@ import { SITE } from "@/site";
 
 const opens = "2027-01-01T00:00:00+05:30";
 const AT = Date.UTC(2026, 11, 31, 18, 30);
-const get = (path: string, now: number, more: Partial<Parameters<typeof answer>[0]> = {}) => answer({ path, now, host: "keyspace-lab.vercel.app", asked: null, cookie: undefined, word: "word", opens, ...more });
+const get = (path: string, now: number, more: Partial<Parameters<typeof answer>[0]> = {}) => answer({ path, now, host: "keyspacelab.example", asked: null, cookie: undefined, word: "word", opens, ...more });
 
 describe("the moment", () => {
   it("is one for the whole world, and a wrong one stops the build", () => {

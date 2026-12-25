@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { moved } from "./src/lib/moved";
 
 /** The site needs no camera, no place and no frame on another site. These lines tell the browser so. */
 const headers = [
@@ -11,6 +12,7 @@ const headers = [
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  redirects: async () => moved(),
   headers: async () => [{ source: "/:path*", headers }],
 };
 export default config;

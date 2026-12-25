@@ -40,8 +40,15 @@ for (const [url, { doc }] of pages) {
     seen[k].set(v, url);
   }
   if (!/Redis/i.test(doc.title)) bad(url, `title does not say Redis: ${doc.title}`);
-  if (doc.title.length > 70) bad(url, `title is long: ${doc.title.length}`);
+  if (doc.title.length > 60) bad(url, `title is long: ${doc.title.length}`);
+  if (tag("description").length > 160) bad(url, `description is long: ${tag("description").length}`);
   if (doc.querySelectorAll("h1").length !== 1) bad(url, `${doc.querySelectorAll("h1").length} main headings`);
+  const heads = [...doc.querySelectorAll("h1, h2, h3, h4, h5, h6")];
+  heads.forEach((h, i) => {
+    if (!i && h.tagName !== "H1") bad(url, `the first heading is not the main one: ${text(h)}`);
+    if (i && Number(h.tagName[1]) > Number(heads[i - 1].tagName[1]) + 1) bad(url, `heading jumps to ${h.tagName}: ${text(h)}`);
+    if (/[a-z][.?!][A-Z]/.test(text(h))) bad(url, `two sentences of a heading stick together: ${text(h)}`);
+  });
   if (!hidden && text(doc.querySelector("main")).split(" ").length < 60) bad(url, "hardly any text without scripts");
   if (doc.querySelectorAll('link[rel="canonical"]').length !== 1 || new URL(doc.querySelector('link[rel="canonical"]').href).href !== new URL(at + url).href) bad(url, "wrong canonical address");
   if (new URL(tag("og:url")).href !== new URL(at + url).href) bad(url, `og:url is ${tag("og:url")}`);

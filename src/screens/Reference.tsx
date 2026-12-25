@@ -108,7 +108,7 @@ export function ReferenceScreen() {
   );
   return (
     <div className="wrap page">
-      <PageHead label="Look up a command" right={`Redis ${BASELINE}`} title="Look up a command" light="Or a topic, a setting, an error">
+      <PageHead label="Look up a command" right={`Redis ${BASELINE}`} title="Look up a Redis command" light="Or a topic, a setting, an error">
         Type a word in the search box, or choose a group. Press a command to see how to write it, and to find the lesson and the official page about it.
       </PageHead>
       <details className="reveal">

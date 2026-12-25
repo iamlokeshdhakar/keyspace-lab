@@ -162,17 +162,22 @@ export default function Explorer() {
   };
   /* On a small screen the text covers the lower half. The lit parts of each step move into the free upper half. */
   useEffect(() => {
-    const on = flowId && FLOWS.find((f) => f.id === flowId)?.steps[step]?.on;
+    const s = flowId ? FLOWS.find((f) => f.id === flowId)?.steps[step] : undefined;
+    const on = s && [...(s.down ?? []), ...s.on];
     if (!on || large || innerWidth >= 900) return;
     const f = requestAnimationFrame(() => {
       const rects = on.flatMap((k) => boxEl(k)?.getBoundingClientRect() ?? []);
       if (!rects.length) return;
       const top = Math.min(...rects.map((r) => r.top));
       const bottom = Math.max(...rects.map((r) => r.bottom));
-      const [from, to] = [76, innerHeight - Math.min(innerHeight * 0.52, 480) - 8];
+      const [from, to] = [92, innerHeight - Math.min(innerHeight * 0.52, 480) - 8];
       if (top >= from && bottom <= to) return;
-      // If they don't all fit, the last one counts: that is where the step leads.
-      const by = bottom - top <= to - from ? top - from - (to - from - bottom + top) / 2 : rects.at(-1)!.bottom - to;
+      // If they don't all fit, the place that shows most of them counts, and at least the last one: that is where the step leads.
+      const last = rects.at(-1)!;
+      const starts = rects.map((r) => r.top).filter((t) => last.top >= t && last.bottom - t <= to - from);
+      const count = (t: number) => rects.filter((r) => r.top >= t && r.bottom - t <= to - from).length;
+      const best = starts.reduce((a, b) => (count(b) > count(a) ? b : a), last.top);
+      const by = bottom - top <= to - from ? top - from - (to - from - bottom + top) / 2 : best - from;
       scrollBy({ top: by, behavior: calm() ? "auto" : "smooth" });
     });
     return () => cancelAnimationFrame(f);

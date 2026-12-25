@@ -121,7 +121,7 @@ export function LearnScreen({ index }: { index: PathEntry[] }) {
   return (
     <>
       <div className="page-top wrap">
-        <PageHead label="The path" right={`${READY.length} modules, ${READY_LESSONS.length} lessons`} title="One road" light="Take it step by step">
+        <PageHead label="The path" right={`${READY.length} modules, ${READY_LESSONS.length} lessons`} title="Learn Redis" light="One step at a time">
           Each module builds on the one before. New to Redis? Start with module 1. If you already use Redis at work, start with module 4. You only need to know a little programming.
         </PageHead>
       </div>

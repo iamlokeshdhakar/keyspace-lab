@@ -33,9 +33,20 @@ export interface PageInfo {
   hidden?: boolean;
 }
 
-/** For the lessons whose first sentences don't say what the page is about when they stand alone. */
+/** For the lessons whose first sentences are too long for a search result, or don't say what the page is about when they stand alone. */
 const ABOUT: Record<string, string> = {
   "run-a-server": "Install and start a real Redis server on Windows, macOS or Linux, one step at a time. Also how to stop it, and what to do when a step fails.",
+  "aof-rewrite": "The Redis append-only file grows with every change. A rewrite makes a new, short one from the data in memory, and no change is lost on the way.",
+  "cluster-slots": "In a Redis Cluster every key belongs to one of 16,384 slots, and every slot to one server. So a new server means moving slots, not all keys.",
+  "eviction-lfu": "The Redis rule lru looks at the last use of a key, and lfu counts how often it is used. See which one keeps the right keys, and when.",
+  "lists-cost": "Work at the ends of a Redis list always takes the same time, and the middle takes more. See what a list of a million names costs in memory.",
+  "lua-functions": "A Redis function is a script that you store on the server under a name. It is saved with your data and copied to replicas. When does that help?",
+  "redis-vs-others": "PostgreSQL is safe on disk and answers almost any question. Redis is quick and knows lists and sets. Memcached is simpler. When does each one fit?",
+  "resp-wire-format": "Clients and Redis send each other short messages in a format called RESP. Read one byte by byte, and see why many small commands are slow.",
+  "server-settings": "Change Redis settings in a text file, or with CONFIG SET while the server runs. Also what a restart forgets, and how to keep strangers out.",
+  "sets-cost": "Work on one member of a Redis set is quick, even with millions. Putting big sets together is slow, and everybody waits. Time and memory in numbers.",
+  "src-objects": "In the code of Redis, a key and its value are often one piece of memory. See how it is built, byte by byte, and how a string gets free room.",
+  "zset-ranges": "Read a part of a Redis sorted set with ZRANGE, by place or by score, and show a long list page by page while the scores change.",
 };
 
 /** Whole sentences, as many as a search result has room for. The first one always stays. */

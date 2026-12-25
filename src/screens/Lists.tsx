@@ -33,7 +33,7 @@ export function LabsScreen() {
   return (
     <>
       <div className="page-top wrap">
-        <PageHead label="The labs" right={`${LABS.length} working models`} title="Try things" light="Break them on purpose">
+        <PageHead label="The labs" right={`${LABS.length} working models`} title="Redis labs" light="Break things on purpose">
           A lab is a small model of Redis with buttons and sliders. You change something and see what happens. It runs in your browser, and each lab says what is real in it and what is simplified.
         </PageHead>
       </div>
@@ -142,7 +142,7 @@ export function LabScreen({ id }: { id: string }) {
 export function PlaygroundScreen() {
   return (
     <div className="wrap page">
-      <PageHead label="Playground" right="A simulated Redis" title="Try any command" light="Nothing can break">
+      <PageHead label="Playground" right="A simulated Redis" title="Try any Redis command" light="Nothing can break">
         This is a small copy of Redis that runs in your browser. It behaves like the real one for more than 100 commands. Nothing you type leaves this page.
       </PageHead>
       <ol style={{ maxWidth: "68ch" }}>
@@ -178,10 +178,10 @@ export function ChallengesScreen() {
   const list = IN_ORDER.filter((c) => (!module || lessonContext(c.lesson)?.module.n === module) && (f === "all" || !p.challenges[c.id] || c.id === open));
   return (
     <div className="wrap page">
-      <PageHead label="Challenges" right={`${solved} of ${CHALLENGES.length} solved`} title="Small exercises" light="Checked for you">
+      <PageHead label="Challenges" right={`${solved} of ${CHALLENGES.length} solved`} title="Redis exercises" light="Checked for you">
         Press a title to open the exercise. The page tells you if your answer is right, and you can try as often as you like. They are in the same order as the lessons. Read the lesson first if you are new to the topic.
       </PageHead>
-      <div className="row">
+      <div className="row end">
         <Seg label="Show" value={f} options={[["all", "All"], ["open", "Not solved yet"]]} onChange={setF} />
         <label className="field">
           Module
@@ -228,7 +228,7 @@ export function ChallengesScreen() {
 export function ProjectsScreen() {
   return (
     <div className="wrap page">
-      <PageHead label="Projects" right={`${PROJECTS.filter((x) => x.href).length} ready, ${PROJECTS.filter((x) => !x.href).length} planned`} title="Build something real" light="One decision at a time">
+      <PageHead label="Projects" right={`${PROJECTS.filter((x) => x.href).length} ready, ${PROJECTS.filter((x) => !x.href).length} planned`} title="Build real things with Redis" light="One decision at a time">
         In a project you design a part of a real system. You choose between designs, send test requests through a simulation and see what goes wrong. You don&apos;t write code. It helps if you know the basic commands from module 2.
       </PageHead>
       <ul className="items">

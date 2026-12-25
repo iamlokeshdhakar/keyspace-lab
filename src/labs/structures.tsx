@@ -767,7 +767,7 @@ function LedgerLab() {
         <>
           <h4 style={{ margin: 0 }}>{keys.length === 1 ? "The key that is saved now" : `The ${keys.length} keys that are saved now`}</h4>
           <div className="scroll" tabIndex={0} role="group" aria-label="Memory blocks of each key">
-            <table>
+            <table className="fit">
               <thead>
                 <tr>
                   <th>Key</th>

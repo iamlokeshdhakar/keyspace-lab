@@ -103,7 +103,7 @@ describe("the map on a phone", () => {
     fireEvent.click(within(screen.getByRole("group", { name: "Step by step" })).getByRole("button", { name: "What happens when the primary fails?" }));
     await vi.waitFor(() => expect(scroll).toHaveBeenCalled());
     const by = (scroll.mock.calls.at(-1)![0] as ScrollToOptions).top!;
-    expect(700 - by).toBeGreaterThanOrEqual(76);
+    expect(700 - by).toBeGreaterThanOrEqual(92);
     expect(740 - by).toBeLessThanOrEqual(800 - 416 - 8);
     rect.mockRestore();
     vi.unstubAllGlobals();
@@ -164,6 +164,47 @@ describe("a result below the edge of the screen", () => {
     await new Promise((r) => setTimeout(r, 350));
     expect(screen.queryByRole("button", { name: "More changed below" })).toBeNull();
     rect.mockRestore();
+  });
+});
+
+describe("the hint that more has changed below", () => {
+  const Lock = () => {
+    const [n, setN] = useState(0);
+    return (
+      <LabFrame id="visits">
+        <button type="button" aria-pressed={n > 0} className={n ? "on" : ""} onClick={() => setN(n + 1)}>Go</button>
+        <p id="top">{n > 1 ? "changed" : "same"}</p>
+        <ol className="log">{Array.from({ length: n }, (_, i) => <li key={i}>line {i}</li>)}</ol>
+        <nav className="dock">bar</nav>
+      </LabFrame>
+    );
+  };
+  it("counts the list of what happened only when nothing else changed in view, and minds the step bar", async () => {
+    const rect = vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+      const at = this.className === "dock" ? 690 : this.closest(".log") ? 700 : 100;
+      return { top: at, bottom: at + 20, left: 0, right: 0, width: 10, height: 20, x: 0, y: at, toJSON: () => ({}) };
+    });
+    render(<Lock />);
+    fireEvent.click(screen.getByRole("button", { name: "Go" }));
+    await screen.findByRole("button", { name: "More changed below" });
+    fireEvent.click(screen.getByRole("button", { name: "Go" }));
+    await new Promise((r) => setTimeout(r, 350));
+    expect(screen.queryByRole("button", { name: "More changed below" })).toBeNull();
+    rect.mockRestore();
+  });
+  it("is not needed for the code of Redis: the page moves to the bright lines and their explanation by itself", () => {
+    const scroll = vi.fn();
+    vi.stubGlobal("scrollBy", scroll);
+    const rect = vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+      const at = this.classList.contains("src") ? 500 : this.classList.contains("src-note") ? 800 : 0;
+      return { top: at, bottom: at + 200, left: 0, right: 0, width: 10, height: 200, x: 0, y: at, toJSON: () => ({}) };
+    });
+    render(<SourceLab />);
+    expect(scroll).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Next step" }));
+    expect((scroll.mock.calls[0][0] as ScrollToOptions).top).toBe(1000 - innerHeight + 10);
+    rect.mockRestore();
+    vi.unstubAllGlobals();
   });
 });
 

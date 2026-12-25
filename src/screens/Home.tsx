@@ -114,14 +114,14 @@ export function HomeScreen({ map, components }: { map: ReactNode; components: nu
     <>
       <section className="hero">
         <LabelRow left="Free Redis course" right="No sign-up" />
-        <h1 className="wordmark" aria-label="Keyspace.">
+        <p className="wordmark">
           keyspace<span className="stop drop">.</span>
-        </h1>
+        </p>
         <div className="hero-foot">
           <div>
-            <p className="statement">
+            <h1 className="statement">
               <Title text="Learn Redis by trying it" light="Free, in your browser" />
-            </p>
+            </h1>
             <p className="hero-lead">
               Redis is a very fast database that keeps its data in memory. Many websites and apps use it. This course explains how it works, from your first command to many servers, with short lessons and experiments you can press and change. You only need to know a little programming. You don&apos;t have to install anything.
             </p>
@@ -284,7 +284,7 @@ export function HomeScreen({ map, components }: { map: ReactNode; components: nu
         <LabelRow left="08 / Start" right="No sign-up. Your progress stays in this browser" />
         <div className="closing">
           <h2 className="pair">
-            Ready?
+            Ready?{" "}
             <br />
             <span className="light">{resume ? "Carry on" : "Start with lesson 1"}</span>
           </h2>

@@ -10,8 +10,9 @@
 .lab-lead p { margin: 0 0 4px; }
 .reset { margin-left: auto; }
 .reset span { margin-left: 4px; }
-/* Above the bar of a lesson, which stands at the bottom of the screen. */
-.more-below { position: fixed; z-index: 24; left: 50%; bottom: 92px; transform: translateX(-50%); min-height: 40px; box-shadow: 0 8px 26px rgb(34 34 31 / 0.28); }
+/* In the corner, where it covers least. In a lesson it stands above the step bar at the bottom of the screen. */
+.more-below { position: fixed; z-index: 24; right: 14px; bottom: 14px; min-height: 40px; padding: 6px 16px; font-size: 14px; box-shadow: 0 8px 26px rgb(34 34 31 / 0.28); }
+body:has(.dock) .more-below { bottom: 88px; }
 .lab-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
 .lab-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .lab-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: clamp(14px, 1.6vw, 22px); border-radius: var(--r-panel); background: var(--stage); }
@@ -20,7 +21,7 @@
 .lab-foot { margin: 14px 0 0; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
 @container lab (min-width: 860px) {
   .lab-body.beside { grid-template-columns: 290px minmax(0, 1fr); gap: 26px; }
-  .lab-side > .row, .lab-side .seg, .lab-side > .presets { align-items: stretch; }
+  .lab-side > .row:not(:has(> :is(.field, .seg, .seg-named, .range))), .lab-side .seg, .lab-side > .presets { align-items: stretch; }
   .lab-side .field, .lab-side .range, .lab-side .field:is(.w-s, .w-m, .grow) { width: 100%; flex: 1 1 100%; }
   .lab-side .row > .btn { flex: 0 1 auto; }
   .lab-side .cols2 { grid-template-columns: minmax(0, 1fr); }

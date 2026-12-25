@@ -1,15 +1,18 @@
 "use client";
 import { useEffect, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
+import { calm, freeView } from "@/lib/view";
 
-const calm = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-/** The part of an element that a person sees changing: words, not a list of old messages or a text for screen readers. */
+/** What a person can see changing: words, and things that light up. A button that looks pressed says nothing new. */
 const partOf = (n: Node): Element | null => {
   const e = n instanceof Element ? n : n.parentElement;
-  return !e || e.closest(".sr, .log, [hidden]") ? null : e;
+  return !e || e.closest(".sr, [hidden], button, label, [data-follows]") ? null : e;
 };
 
-/** After a press in a lab, some results can change below the edge of the screen. Then a small button says so and leads there. */
+/**
+ * After a press in a lab, the results can change below the edge of the screen. Then a small button says so and leads there.
+ * The list of what happened counts only when nothing else on the screen has changed, because it gets a line at almost every press.
+ */
 export function MoreBelow({ lab }: { lab: RefObject<HTMLElement | null> }) {
   const [to, setTo] = useState<Element | null>(null);
   useEffect(() => {
@@ -25,15 +28,18 @@ export function MoreBelow({ lab }: { lab: RefObject<HTMLElement | null> }) {
     });
     const look = () => {
       eye.disconnect();
-      const low = [...changed].filter((e) => e.isConnected).map((e) => ({ e, top: e.getBoundingClientRect().top })).filter((x) => x.top > innerHeight - 40).sort((a, b) => a.top - b.top);
-      setTo(low[0]?.e ?? null);
+      const { top, bottom } = freeView();
+      const all = [...changed].filter((e) => e.isConnected).map((e) => ({ e, at: e.getBoundingClientRect(), told: !!e.closest(".log") }));
+      const low = (told: boolean) => all.filter((x) => x.told === told && x.at.top > bottom - 24).sort((a, b) => a.at.top - b.at.top)[0]?.e;
+      const seen = all.some((x) => !x.told && x.at.bottom > top && x.at.top <= bottom - 24);
+      setTo(low(false) ?? (seen ? null : low(true)) ?? null);
     };
     const press = (e: Event) => {
       if (!(e.target as Element).closest?.("button, select, input, a")) return;
       clearTimeout(timer);
       changed = new Set();
       setTo(null);
-      eye.observe(el, { subtree: true, childList: true, characterData: true });
+      eye.observe(el, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
       timer = setTimeout(look, 250);
     };
     el.addEventListener("click", press, true);
@@ -48,7 +54,7 @@ export function MoreBelow({ lab }: { lab: RefObject<HTMLElement | null> }) {
   useEffect(() => {
     if (!to) return;
     const seen = () => {
-      if (!to.isConnected || to.getBoundingClientRect().top < innerHeight - 40) setTo(null);
+      if (!to.isConnected || to.getBoundingClientRect().top < freeView().bottom - 24) setTo(null);
     };
     addEventListener("scroll", seen, { passive: true });
     return () => removeEventListener("scroll", seen);

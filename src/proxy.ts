@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { answer, LOOK, opening } from "@/lib/opening";
 import { WORD } from "@/look";
+import { SITE } from "@/site";
 
 /**
  * Runs on the server before every page. Until the opening it answers with the countdown, by the clock of the server.
@@ -20,7 +21,7 @@ export function proxy(req: NextRequest) {
       const to = url.clone();
       to.pathname = "/opening";
       to.search = "";
-      return NextResponse.rewrite(to, { headers: { ...fresh, ...(a.hidden && { "x-robots-tag": "noindex" }) } });
+      return NextResponse.rewrite(to, { headers: { ...fresh, ...(a.hidden ? { "x-robots-tag": "noindex" } : { link: `<${new URL("/", SITE.url).href}>; rel="canonical"` }) } });
     }
     case "clock":
       return NextResponse.json({ now: a.now, opens: opening() ?? 0 }, { headers: { ...fresh, "x-robots-tag": "noindex" } });
