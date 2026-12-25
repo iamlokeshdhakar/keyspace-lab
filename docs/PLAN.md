@@ -109,24 +109,24 @@ Eleven levels, 35 modules, 181 lessons. The brief numbers 31 of them. Its last l
 | **25. Transactions and atomicity**. How to make several changes as one step. | MULTI and EXEC: several commands as one (**ready**)<br>WATCH: has somebody changed it? (**ready**)<br>One script instead of many commands (**ready**) (added)<br>What a transaction promises (**ready**) | Two clients, one balance |
 | **26. Lua and Functions**. How to run small programs inside Redis, next to the data. | Your first script: EVAL (**ready**)<br>Send a script only once: EVALSHA (**ready**) (added)<br>Functions: scripts with a name (**ready**)<br>When a script never ends (**ready**) (added)<br>Scripts in a cluster (**ready**) | Script bench |
 | **27. Pub/Sub and Streams**. Two ways to send messages: only to those who listen now, or kept for later. | Pub/Sub and its limits (**ready**)<br>Streams and consumer groups (**ready**)<br>How long do entries stay? (**ready**) (added)<br>Pending entries and recovery (**ready**)<br>Sharded Pub/Sub (**ready**) (added) | One message, two transports |
-| **28. Search and retrieval**. How to find data by its content, not only by its key. | An index over your hashes and JSON (added)<br>Querying, scoring and aggregating (added)<br>Vector and hybrid search (added)<br>Semantic caching and retrieval (added) | Search bench |
+| **28. Search and retrieval**. How to find data by its content, not only by its key. | An index over your hashes and JSON (**ready**) (added)<br>Querying, scoring and aggregating (**ready**) (added)<br>Vector and hybrid search (**ready**) (added)<br>Semantic caching and retrieval (**ready**) (added) | Search bench |
 
 ### Level 10: Building and running real systems (Advanced)
 
 | Module | Lessons | Lab |
 |---|---|---|
-| **29. Caching architectures**. The main ways to use Redis in front of a slower database, and how to keep the copy correct. | Read and write strategies<br>Invalidation and consistency<br>Stampedes, negative caching and warming | Cache strategy lab |
-| **30. Building systems with Redis**. How to get from a requirement to a working design. | From a requirement to a data model (added) | System design projects |
-| **31. Distributed locks**. How to let only one program at a time do a job, and where that can go wrong. | SET NX and safe release<br>Leases, pauses and fencing tokens<br>Redlock and the arguments about it | Lock contention lab |
-| **32. Production operations**. Security, monitoring, backups and upgrades. | Configuration and dangerous commands<br>ACLs, TLS and network isolation<br>Monitoring and alerts<br>Upgrades and incident response | Operations room |
+| **29. Caching architectures**. The main ways to use Redis in front of a slower database, and how to keep the copy correct. | Read and write strategies (**ready**)<br>Invalidation and consistency (**ready**)<br>Stampedes, negative caching and warming (**ready**) | Cache strategy lab |
+| **30. Building systems with Redis**. How to get from a requirement to a working design. | From a requirement to a data model (**ready**) (added) | Who is watching? |
+| **31. Distributed locks**. How to let only one program at a time do a job, and where that can go wrong. | SET NX and safe release (**ready**)<br>Leases, pauses and fencing tokens (**ready**)<br>Redlock and the arguments about it (**ready**) | Lock contention lab |
+| **32. Production operations**. Security, monitoring, backups and upgrades. | Configuration and dangerous commands (**ready**)<br>ACLs, TLS and network isolation (**ready**)<br>Monitoring and alerts (**ready**)<br>Upgrades and incident response (**ready**) | Operations room |
 
 ### Level 11: Reading the Redis source code (Expert)
 
 | Module | Lessons | Lab |
 |---|---|---|
-| **33. Startup and the main loop**. Where the program starts, and the loop that runs everything. | Reading the source tree<br>Server initialization<br>ae.c line by line<br>Command tables and call()<br>How modules plug in (added) | Annotated walkthrough |
-| **34. Structures in C**. How strings, tables, sorted sets and lists are written in C. | kvobj and sds<br>dict and kvstore<br>The skip list and the B+ tree<br>quicklist and listpack | Annotated walkthrough |
-| **35. Subsystems in C**. How expiry, saving, replication and clusters are written in C. | Expiry and eviction<br>RDB and AOF<br>Replication<br>Cluster | Annotated walkthrough |
+| **33. Startup and the main loop**. Where the program starts, and the loop that runs everything. | Reading the source tree (**ready**)<br>Server initialization (**ready**)<br>ae.c line by line (**ready**)<br>Command tables and call() (**ready**)<br>How modules plug in (**ready**) (added) | Annotated walkthrough |
+| **34. Structures in C**. How strings, tables, sorted sets and lists are written in C. | kvobj and sds (**ready**)<br>dict and kvstore (**ready**)<br>The skip list and the B+ tree (**ready**)<br>quicklist and listpack (**ready**) | Annotated walkthrough |
+| **35. Subsystems in C**. How expiry, saving, replication and clusters are written in C. | Expiry and eviction (**ready**)<br>RDB and AOF (**ready**)<br>Replication (**ready**)<br>Cluster (**ready**) | Annotated walkthrough |
 
 ## 4. Interactive labs
 
@@ -188,6 +188,12 @@ Built:
 | Several commands as one | 25 | Command simulator | Let two programs take money from one account, command by command. Then break a transaction in three ways. | You decide who sends the next command. On a real server, that depends on who arrives first. The rules and the bytes in the log are the real ones, and we compared them with Redis 7.0.15. In the lab, a crash always hits the end of the log. |
 | Small programs inside Redis | 26 | Command simulator | Write a script in Lua, run it next to the data, and see what it does to everybody else. | The page has its own small Lua, which was compared with a real Redis 7.0.15. A few rare parts of Lua are missing. The clock stands still. A script with very many steps counts as one that never ends. |
 | Messages | 27 | Visual simulation | Lose a message, share work between workers, crash one of them, and count what one message costs a cluster. | Who gets a message, the limits for slow listeners, pending entries and the lag follow the source of Redis 8.12.2. Entry IDs are 1-0 and 2-0, not times. Time moves only when you press a button. Copies between servers are counted, not measured. |
+| Search bench | 28 | Visual simulation | Build an index, ask it by words, prices and meaning, and find out when a cache gives a wrong answer. | The products, the vectors with two numbers and the similarities are invented. The search language has only its most important parts, without stems. Scores count words only, with the BM25 formula and the usual numbers 1.2 and 0.75. The vector search compares all products, so it never misses one. It follows the documentation of Redis Search and was not compared with a real server. |
+| Cache and database | 29 | Visual simulation | One price in a cache and in a database. Change it, break things, and look for old prices. | There is only one price, and each step takes no time. The second view tries every possible order of the steps that you see. A real system has more steps, more programs and copies of the database. |
+| Who is watching? | 30 | Visual simulation | Count people with a counter and with a sorted set. Then let a laptop run out of battery. | At most eight people, and time moves only when you press the button. All players send their messages at the same second, and no message gets lost, except when a battery is empty. |
+| Only one at a time | 31 | Visual simulation | Take a lock, let its owner fall asleep, break servers and clocks, and see who writes. | A server answers after 5 ms. If one can't be reached, the workers wait 50 ms. The clocks of the workers are always right, and the clock of a server jumps only when you say so. For different clocks, the lab takes off 1% of the time and 2 ms. |
+| Operations room | 32 | Visual simulation | Repair a settings file, write rules for one user, choose alarms, and move three servers to a new version. | The answers about rules were compared with ACL DRYRUN of Redis 7.0.15, for 76 common commands. The settings file follows the rules in the source code, for one invented machine. The day with its numbers and the times of the upgrade are invented. |
+| Read the code with me | 33 | Visual simulation | Short pieces of the real C code of Redis, one step at a time, with an example and simple words. | The lines are exactly those of Redis 8.12.2. We worked out the values by hand for one example. They don't come from a running server. |
 
 ## 5. System design projects
 
@@ -300,9 +306,17 @@ You asked for one module at a time, so the roadmap is a queue. A module is finis
 | Module 25 | Transactions and atomicity: 4 lessons (1 added), 1 new lab with 2 views, 4 challenges | Done |
 | Module 26 | Lua and Functions: 5 lessons (2 added), 1 new lab with 5 views, 5 challenges | Done |
 | Module 27 | Pub/Sub and Streams: 5 lessons (2 added), 1 new lab with 5 views, 5 challenges | Done |
+| Module 28 | Search and retrieval: 4 lessons (all added), 1 new lab with 5 views, 4 challenges | Done |
+| Module 29 | Caching architectures: 3 lessons, 1 new lab with 2 views, 3 challenges | Done |
+| Module 30 | Building systems with Redis: 1 lesson, 1 new lab, 1 challenge | Done |
+| Module 31 | Distributed locks: 3 lessons, 1 new lab with 3 views, 3 challenges | Done |
+| Module 32 | Production operations: 4 lessons, 1 new lab with 4 views, 4 challenges | Done |
+| Module 33 | Startup and the main loop: 5 lessons, 1 new lab that explains real C code, 3 challenges | Done |
+| Module 34 | Structures in C: 4 lessons, 8 more views in the lab with C code, 4 challenges | Done |
+| Module 35 | Subsystems in C: 4 lessons, 7 more views in the lab with C code, 4 challenges | Done |
 | Design like Nearest Lab | No sidebar: a floating bar, a path, a page for each module, the labs in groups, lab pages in the colour of their module | Done |
 | Architecture | How Redis is built inside: an interactive diagram with nine views, a panel for each of 92 components, 16 questions step by step, all of it as text, a list of what the documentation leaves open, all sources | Done |
-| Modules 28 to 35 | Everything else in the table above | Planned. Drafts exist outside the site |
+| Visitor numbers | Vercel Web Analytics: page views and visitors, no cookies, no custom events. Loaded only in a build on Vercel. The steps are in the README | Done. To see numbers, the site has to be deployed |
 | 12 more projects | One by one, with the module they build on | Planned |
 | Real Redis sandbox | Section 7 | Designed. Needs hosting |
 | Automated browser tests, Safari and Firefox | | Planned |
@@ -311,10 +325,10 @@ You asked for one module at a time, so the roadmap is a queue. A module is finis
 
 - An architecture section: nine diagrams, 92 components, 146 connections and 16 questions step by step, each statement with its source
 - Home page whose first control is a working command line
-- 153 lessons across 27 modules, step by step or on one page, each with sources and official docs
-- 54 labs, 153 checked challenges, a playground
+- 181 lessons across 35 modules, step by step or on one page, each with sources and official docs
+- 60 labs, 179 checked challenges, a playground
 - A command lookup with 555 commands, 86 topics, 77 settings and 30 errors
-- A word list with 286 words, linked from the lessons
+- A word list with 307 words, linked from the lessons
 - A start file for Windows, and one for macOS and Linux
 - One complete system design project
 - A map of the Redis source with links to exact lines
@@ -324,6 +338,6 @@ Out of scope on purpose: accounts, comments, certificates, payments, a public Re
 
 ## Questions for you
 
-1. **Is the text easy enough now?** The lessons of Modules 1 to 27 are the pattern for the rest.
+1. **Is the text easy enough now?** The lessons of Modules 1 to 35 are the pattern for the rest.
 2. **Do you want the real Redis sandbox?** It is the first part that costs money to run.
 3. **Is Keyspace Lab the name to keep?** The name is in `Shell.tsx`, `layout.tsx` and a few sentences.

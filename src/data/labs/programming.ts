@@ -50,4 +50,22 @@ export const PROGRAMMING: LabMeta[] = [
     limits:
       "Who gets a message, the limits for slow listeners, pending entries and the lag follow the source of Redis 8.12.2. Entry IDs are 1-0 and 2-0, not times. Time moves only when you press a button. Copies between servers are counted, not measured.",
   },
+  {
+    id: "search",
+    variants: [["index", "An index follows your keys"], ["text", "Words, tags and numbers"], ["vector", "Nearest, with a filter"], ["hybrid", "Two searches, one list"], ["semantic", "A cache for questions"]],
+    title: "Search bench",
+    module: 28,
+    mode: "Visual simulation",
+    blurb: "Build an index, ask it by words, prices and meaning, and find out when a cache gives a wrong answer.",
+    goal: "Shows how Redis finds data by what is in it, and where such a search goes wrong.",
+    start: {
+      index: 'Press "FT.CREATE". Then press "HSET p:4 (new)", and look at the lists.',
+      text: 'Press one of the example queries. Then change it, and read the plan.',
+      vector: 'Set "Price up to" to 60. Then press "Filter in your program".',
+      hybrid: "Compare list 1 and list 2 with the new list. Then type another word.",
+      semantic: 'Move "Similarity needed" up and down, and watch the cost.',
+    },
+    limits:
+      "The products, the vectors with two numbers and the similarities are invented. The search language has only its most important parts, without stems. Scores count words only, with the BM25 formula and the usual numbers 1.2 and 0.75. The vector search compares all products, so it never misses one. It follows the documentation of Redis Search and was not compared with a real server.",
+  },
 ];

@@ -1,0 +1,98 @@
+{
+ "title": "initServer(): sixteen databases",
+ "file": "server.c",
+ "symbol": "initServer",
+ "line": 3175,
+ "intro": "Redis starts. The setting databases is 16, and there is no cluster.",
+ "lines": [
+  "    server.db = zmalloc(sizeof(redisDb)*server.dbnum);",
+  "",
+  "    /* Create the Redis databases, and initialize other internal state. */",
+  "    int slot_count_bits = 0;",
+  "    int flags = KVSTORE_ALLOCATE_DICTS_ON_DEMAND;",
+  "    if (server.cluster_enabled) {",
+  "        slot_count_bits = CLUSTER_SLOT_MASK_BITS;",
+  "        flags |= KVSTORE_FREE_EMPTY_DICTS;",
+  "    }",
+  "    for (j = 0; j < server.dbnum; j++) {",
+  "        server.db[j].keys = kvstoreCreate(&kvstoreExType, &dbDictType, slot_count_bits, flags);",
+  "        server.db[j].expires = kvstoreCreate(&kvstoreBaseType, &dbExpiresDictType, slot_count_bits, flags);",
+  "        server.db[j].blessed_keys = blessedKvstoreCreate(slot_count_bits, flags);",
+  "        server.db[j].subexpires = estoreCreate(&subexpiresBucketsType, slot_count_bits);",
+  "        server.db[j].expires_cursor = 0;",
+  "        server.db[j].blocking_keys = dictCreate(&keylistDictType);",
+  "        server.db[j].blocking_keys_unblock_on_nokey = dictCreate(&objectKeyPointerValueDictType);",
+  "        server.db[j].stream_claim_pending_keys = dictCreate(&objectKeyPointerValueDictType);",
+  "        server.db[j].stream_idmp_keys = dictCreate(&objectKeyNoValueDictType);",
+  "        server.db[j].ready_keys = dictCreate(&objectKeyPointerValueDictType);",
+  "        server.db[j].watched_keys = dictCreate(&keylistDictType);",
+  "        server.db[j].id = j;",
+  "        server.db[j].avg_ttl = 0;",
+  "    }",
+  "    evictionPoolAlloc(); /* Initialize the LRU keys pool. */",
+  "    /* Note that server.pubsub_channels was chosen to be a kvstore (with only one dict, which",
+  "     * seems odd) just to make the code cleaner by making it be the same type as server.pubsubshard_channels",
+  "     * (which has to be kvstore), see pubsubtype.serverPubSubChannels */",
+  "    server.pubsub_channels = kvstoreCreate(",
+  "        &kvstoreBaseType, &objToDictDictType,"
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 1,
+   "note": "One block of memory for all 16 databases.",
+   "vars": {
+    "server.dbnum": "16"
+   }
+  },
+  {
+   "from": 4,
+   "to": 9,
+   "note": "In a cluster, each database gets one table for each of the 16,384 slots. 14 bits are enough to count them. Here it is 0 bits, so there is only one table.",
+   "vars": {
+    "cluster_enabled": "0",
+    "slot_count_bits": "0"
+   }
+  },
+  {
+   "from": 10,
+   "to": 12,
+   "note": "A loop over all databases. Each one gets two tables: all keys, and the keys with an end.",
+   "vars": {
+    "j": "0",
+    "keys": "empty",
+    "expires": "empty"
+   }
+  },
+  {
+   "from": 13,
+   "to": 14,
+   "note": "Two lists for special keys. The first is for keys that BLESS protects, and it is new in 8.12. The second is for hashes that have fields with an end.",
+   "vars": {
+    "j": "0"
+   }
+  },
+  {
+   "from": 16,
+   "to": 21,
+   "note": "Small tables for clients that wait: for a key, for an entry of a stream, or with WATCH. In the beginning, nobody waits.",
+   "vars": {
+    "j": "0"
+   }
+  },
+  {
+   "from": 25,
+   "to": 25,
+   "note": "The memory for choosing keys to delete is made now. When the memory is full, it would be too late for that.",
+   "vars": {
+    "j": "16"
+   }
+  },
+  {
+   "from": 29,
+   "to": 30,
+   "note": "The channels of Pub/Sub get a table, too. It is the same kind of table as the one for the keys.",
+   "vars": {}
+  }
+ ]
+}

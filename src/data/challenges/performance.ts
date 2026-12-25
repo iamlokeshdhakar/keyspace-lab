@@ -1,4 +1,4 @@
-import { near, type Challenge } from "./kit";
+import { near, ran, str, type Challenge } from "./kit";
 
 export const PERFORMANCE: Challenge[] = [
   {
@@ -333,6 +333,96 @@ export const PERFORMANCE: Challenge[] = [
       { text: "WAIT 1 100 answers 0", options: ["It survives", "It can be lost"], answer: "It can be lost", why: "No replica has confirmed it. Perhaps it arrived a moment later, but you don't know." },
       { text: "WAIT 1 1000 answers 1. Then this replica loses its power, before the primary breaks", options: ["It survives", "It can be lost"], answer: "It can be lost", why: "It was only in the memory of this replica. The other one may not have it." },
       { text: "WAITAOF 0 1 3000 answers 0 and 1. This replica has a log, loses its power and starts again. Then the primary breaks", options: ["It survives", "It can be lost"], answer: "It survives", why: "The change was on the disk of the replica, and it loads it at the start." },
+    ],
+  },
+  {
+    id: "cache-way",
+    lesson: "cache-strategies",
+    type: "choice",
+    title: "Choose the way",
+    prompt: "Which way fits best?",
+    hint: "Ask two questions. May a change get lost? And may a reader get an old value for a while?",
+    items: [
+      { text: "Count how often each article was read. A few lost numbers don't matter, but there are 20,000 changes in a second", options: ["Cache-aside", "Write-behind", "Write-around"], answer: "Write-behind", why: "Many changes go to the database as one. Losing a few is allowed here." },
+      { text: "The price of a product. It changes a few times in a week", options: ["Cache-aside", "Write-behind"], answer: "Cache-aside", why: "Many reads, few changes. After a change, the copy is deleted." },
+      { text: "The balance of an account", options: ["Write-behind", "Read it from the database"], answer: "Read it from the database", why: "It must always be right. No cache can promise that." },
+      { text: "A user changes their name, and the next page must show it at once from the cache", options: ["Write-through", "Write-around"], answer: "Write-through", why: "The copy is new before the user reads \"saved\"." },
+      { text: "A list of cities. It may be old for a day, and nobody wants to write extra code for changes", options: ["Write-around", "Write-behind"], answer: "Write-around", why: "Only the database is changed. The copy ends after a day, and then the new list comes." },
+    ],
+  },
+  {
+    id: "race-outcomes",
+    lesson: "cache-invalidation",
+    type: "choice",
+    title: "Old or right?",
+    prompt: "Reader A finds nothing in the cache, reads the database, and then saves the value in the cache. Writer B changes the database, and then deletes the copy. What is in the cache at the end?",
+    hint: "Look at the last step that writes into the cache. When was its value read from the database?",
+    items: [
+      { text: "A reads the database. B changes it and deletes the copy. A saves its value", options: ["An old value", "Nothing old"], answer: "An old value", why: "A saves last, and its value is from the time before the change." },
+      { text: "A reads the database and saves the value. B changes the database and deletes the copy", options: ["An old value", "Nothing old"], answer: "Nothing old", why: "B deletes the old copy. The next reader loads the new value." },
+      { text: "B changes the database. A reads it. B deletes the copy. A saves its value", options: ["An old value", "Nothing old"], answer: "Nothing old", why: "A has read the database after the change, so it saves the new value." },
+      { text: "Like the first one, but B writes version 1 into the cache, and A's script refuses older versions", options: ["An old value", "Nothing old"], answer: "Nothing old", why: "A comes with version 0, and version 1 is there already." },
+    ],
+  },
+  {
+    id: "cache-warm",
+    lesson: "cache-stampedes",
+    type: "answer",
+    title: "How long until the door opens?",
+    prompt: "You want to load the 90,000 busiest keys into an empty cache. The database can do 600 queries in a second, and you may use half of that. How many minutes does it take?",
+    hint: "First calculate how many keys you can load in one second.",
+    unit: "minutes",
+    ok: near(5, 0.01),
+    solution: "5",
+    explain: "Half of 600 is 300 keys in a second. 90,000 / 300 = 300 seconds, and that's 5 minutes.",
+  },
+  {
+    id: "lock-acquire",
+    lesson: "lock-basics",
+    type: "terminal",
+    title: "Take it only once",
+    prompt: "Take the lock `lock:report` with the text `a1`. It should end by itself after 30 seconds. Do it with one command. Then try exactly the same command with the text `b2`. It must not work, and `a1` must still be there.",
+    hint: "One SET with two extra words: one for \"only if it doesn't exist\", and one for the end. In milliseconds, 30 seconds are 30000.",
+    setup: [],
+    goals: [
+      { label: "In lock:report there is a1", ok: (r) => str(r, "lock:report") === "a1" },
+      {
+        label: "It ends after 30 seconds",
+        ok: (r) => {
+          const e = r.lookup("lock:report", "peek")?.expireAt;
+          return !!e && e - r.now() > 0 && e - r.now() <= 30000;
+        },
+      },
+      { label: "b2 has tried it with NX, and didn't get it", ok: (r, h) => ran(h, /^set\s+"?lock:report"?\s+"?b2"?\s.*\bnx\b/i) && str(r, "lock:report") === "a1" },
+    ],
+    solution: ["SET lock:report a1 NX PX 30000", "SET lock:report b2 NX PX 30000"],
+  },
+  {
+    id: "fence-order",
+    lesson: "lock-fencing",
+    type: "choice",
+    title: "Which writes get through?",
+    prompt: "The storage remembers the highest number that it has seen. At the start this is 40. These writes arrive one after another. What happens to each?",
+    hint: "Keep a note of the highest number. It changes with each write that gets through.",
+    items: [
+      { text: "First: worker A with number 41", options: ["Stored", "Refused"], answer: "Stored", why: "41 is above 40. Now the highest number is 41." },
+      { text: "Second: worker C with number 43", options: ["Stored", "Refused"], answer: "Stored", why: "Numbers may be left out. Now the highest number is 43." },
+      { text: "Third: worker B with number 42. It was slow", options: ["Stored", "Refused"], answer: "Refused", why: "42 is below 43. C was newer." },
+      { text: "Fourth: worker C with number 43, a second part of its report", options: ["Stored", "Refused"], answer: "Stored", why: "It is the same lock, and nobody newer has come. So the storage in this example refuses only what is below the highest number." },
+    ],
+  },
+  {
+    id: "redlock-valid",
+    lesson: "lock-redlock",
+    type: "choice",
+    title: "Do they have the lock?",
+    prompt: "There are five servers. A lock lasts 5,000 ms, and 60 ms are taken off for the clocks. Does the worker have the lock?",
+    hint: "Two things must be true: at least 3 of 5, and time left.",
+    items: [
+      { text: "3 servers said OK, after 40 ms", options: ["Yes", "No"], answer: "Yes", why: "3 of 5 is enough, and 5,000 - 40 - 60 = 4,900 ms are left." },
+      { text: "2 servers said OK, after 10 ms", options: ["Yes", "No"], answer: "No", why: "Two are not more than half. The worker gives both back." },
+      { text: "5 servers said OK, but the network was very slow. It took 4,970 ms", options: ["Yes", "No"], answer: "No", why: "5,000 - 4,970 - 60 is below zero. The lock is over before the work begins." },
+      { text: "4 servers said OK after 100 ms, and one is broken", options: ["Yes", "No"], answer: "Yes", why: "4 of 5 is enough, and 4,840 ms are left." },
     ],
   },
 ];

@@ -270,6 +270,79 @@ Member expiration is new in 8.12. That lesson follows the source and the officia
 - **Calculated, not measured:** the copies in a cluster, and how long a limit lasts.
 - **Advice, not facts:** five tries before you put an entry aside, and an alarm at half of the limit.
 
+## Module 28: Search and retrieval
+
+- **Not run:** nothing about search was tried on a real server. Our test server is Redis 7.0.15, and it has no search commands. All facts come from the documentation (21 December 2026).
+- **The code of the search part was not read.** It has its own repository. In the source of Redis 8.12.2 we read only the functions that a module uses: messages about changes, the scan, and waiting clients.
+- **The documentation differs in one place:** the page on settings gives 0 as the default of `search-workers`, and the page on Redis 8.10 says that the default is above 0. The lesson says so and names the command that asks your own server.
+- **Tested in our own model:** what the index does with new, changed and deleted keys, the queries of the lab and of the challenge, and that both ways of filtering inside a search find the same products (1,452 cases).
+- **Invented:** the ten products, their two numbers, the similarities, and the costs in the examples. No model was called.
+- **Simplified in the lab:** scores use the published BM25 formula for words only. Redis can give other numbers. The plan imitates `FT.EXPLAIN` and can look a little different.
+- **Advice, not facts:** how to choose the limit of a semantic cache, and 100 questions for measuring the recall.
+
+## Module 29: Caching architectures
+
+- **Read in the source of 8.12.2:** `SET` with `NX` and `IFEQ` checks and writes in one step, `DELEX` compares and deletes in one step, and how Redis tells clients that a key has changed.
+- **Read in the documentation, not run:** `DELEX` and `SET` with `IFEQ`. They need Redis 8.4 or newer.
+- **Counted in our own model:** all 10 orders of a reader and a writer, and all 6 orders of two writers. The six ways of using a cache were tried with every row of five steps (6,144 rows): only write-behind lost saved changes, and after 30 quiet seconds nobody got an old price.
+- **Calculated, not measured:** the queries of the stampede lab, and the time for filling a cache.
+- **Advice, not facts:** which way fits which data, five times as long for the end in Redis as for the fresh time, and half of the database for filling.
+- The names of the six ways are not from the Redis documentation, except for cache-aside, write-through and filling in advance. They are common in books and articles.
+
+## Module 30: Building systems with Redis
+
+- **Tried on Redis 7.0.15:** the memory of the two keys in the example. The hash needs 96 bytes there, and the sorted set with 50,000 people 4.8 MB.
+- **From the simulator:** 88 bytes and 1.09 MB. They follow the rules of 8.12.2, which stores sorted sets in a smaller form.
+- **Tested in our own model:** after a quiet minute, the sorted set gives the right number for every row of five events (7,776 rows). The counter doesn't.
+- **Advice, not facts:** the six steps, and the four questions for the attack.
+
+## Module 31: Distributed locks
+
+- **Tried on Redis 7.0.15:** a second `SET NX PX` gives nothing until the time is over, the script that gives back only its own lock, and the script that takes a lock and a number in one step.
+- **Read in the source of 8.12.2, not run:** `DELEX` and `SET` with `IFEQ`. They need Redis 8.4.
+- **Tested in our own model:** 33,614 rows of five events, with one server and with five. As long as nobody sleeps, no clock jumps and no server forgets, the lock was never given out twice.
+- **The argument about Redlock** is told from the documentation page about locks and the two texts that it links to. Both are from 2016. They are summed up in our own words, and the lesson takes no side beyond what both agree on.
+- **Advice, not facts:** a few times the normal time of the job as the end of a lock, and the table of what a mistake costs.
+
+## Module 32: Production operations
+
+- **Tried on Redis 7.0.15, with other computers' address and not only 127.0.0.1:** `ACL SETUSER default off` without `resetpass` keeps protected mode active, so other computers get `DENIED` even with a correct user. With `resetpass`, or with `user default off` in an `aclfile`, it works. The rules `+@all -@dangerous` refuse `KEYS` and `INFO`, and allow `SCAN`.
+- **Tried on 7.0.15:** what `CONFIG REWRITE` does with an `include` line, that `CONFIG SET` with one wrong value changes nothing, the errors for protected settings and for settings that can't be changed, and `CONFIG REWRITE` without a file.
+- **Tried on 7.0.15:** a server with `appendonly yes` and only a `dump.rdb` starts empty. `CONFIG SET appendonly yes` on the running server keeps the data. A file with RDB version 17 is refused with the message that the lesson quotes. `FAILOVER` with three servers leaves the third one behind the old primary.
+- **Tried on 7.0.15 with TLS:** with `port 0` and `tls-port`, a client without a certificate is refused.
+- **Read in the source and in `redis.conf` of 8.12.2, not run:** `cluster-bus-port-protected-mode`, and RDB version 17. The RDB versions of 7.0.15 and 8.8.6 are from their own source code.
+- **The table of commands in the ACL view:** all 76 commands were compared with `src/commands/*.json` of 8.12.2, for their groups, their numbers of arguments and their keys. The answers were compared with `ACL DRYRUN` on 7.0.15.
+- **Our own suggestions, not rules from Redis:** 60 to 75% of the machine for `maxmemory`, the limits of the alarms, and the plan for the first ten minutes.
+- **Invented:** the shop with its settings file, the day with its numbers, and the times of the upgrade.
+
+## Module 33: Startup and the main loop
+
+- **Every line of C in the lab `source` is compared with the source of 8.12.2** by `scripts/check-walkthroughs.mjs`, together with its line number. The lines are exact. The values in the steps were worked out by hand for one example.
+- **Counted in 8.12.2:** 219 files with 229,758 lines in `src` (only `.c` and `.h`), 480 JSON files of commands, and the lengths of `server.c`, `ae.c` and `module.c`.
+- **Read in the source:** the order of the steps in `main()`, the order of the checks in `processCommand()`, the 512 KB between two looks at the clients while loading, and the timer that counts from the end of its job.
+- **Built and run:** the module `hits.count` was built with the header file of 8.12.2 and loaded into Redis 7.0.15. It gave 1 and 2, with an end of 60 seconds. The same file without the right to execute was refused.
+- **Tried on 7.0.15:** `SADD` of a member that is already there and `DEL` of a missing key don't raise the number of changes. `GET a b c` complains about the number of arguments.
+- **About the error that 8.12.1 repaired** we say only what the release notes say.
+- **Not run:** the commands for the debugger. They follow the documentation page about debugging.
+
+## Module 34: Structures in C
+
+- **Every line of C in the lab** is compared with the source of 8.12.2 by `scripts/check-walkthroughs.mjs`. The names and the values of the examples are invented, and tests add up the most important numbers.
+- **Real bytes:** the 19 bytes of the listpack with `5`, `1000` and `redis`, and the 21 bytes with the `9` in between, come from `DUMP` on Redis 7.0.15.
+- **Read in the source of 8.12.2:** the 16 bytes of the object header and the extra byte behind it, the rule about 64 bytes, the three modes for growing a table, the limits of a leaf (96 members, 4,095 bytes), the 40 bytes of a list node, and what is checked by default when a listpack comes from outside.
+- **The B+ tree was read, not run.** We have no server of 8.12 here. The Redis 7.0.15 that we use has only skip lists.
+- **64 bytes** is the size of a cache line on most computers. On some processors of Apple, Redis uses 128.
+- **About 100 ns** for a trip to the main memory is a usual value, not a measurement of ours.
+
+## Module 35: Subsystems in C
+
+- **Every line of C in the lab** is compared with the source of 8.12.2 by `scripts/check-walkthroughs.mjs`. The examples and their values are invented.
+- **Tried on Redis 7.0.15:** a snapshot whose child process was ended with `kill -9`. The temporary file was gone, `dump.rdb` was still the old one, and it loaded after a restart.
+- **Tried on two servers of 7.0.15:** a replica whose connection was cut got a partial sync. With a backlog of 16 KB and 60 KB of changes, it got a full sync. The lines of the log in the lesson are from there. We only broke them into shorter lines.
+- **Read in the source of 8.12.2:** the four numbers of `active-expire-effort`, the 500 µs of eviction, the two seconds for a slow disk, the order of the steps when the log is written again, the waiting times and the votes in a cluster.
+- **Read, not run:** everything about a cluster in this module. Module 22 and Module 23 have tests with a real cluster of 7.0.15.
+- **The recommendation of about 1,000 servers** is from the specification of the cluster.
+
 ## The architecture section
 
 Every statement there carries its source. `src/data/architecture/` holds the page or file and the words that support it.

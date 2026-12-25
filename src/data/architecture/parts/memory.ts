@@ -15,7 +15,7 @@ export const MEMORY: Part[] = [
       f("Replicas ignore the limit. They delete only what the primary tells them to.", "redis.conf: by default a replica will ignore its maxmemory setting"),
     ],
     settings: [["maxmemory", "The limit. 0 means no limit."], ["replica-ignore-maxmemory", "Let replicas leave the deleting to the primary."]],
-    lessons: ["eviction-policies", "eviction-running", "memory-estimate"], labs: ["eviction"],
+    lessons: ["eviction-policies", "eviction-running", "memory-estimate", "src-expire-evict"], labs: ["eviction"],
   },
   {
     id: "eviction", name: "Eviction", layer: "memory", line: "Makes room by deleting keys.",
@@ -32,7 +32,7 @@ export const MEMORY: Part[] = [
       f("With the policy noeviction, nothing is deleted. That is right for a queue or a main database.", "eviction: Keys are not evicted but the server will return an error when you try to execute commands that cache new data"),
     ],
     settings: [["maxmemory-policy", "Which keys may go, and which go first."], ["maxmemory-samples", "How many keys Redis compares each time."], ["maxmemory-eviction-tenacity", "How long one round may take, from 0 to 100."]],
-    lessons: ["eviction-policies", "eviction-sampling", "eviction-running"], labs: ["eviction"],
+    lessons: ["eviction-policies", "eviction-sampling", "eviction-running", "src-expire-evict"], labs: ["eviction"],
   },
   {
     id: "clock", name: "Use counter (LRU and LFU)", layer: "memory", line: "When a key was last used, or how often.",
@@ -73,7 +73,7 @@ export const MEMORY: Part[] = [
     inside: [f("The slow run may take at most a quarter of the time.", "expire.c ACTIVE_EXPIRE_CYCLE_SLOW_TIME_PERC: Max % of CPU to use")],
     mind: [f("Usually fewer than ten percent of the expired keys still use memory.", "redis.conf: will try to avoid having more than ten percent of expired keys still in memory")],
     settings: [["active-expire-effort", "How hard Redis looks, from 1 to 10."]],
-    lessons: ["expiration-lazy-active", "expiration-in-practice"], labs: ["expiration"],
+    lessons: ["expiration-lazy-active", "expiration-in-practice", "src-expire-evict"], labs: ["expiration"],
   },
   {
     id: "lazyfree", name: "Free in the background", layer: "memory", line: "Large values disappear at once and are freed later.",

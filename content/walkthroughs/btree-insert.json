@@ -1,0 +1,75 @@
+{
+ "title": "zbtScoreInsert(): find the leaf, then the place",
+ "file": "zset_btree.c",
+ "symbol": "zbtScoreInsert",
+ "line": 1698,
+ "intro": "A client sent ZADD board 25 ca. The sorted set is big, and ca is new.",
+ "lines": [
+  "static zbtScoreLeaf *zbtScoreInsert(zbtreeSet *zs, double score,",
+  "                                    zbtBuildElement *ele)",
+  "{",
+  "    if (zs->score_root == NULL) {",
+  "        double scores[1] = {score};",
+  "        uint8_t tags[1] = {(uint8_t)(ele->hash >> 24)};",
+  "        zbtScoreLeaf *leaf = zbtScoreLeafBuild(zs, 1, scores, ele, tags,",
+  "                                               ZBT_NEW_LEAF_ID, 0);",
+  "        zs->score_root = &leaf->n;",
+  "        zs->score_first = zs->score_last = leaf;",
+  "        return leaf;",
+  "    }",
+  "",
+  "    zbtScoreLeaf *oldleaf = zbtScoreFindLeaf(zs, score, ele->ptr, ele->len);",
+  "    unsigned int pos = zbtScoreLeafLowerBound(oldleaf, score,",
+  "                                              ele->ptr, ele->len);",
+  "    int at_left_edge = pos == 0 && oldleaf == zs->score_first;",
+  "    int at_right_edge = pos == oldleaf->n.count && oldleaf == zs->score_last;",
+  "    return zbtScoreInsertAt(zs, oldleaf, pos, at_left_edge, at_right_edge,",
+  "                            score, ele);",
+  "}"
+ ],
+ "steps": [
+  {
+   "from": 4,
+   "to": 12,
+   "note": "If the tree is empty, Redis makes one leaf with one member. Our tree is not empty, so this part is skipped.",
+   "vars": {
+    "score_root": "not NULL"
+   }
+  },
+  {
+   "from": 14,
+   "to": 14,
+   "note": "Go down from the root to the right leaf. Each page knows the highest score below each child. So Redis reads one page on each level.",
+   "vars": {
+    "score": "25",
+    "oldleaf": "leaf 3"
+   }
+  },
+  {
+   "from": 15,
+   "to": 16,
+   "note": "Where in this leaf? The scores lie one after the other, so Redis can halve the row again and again.",
+   "vars": {
+    "oldleaf": "leaf 3, 41 members",
+    "pos": "12"
+   }
+  },
+  {
+   "from": 17,
+   "to": 18,
+   "note": "Is this the very first or the very last place of the whole set? Then Redis doesn't cut a full leaf in the middle. This is good for scores that only go up, such as times.",
+   "vars": {
+    "at_left_edge": "0",
+    "at_right_edge": "0"
+   }
+  },
+  {
+   "from": 19,
+   "to": 20,
+   "note": "The next function writes the member into the leaf. If the leaf is full, it is divided. Full means 96 members or 4,095 bytes.",
+   "vars": {
+    "oldleaf": "leaf 3, 42 members"
+   }
+  }
+ ]
+}

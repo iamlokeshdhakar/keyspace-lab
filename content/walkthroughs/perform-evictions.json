@@ -1,0 +1,109 @@
+{
+ "title": "performEvictions(): which key must go?",
+ "file": "evict.c",
+ "symbol": "performEvictions",
+ "line": 636,
+ "intro": "The memory is full, and the policy is allkeys-lru. Redis has a list of 16 good candidates, the pool. The best one was deleted by a client a moment ago.",
+ "lines": [
+  "                /* Go backward from best to worst element to evict. */",
+  "                for (k = EVPOOL_SIZE-1; k >= 0; k--) {",
+  "                    if (pool[k].key == NULL) continue;",
+  "                    bestdbid = pool[k].dbid;",
+  "",
+  "                    kvstore *kvs;",
+  "                    if (server.maxmemory_policy & MAXMEMORY_FLAG_ALLKEYS) {",
+  "                        kvs = server.db[bestdbid].keys;",
+  "                    } else {",
+  "                        kvs = server.db[bestdbid].expires;",
+  "                    }",
+  "                    de = kvstoreDictFind(kvs, pool[k].slot, pool[k].key);",
+  "",
+  "                    /* Remove the entry from the pool. */",
+  "                    if (pool[k].key != pool[k].cached)",
+  "                        sdsfree(pool[k].key);",
+  "                    pool[k].key = NULL;",
+  "                    pool[k].idle = 0;",
+  "",
+  "                    /* If the key exists, is our pick. Otherwise it is",
+  "                     * a ghost and we need to try the next element. */",
+  "                    if (de) {",
+  "                        kvobj *kv = dictGetKV(de);",
+  "                        /* The pool persists across performEvictions() calls, so a",
+  "                         * key pooled while unblessed may since have been marked",
+  "                         * NO-EVICT. The entry is already removed from the pool",
+  "                         * above; skip it as a target and try the next one. */",
+  "                        if (blessIsNoEvict(kv)) continue;",
+  "                        bestkey = kvobjGetKey(kv);",
+  "                        break;",
+  "                    } else {",
+  "                        /* Ghost... Iterate again. */",
+  "                    }",
+  "                }",
+  "                if (bestkey) break;",
+  ""
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 4,
+   "note": "The best candidate is at the end of the list. So Redis goes from the end to the beginning.",
+   "vars": {
+    "k": "15",
+    "pool[15]": "page:9",
+    "pool[14]": "page:4"
+   }
+  },
+  {
+   "from": 6,
+   "to": 12,
+   "note": "The list holds only names. So Redis looks up the key: is it still there? With allkeys-lru, it looks in the table with all keys. It finds nothing.",
+   "vars": {
+    "kvs": "all keys",
+    "de": "NULL"
+   }
+  },
+  {
+   "from": 14,
+   "to": 18,
+   "note": "The candidate leaves the list in any case.",
+   "vars": {
+    "pool[15]": "empty"
+   }
+  },
+  {
+   "from": 22,
+   "to": 33,
+   "note": "page:9 is gone, a client has deleted it. The code calls this a ghost. Go on with the next one.",
+   "vars": {
+    "de": "NULL",
+    "bestkey": "NULL"
+   }
+  },
+  {
+   "from": 2,
+   "to": 12,
+   "note": "page:4 is still there.",
+   "vars": {
+    "k": "14",
+    "de": "page:4"
+   }
+  },
+  {
+   "from": 22,
+   "to": 30,
+   "note": "Is the key protected with BLESS? This is new in 8.12. page:4 is not protected, so it must go.",
+   "vars": {
+    "protected": "no",
+    "bestkey": "page:4"
+   }
+  },
+  {
+   "from": 35,
+   "to": 35,
+   "note": "Redis has its key and leaves the loop. After this piece of code, it deletes page:4 and tells the replicas.",
+   "vars": {
+    "bestkey": "page:4"
+   }
+  }
+ ]
+}

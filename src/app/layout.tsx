@@ -4,6 +4,7 @@ import "@fontsource-variable/manrope/index.css";
 import "@fontsource-variable/dm-sans/index.css";
 import "@fontsource-variable/jetbrains-mono/index.css";
 import { Shell, THEME_SCRIPT } from "@/components/Shell";
+import { Visits } from "@/components/Visits";
 import "./globals.css";
 import "@/styles/site.css";
 import "@/styles/lab.css";
@@ -24,6 +25,9 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
+/** Vercel sets the first one in a build, unless the project switched that off. The second one comes with Web Analytics. */
+const onVercel = Boolean(process.env.VERCEL || process.env.NEXT_PUBLIC_VERCEL_OBSERVABILITY_CLIENT_CONFIG);
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -32,6 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <Shell>{children}</Shell>
+        {onVercel && <Visits />}
       </body>
     </html>
   );

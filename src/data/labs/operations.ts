@@ -1,3 +1,53 @@
 import type { LabMeta } from "./meta";
 
-export const OPERATIONS: LabMeta[] = [];
+export const OPERATIONS: LabMeta[] = [
+  {
+    id: "operations",
+    variants: [["config", "The settings file"], ["acl", "Rules for one user"], ["alerts", "Alarms"], ["upgrade", "An upgrade"]],
+    title: "Operations room",
+    module: 32,
+    mode: "Visual simulation",
+    blurb: "Repair a settings file, write rules for one user, choose alarms, and move three servers to a new version.",
+    goal: "Lets you make the usual mistakes of running Redis here, and not on a real server.",
+    start: {
+      config: 'Press "The application connects", and then "A stranger on the internet tries".',
+      acl: 'Press "By category", and look for the line that says "too much".',
+      alerts: 'Move "Alarm from" up, until there are no false alarms.',
+      upgrade: 'Press "Make a backup", and then "Upgrade node-b".',
+    },
+    limits: "The answers about rules were compared with ACL DRYRUN of Redis 7.0.15, for 76 common commands. The settings file follows the rules in the source code, for one invented machine. The day with its numbers and the times of the upgrade are invented.",
+  },
+  {
+    id: "source",
+    /** The names of the files in content/walkthroughs. */
+    variants: [
+      ["process-command", "The first checks"],
+      ["init-server", "The start"],
+      ["ae-process-events", "One turn of the loop"],
+      ["call", "Around a command"],
+      ["module-load", "A module"],
+      ["kvobj-set", "A key and its value"],
+      ["sds-make-room", "A string that grows"],
+      ["dict-rehash", "A table that grows"],
+      ["zsl-insert", "Into the skip list"],
+      ["btree-insert", "Into the B+ tree"],
+      ["btree-rank", "The rank in a tree"],
+      ["listpack-insert", "Into a listpack"],
+      ["quicklist-push", "At the end of a list"],
+      ["active-expire", "Keys whose time is over"],
+      ["perform-evictions", "When the memory is full"],
+      ["rdb-save-background", "A snapshot"],
+      ["flush-aof", "When the disk is slow"],
+      ["try-partial-resync", "Partial or full sync"],
+      ["get-node-by-query", "Is this key mine?"],
+      ["cluster-election", "Please vote for me"],
+    ],
+    title: "Read the code with me",
+    module: 33,
+    mode: "Visual simulation",
+    blurb: "Short pieces of the real C code of Redis, one step at a time, with an example and simple words.",
+    goal: "Shows what a piece of the real code does, line by line, and which values change.",
+    start: 'Press "Next step", and read the bright lines together with the text.',
+    limits: "The lines are exactly those of Redis 8.12.2. We worked out the values by hand for one example. They don't come from a running server.",
+  },
+];

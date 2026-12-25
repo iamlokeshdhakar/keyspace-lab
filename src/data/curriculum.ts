@@ -322,7 +322,7 @@ export const LEVELS: Level[] = [
         ["cache-invalidation", "Invalidation and consistency"],
         ["cache-stampedes", "Stampedes, negative caching and warming"],
       ]),
-      mod(30, "building-systems", "Building systems with Redis", "How to get from a requirement to a working design.", "System design projects", ["model"], [
+      mod(30, "building-systems", "Building systems with Redis", "How to get from a requirement to a working design.", "Who is watching?", ["watching", "model"], [
         { added: ["design-method", "From a requirement to a data model"] },
       ]),
       mod(31, "locks", "Distributed locks", "How to let only one program at a time do a job, and where that can go wrong.", "Lock contention lab", ["lock"], [

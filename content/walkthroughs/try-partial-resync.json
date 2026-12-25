@@ -1,0 +1,96 @@
+{
+ "title": "masterTryPartialResynchronization(): two questions",
+ "file": "replication.c",
+ "symbol": "masterTryPartialResynchronization",
+ "line": 1040,
+ "intro": "This server is a new primary. Its ID is Y. Before, it was X, up to place 801. Its backlog holds the places 300 to 800. A replica says: PSYNC X 751.",
+ "lines": [
+  "    if (strcasecmp(master_replid, server.replid) &&",
+  "        (strcasecmp(master_replid, server.replid2) ||",
+  "         psync_offset > server.second_replid_offset))",
+  "    {",
+  "        /* Replid \"?\" is used by slaves that want to force a full resync. */",
+  "        if (master_replid[0] != '?') {",
+  "            if (strcasecmp(master_replid, server.replid) &&",
+  "                strcasecmp(master_replid, server.replid2))",
+  "            {",
+  "                serverLog(LL_NOTICE,\"Partial resynchronization not accepted: \"",
+  "                    \"Replication ID mismatch (Replica asked for '%s', my \"",
+  "                    \"replication IDs are '%s' and '%s')\",",
+  "                    master_replid, server.replid, server.replid2);",
+  "            } else {",
+  "                serverLog(LL_NOTICE,\"Partial resynchronization not accepted: \"",
+  "                    \"Requested offset for second ID was %lld, but I can reply \"",
+  "                    \"up to %lld\", psync_offset, server.second_replid_offset);",
+  "            }",
+  "        } else {",
+  "            serverLog(LL_NOTICE,\"Full resync requested by replica %s %s\",",
+  "                replicationGetSlaveName(c),",
+  "                c->flags & CLIENT_REPL_RDB_CHANNEL ? \"(rdb-channel)\" : \"\");",
+  "        }",
+  "        goto need_full_resync;",
+  "    }",
+  "",
+  "    /* We still have the data our slave is asking for? */",
+  "    if (!server.repl_backlog ||",
+  "        psync_offset < server.repl_backlog->offset ||",
+  "        psync_offset > (server.repl_backlog->offset + server.repl_backlog->histlen))",
+  "    {",
+  "        serverLog(LL_NOTICE,",
+  "            \"Unable to partial resync with replica %s for lack of backlog (Replica request was: %lld).\", replicationGetSlaveName(c), psync_offset);",
+  "        if (psync_offset > server.master_repl_offset) {",
+  "            serverLog(LL_WARNING,",
+  "                \"Warning: replica %s tried to PSYNC with an offset that is greater than the master replication offset.\", replicationGetSlaveName(c));",
+  "        }",
+  "        goto need_full_resync;",
+  "    }"
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 4,
+   "note": "First question: do we have the same history? The replica says X. This is not our ID now, but it was our ID before, and 751 is not after 801. So yes, and the code goes on behind the block.",
+   "vars": {
+    "the replica says": "X, 751",
+    "replid": "Y",
+    "replid2": "X",
+    "second_replid_offset": "801"
+   }
+  },
+  {
+   "from": 5,
+   "to": 25,
+   "note": "If the answer were no, Redis would write the reason into the log and send all data. This time, the block is skipped.",
+   "vars": {
+    "used now": "no"
+   }
+  },
+  {
+   "from": 27,
+   "to": 30,
+   "note": "Second question: do we still have the bytes from 751 on? The backlog begins at 300 and ends at 800. So yes.",
+   "vars": {
+    "psync_offset": "751",
+    "first place": "300",
+    "one after the last": "801"
+   }
+  },
+  {
+   "from": 31,
+   "to": 39,
+   "note": "If the replica had asked for 120, it would land here: \"lack of backlog\". A bigger repl-backlog-size helps against that.",
+   "vars": {
+    "used now": "no"
+   }
+  },
+  {
+   "from": 39,
+   "to": 39,
+   "note": "Two times yes. After this piece of code, the primary answers +CONTINUE and sends only 50 bytes.",
+   "vars": {
+    "answer": "+CONTINUE Y",
+    "bytes to send": "50"
+   }
+  }
+ ]
+}

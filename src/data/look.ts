@@ -101,6 +101,12 @@ const LAB: Record<string, [string, string]> = {
   transactions: ["steps", "Who came in between?"],
   script: ["code", "Run it next to the data"],
   messaging: ["radio", "Heard, or missed?"],
+  search: ["search", "Found, and in which order?"],
+  lock: ["lock", "Who may write?"],
+  operations: ["tools", "The usual mistakes, made here"],
+  source: ["code", "Real lines, simple words"],
+  watching: ["watch", "Who is really there?"],
+  "cache-strategy": ["cache", "Old price, or new price?"],
 };
 export const labLook = (id: string) => {
   const [art, turn] = LAB[id] ?? ["parts", ""];

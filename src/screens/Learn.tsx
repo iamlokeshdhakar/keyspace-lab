@@ -18,7 +18,7 @@ export interface PathEntry {
   lab: boolean;
 }
 const READY = LEVELS.flatMap((l) => l.modules).filter(isReady);
-const WHO = ["All", "Beginner", "Intermediate", "Advanced"] as const;
+const WHO = ["All", "Beginner", "Intermediate", "Advanced", "Expert"] as const;
 
 /** "3 of 6 lessons done", with a line that fills. */
 export function DoneCount({ ids, what = "lessons" }: { ids: string[]; what?: string }) {
@@ -118,7 +118,6 @@ export function LearnScreen({ index }: { index: PathEntry[] }) {
     return [...found.filter((e) => matches(q, e.title)), ...found.filter((e) => !matches(q, e.title))];
   }, [q, index]);
   const now = (p.last && index.find((e) => e.id === p.last)?.module) || READY[0]!.n;
-  const planned = LEVELS.flatMap((l) => l.modules).filter((m) => !isReady(m));
   return (
     <>
       <div className="page-top wrap">
@@ -180,11 +179,10 @@ export function LearnScreen({ index }: { index: PathEntry[] }) {
             </section>
           ))
         )}
-        <section className="path-rest">
-          <h2 className="label">Not ready yet</h2>
-          <p className="muted">{planned.map((m) => `${m.n}. ${m.title}`).join(", ")}.</p>
-          {Object.keys(p.done).length > 0 &&
-            (sure ? (
+        {Object.keys(p.done).length > 0 && (
+          <section className="path-rest">
+            <h2 className="label">Your progress</h2>
+            {sure ? (
               <div className="row">
                 <span>Clear all progress in this browser? You can&apos;t undo this.</span>
                 <button type="button" className="btn danger" onClick={() => (clearProgress(), setSure(false))}>
@@ -198,8 +196,9 @@ export function LearnScreen({ index }: { index: PathEntry[] }) {
               <button type="button" className="textlink" onClick={() => setSure(true)}>
                 Clear my progress
               </button>
-            ))}
-        </section>
+            )}
+          </section>
+        )}
       </div>
     </>
   );

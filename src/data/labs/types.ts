@@ -6,4 +6,14 @@ export const TYPES: LabMeta[] = [
   { id: "hll", variants: [["count", "Count and compare"], ["registers", "Look at one element"]], title: "Counting without a list", module: 9, mode: "Exact calculation", blurb: "Count thousands of users in 12 KB and see how far off the number is.", goal: "Shows how Redis estimates the number of different users without keeping their names.", start: { count: "Press Add 1,000 new users a few times. Compare the real number with what Redis says.", registers: "Press Add (PFADD), and look at which bits of the hash Redis uses." }, limits: "The lab calculates in the same way as Redis, and it gave the same numbers as a real 7.0 server. The memory of the set is an estimate." },
   { id: "geo", title: "Places near you", module: 9, mode: "Exact calculation", blurb: "Move a circle over a map and see which places Redis reads.", goal: "Shows how Redis finds the places near a point without looking at the whole map.", start: "Move the slider Radius. Watch how many boxes Redis reads, and how many cafés it measures for nothing.", limits: "The 40 cafés are invented. The boxes, the scores and the distances are calculated as in Redis. The map is flat, so a circle isn't perfectly round." },
   { id: "stream", variants: [["nodes", "Blocks and entries"], ["trim", "Make it shorter"]], title: "Inside a stream", module: 9, mode: "Exact calculation", blurb: "Add and delete entries, and see what stays in memory.", goal: "Shows how Redis packs the entries of a stream into blocks, and when it can free them.", start: { nodes: "Press Add one (XADD) until a new block begins. Then delete an entry and look for it in the picture.", trim: "Press Add five twice. Then press Shorten the stream (XTRIM), first with About and then with Exactly." }, limits: "The blocks are small here, so that you see them get full. In Redis a block normally has room for 100 entries or 4,096 bytes. The lab has no consumer groups." },
+  {
+    id: "watching",
+    title: "Who is watching?",
+    module: 30,
+    mode: "Visual simulation",
+    blurb: "Count people with a counter and with a sorted set. Then let a laptop run out of battery.",
+    goal: "Shows why some ways of counting repair themselves, and others never do.",
+    start: 'Press "Somebody opens the lesson" three times. Then press "A laptop runs out of battery" and "Wait 30 seconds" twice.',
+    limits: "At most eight people, and time moves only when you press the button. All players send their messages at the same second, and no message gets lost, except when a battery is empty.",
+  },
 ];

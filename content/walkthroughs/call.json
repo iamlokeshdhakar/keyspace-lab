@@ -1,0 +1,107 @@
+{
+ "title": "call(): around one line",
+ "file": "server.c",
+ "symbol": "call",
+ "line": 4317,
+ "intro": "A client sent INCR hits. All checks are done. The number dirty was read some lines earlier: 41 changes until now.",
+ "lines": [
+  "    int call_targets = getPropagateTargetsForCall(c, flags);",
+  "    int prev_targets = server.allowed_propagate_targets;",
+  "    server.allowed_propagate_targets = prev_targets & call_targets;",
+  "",
+  "    c->cmd->proc(c);",
+  "",
+  "    server.allowed_propagate_targets = prev_targets;",
+  "",
+  "    exitExecutionUnit();",
+  "",
+  "    /* In case client is blocked after trying to execute the command,",
+  "     * it means the execution is not yet completed and we MIGHT reprocess the command in the future. */",
+  "    if (!(c->flags & CLIENT_BLOCKED)) c->flags &= ~(CLIENT_EXECUTING_COMMAND);",
+  "",
+  "    /* In order to avoid performance implication due to querying the clock using a system call 3 times,",
+  "     * we use a monotonic clock, when we are sure its cost is very low, and fall back to non-monotonic call otherwise. */",
+  "    ustime_t duration;",
+  "    if (use_hw_clock)",
+  "        duration = getMonotonicUs() - monotonic_start;",
+  "    else",
+  "        duration = ustime() - call_timer;",
+  "",
+  "    c->duration += duration;",
+  "    /* Store for afterCommandEx before we reset c->duration. */",
+  "    ustime_t total_duration = c->duration;",
+  "",
+  "    if (sample_cpu) {",
+  "        cpuSample cpu_end;",
+  "        cpuSampleTake(&cpu_end);",
+  "        c->cpu_duration += cpu_end.cpu_us - cpu_start.cpu_us;",
+  "        c->cpu_nvcsw += cpu_end.nvcsw - cpu_start.nvcsw;",
+  "        c->cpu_nivcsw += cpu_end.nivcsw - cpu_start.nivcsw;",
+  "    }",
+  "",
+  "    dirty = server.dirty-dirty;",
+  "    if (dirty < 0) dirty = 0;"
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 3,
+   "note": "Where does a change have to go: into the append-only file, to the replicas, or both? Redis remembers this before the command runs.",
+   "vars": {
+    "server.dirty": "41",
+    "dirty": "41"
+   }
+  },
+  {
+   "from": 5,
+   "to": 5,
+   "note": "This line is the whole command. proc is a pointer to a function, here incrCommand(). It changes the key and adds 1 to server.dirty.",
+   "vars": {
+    "server.dirty": "42",
+    "dirty": "41",
+    "answer": ":1"
+   }
+  },
+  {
+   "from": 7,
+   "to": 9,
+   "note": "The command is over. Redis puts the old values back.",
+   "vars": {
+    "server.dirty": "42"
+   }
+  },
+  {
+   "from": 11,
+   "to": 13,
+   "note": "A command such as BLPOP may still wait for something. Then it isn't finished, and it will run again later. INCR never waits.",
+   "vars": {
+    "CLIENT_BLOCKED": "no"
+   }
+  },
+  {
+   "from": 15,
+   "to": 23,
+   "note": "How long did it take? The slow log uses this number. It is only the time of the command, without any waiting before it.",
+   "vars": {
+    "duration": "2 µs"
+   }
+  },
+  {
+   "from": 27,
+   "to": 33,
+   "note": "New in 8.12: Redis can also measure how much time the processor really worked. For this command it doesn't.",
+   "vars": {
+    "sample_cpu": "0"
+   }
+  },
+  {
+   "from": 35,
+   "to": 36,
+   "note": "42 minus 41 is 1. So the command has changed something, and Redis passes it on. If the result were 0, nobody else would hear of it.",
+   "vars": {
+    "server.dirty": "42",
+    "dirty": "1"
+   }
+  }
+ ]
+}

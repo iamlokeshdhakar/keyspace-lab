@@ -69,7 +69,7 @@ export const DISK: Part[] = [
       ["appendfsync", "When Redis waits for the disk."],
       ["no-appendfsync-on-rewrite", "Don't wait for the disk while a child process writes."],
     ],
-    lessons: ["aof-fsync"],
+    lessons: ["aof-fsync", "src-persistence"],
     labs: ["durability", "aof"],
   },
   {
@@ -145,7 +145,7 @@ export const DISK: Part[] = [
       ["auto-aof-rewrite-percentage", "Start when the log has grown by this percentage."],
       ["auto-aof-rewrite-min-size", "Never start below this size."],
     ],
-    lessons: ["aof-rewrite"],
+    lessons: ["aof-rewrite", "src-persistence"],
     labs: ["aof"],
   },
   {
@@ -179,7 +179,7 @@ export const DISK: Part[] = [
         "develop/get-started/faq: Since in theory all the pages may change while the child process is saving",
       ),
     ],
-    lessons: ["rdb-snapshots", "memory-estimate"],
+    lessons: ["rdb-snapshots", "memory-estimate", "src-persistence"],
     labs: ["rdb"],
   },
   {

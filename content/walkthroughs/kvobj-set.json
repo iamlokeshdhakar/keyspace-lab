@@ -1,0 +1,100 @@
+{
+ "title": "kvobjSet(): key and value in one piece",
+ "file": "object.c",
+ "symbol": "kvobjSet",
+ "line": 292,
+ "intro": "A client sent SET user:1 John. The value is a short string.",
+ "lines": [
+  "kvobj *kvobjSet(sds key, robj *val, uint32_t keyMetaBits) {",
+  "    kvobj *kv;",
+  "    if (val->type == OBJ_STRING && val->encoding == OBJ_ENCODING_EMBSTR) {",
+  "        size_t len = sdslen(val->ptr);",
+  "",
+  "        /* Embed when the sum is less than a cache line (Metadata is discarded ",
+  "         * since we don't have to be accurate and it is placed before the object) */",
+  "        size_t size = sizeof(kvobj) + sizeof(kvBits);",
+  "        size += (key != NULL) * (sdslen(key) + 2); /* sds hdr (1) + nullterm (1) */",
+  "        size += 4 + len; /* embstr header (3) + nullterm (1) */",
+  "        if (size <= CACHE_LINE_SIZE) {",
+  "            kv = kvobjCreateEmbedString(val->ptr, len, key, keyMetaBits);",
+  "        } else {",
+  "            kv = kvobjCreate(OBJ_STRING, key, sdsnewlen(val->ptr, len), keyMetaBits);",
+  "        }",
+  "    } else {",
+  "        /* Create a new object with embedded key. Reuse ptr if possible. */",
+  "        void *valptr;",
+  "        if (val->refcount == 1) {",
+  "            /* Reuse the ptr. There are no other references to val. */",
+  "            valptr = val->ptr;",
+  "            val->ptr = NULL;",
+  "        } else if (val->type == OBJ_STRING &&",
+  "                   val->encoding == OBJ_ENCODING_INT) {",
+  "            /* The pointer is not allocated memory. We can just copy the pointer. */",
+  "            valptr = val->ptr;",
+  "        } else if (val->type == OBJ_STRING &&",
+  "                   val->encoding == OBJ_ENCODING_RAW) {",
+  "            /* Dup the string. */",
+  "            valptr = sdsdup(val->ptr);",
+  "        } else {",
+  "            /* There are multiple references to this non-string object. Most types",
+  "             * can be duplicated, but for a module type is not always possible. */",
+  "            serverPanic(\"Not implemented\");",
+  "        }",
+  "        kv = kvobjCreate(val->type, key, valptr, keyMetaBits);",
+  "        kv->encoding = val->encoding;",
+  "    }",
+  "    "
+ ],
+ "steps": [
+  {
+   "from": 3,
+   "to": 4,
+   "note": "Only short strings get this treatment. Lists, hashes and long strings have a place of their own, and the object only points to it.",
+   "vars": {
+    "encoding": "embstr",
+    "len": "4"
+   }
+  },
+  {
+   "from": 8,
+   "to": 8,
+   "note": "How much memory do we need? The header has 16 bytes, and there is one byte with extra bits.",
+   "vars": {
+    "size": "17"
+   }
+  },
+  {
+   "from": 9,
+   "to": 9,
+   "note": "The key: 6 letters, one byte for its length, and a zero byte at the end.",
+   "vars": {
+    "size": "25"
+   }
+  },
+  {
+   "from": 10,
+   "to": 10,
+   "note": "The value: 3 bytes for its header, 4 letters, and a zero byte.",
+   "vars": {
+    "size": "33"
+   }
+  },
+  {
+   "from": 11,
+   "to": 15,
+   "note": "33 is less than 64, the size of a cache line. So the key and the value get one piece of memory together. If they were longer, the value would get a second piece.",
+   "vars": {
+    "size": "33",
+    "pieces of memory": "1"
+   }
+  },
+  {
+   "from": 16,
+   "to": 22,
+   "note": "All other values take this way. If nobody else uses the old object, Redis takes over its pointer and copies nothing. For our short string, this part is skipped.",
+   "vars": {
+    "used now": "no"
+   }
+  }
+ ]
+}

@@ -33,7 +33,7 @@ export const KEYSPACE: Part[] = [
       f("KEYS looks at every key while all clients wait. On a server in real use, take SCAN.", "commands/keys: Use extreme care when using this command in production environments"),
       f("One database can hold billions of keys. Usually the memory ends first.", "develop/get-started/faq: Redis can handle up to 2^32 keys"),
     ],
-    lessons: ["hashes-table", "memory-key-cost", "loop-long-jobs"], labs: ["hash", "row-search"],
+    lessons: ["hashes-table", "memory-key-cost", "loop-long-jobs", "src-dict"], labs: ["hash", "row-search"],
   },
   {
     id: "dict", name: "Hash table (dict)", layer: "keyspace", line: "Buckets, a hash function, and short chains.",
@@ -49,7 +49,7 @@ export const KEYSPACE: Part[] = [
       f("A lookup is about the same work, however many entries there are.", "data-types/hashes: Most Redis hash commands are O(1)"),
       own("Each entry is a block of memory of its own. That costs more memory than a compact list, but nothing has to be searched from the front."),
     ],
-    lessons: ["hashes-table", "hashes-cost"], labs: ["hash"],
+    lessons: ["hashes-table", "hashes-cost", "src-dict"], labs: ["hash"],
   },
   {
     id: "rehash", name: "Growing in steps (rehashing)", layer: "keyspace", line: "A table changes its size without a long pause.",
@@ -66,7 +66,7 @@ export const KEYSPACE: Part[] = [
       own("For a short time there are two tables, so memory goes up. For a very large table this step can be seen.", "server.c dictResizeAllowed: Dict may allocate huge memory to contain hash buckets when dict expands"),
     ],
     settings: [["activerehashing", "Let the timer help to move the main table."]],
-    lessons: ["hashes-rehash"], labs: ["growth"],
+    lessons: ["hashes-rehash", "src-dict"], labs: ["growth"],
   },
   {
     id: "kvobj", name: "Key and value in one block", layer: "keyspace", line: "A header, the name, and the value or the way to it.",
@@ -79,7 +79,7 @@ export const KEYSPACE: Part[] = [
     ],
     inside: [f("If the key has an end, eight more bytes stand in front of the header.", "object.h: Class 0 is reserved for expiration time")],
     mind: [f("MEMORY USAGE shows how many bytes a key needs, with everything around it.", "commands/memory-usage: The reported usage is the total of memory allocations for data and administrative overheads that a key and its value require")],
-    lessons: ["memory-key-cost", "strings-memory"], labs: ["memory", "string"],
+    lessons: ["memory-key-cost", "strings-memory", "src-objects"], labs: ["memory", "string"],
   },
   {
     id: "encoding", name: "Encoding", layer: "keyspace", line: "One type, several forms in memory.",

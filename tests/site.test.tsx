@@ -3,12 +3,13 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import { beforeEach, describe, expect, it } from "vitest";
 import { ART_NAMES } from "@/components/Art";
 import { NAV, Shell } from "@/components/Shell";
-import { isReady, MODULES, READY_LESSONS } from "@/data/curriculum";
+import { isReady, LEVELS, MODULES, READY_LESSONS } from "@/data/curriculum";
 import { LABS } from "@/data/labs";
 import { HUES, labLook, moduleLook } from "@/data/look";
 import { lessonById } from "@/lib/content";
 import { pathIndex } from "@/lib/path";
 import { finishLesson } from "@/lib/progress";
+import { AboutScreen } from "@/screens/About";
 import { LearnScreen } from "@/screens/Learn";
 import { LabScreen, LabsScreen } from "@/screens/Lists";
 import { ModuleScreen } from "@/screens/Module";
@@ -28,6 +29,15 @@ describe("the bar and the foot", () => {
   });
 });
 
+describe("the page about this site", () => {
+  it("says what is still planned, and its links lead to pages of the menu", () => {
+    render(<AboutScreen />);
+    expect(text()).toContain("All 35 modules are ready. Of the 13 projects, one is ready.");
+    const inside = [...document.querySelectorAll("a")].map((a) => a.getAttribute("href")!).filter((h) => h.startsWith("/") && !h.startsWith("/labs/"));
+    expect(inside.filter((h) => !NAV.some(([to]) => to === h))).toEqual([]);
+  });
+});
+
 describe("the path", () => {
   it("holds every lesson, finds one, and filters by level", () => {
     render(<LearnScreen index={index} />);
@@ -41,6 +51,15 @@ describe("the path", () => {
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "" } });
     fireEvent.click(screen.getByRole("button", { name: "Beginner" }));
     expect(document.querySelectorAll(".path-stops > li")).toHaveLength(3);
+  });
+  it("has every module ready, and a button for every audience", () => {
+    expect(MODULES.filter((m) => !isReady(m) || m.lessons.some((l) => !l.id))).toEqual([]);
+    render(<LearnScreen index={index} />);
+    for (const a of new Set(LEVELS.map((l) => l.audience))) {
+      fireEvent.click(screen.getByRole("button", { name: a }));
+      expect(document.querySelectorAll(".path-stops > li")).toHaveLength(LEVELS.filter((l) => l.audience === a).flatMap((l) => l.modules).length);
+    }
+    expect(text()).not.toContain("Not ready yet");
   });
   it("shows what is done", async () => {
     finishLesson(index[0]!.id);

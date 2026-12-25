@@ -1,0 +1,69 @@
+{
+ "title": "flushAppendOnlyFile(): when the disk is slow",
+ "file": "aof.c",
+ "symbol": "flushAppendOnlyFile",
+ "line": 1482,
+ "intro": "The setting is appendfsync everysec. A background thread is saving to the disk and doesn't get ready. The clients go on writing.",
+ "lines": [
+  "    if (server.aof_fsync == AOF_FSYNC_EVERYSEC && !force) {",
+  "        /* With this append fsync policy we do background fsyncing.",
+  "         * If the fsync is still in progress we can try to delay",
+  "         * the write for a couple of seconds. */",
+  "        if (sync_in_progress) {",
+  "            if (server.aof_flush_postponed_start == 0) {",
+  "                /* No previous write postponing, remember that we are",
+  "                 * postponing the flush and return. */",
+  "                server.aof_flush_postponed_start = server.mstime;",
+  "                return;",
+  "            } else if (server.mstime - server.aof_flush_postponed_start < 2000) {",
+  "                /* We were already waiting for fsync to finish, but for less",
+  "                 * than two seconds this is still ok. Postpone again. */",
+  "                return;",
+  "            }",
+  "            /* Otherwise fall through, and go write since we can't wait",
+  "             * over two seconds. */",
+  "            server.aof_delayed_fsync++;",
+  "            serverLog(LL_NOTICE,\"Asynchronous AOF fsync is taking too long (disk is busy?). Writing the AOF buffer without waiting for fsync to complete, this may slow down Redis.\");",
+  "        }",
+  "    }"
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 5,
+   "note": "Is the background thread still busy with the disk? Then writing now could stop Redis. So it may be better to wait.",
+   "vars": {
+    "sync_in_progress": "1",
+    "server.mstime": "1000"
+   }
+  },
+  {
+   "from": 6,
+   "to": 10,
+   "note": "It is the first time. Redis remembers the moment and goes back to its clients. The new changes stay in the memory.",
+   "vars": {
+    "server.mstime": "1000",
+    "waiting since": "1000"
+   }
+  },
+  {
+   "from": 11,
+   "to": 15,
+   "note": "In the next turns, less than two seconds are over. So Redis waits again.",
+   "vars": {
+    "server.mstime": "2400",
+    "waited": "1400 ms"
+   }
+  },
+  {
+   "from": 16,
+   "to": 19,
+   "note": "Now two seconds are over. Redis writes, although it may have to wait for the disk. It counts this in aof_delayed_fsync, and writes a line into the log.",
+   "vars": {
+    "server.mstime": "3010",
+    "waited": "2010 ms",
+    "aof_delayed_fsync": "1"
+   }
+  }
+ ]
+}

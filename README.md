@@ -2,7 +2,7 @@
 
 A free course about Redis, a very fast database that keeps its data in memory. You read short lessons, press buttons in small experiments and solve exercises. Everything runs in your browser. There is no sign-up, and you don't have to install Redis.
 
-What is inside: 153 lessons, 54 labs, 153 checked exercises, one project, a list of all 555 Redis commands and a word list in plain English.
+What is inside: 181 lessons, 60 labs, 179 checked exercises, one project, a list of all 555 Redis commands and a word list in plain English.
 
 ## Start it on your computer
 
@@ -57,9 +57,22 @@ npm start
 
 Any host for Next.js can run it. If you make it public, read the trademark rules of Redis Ltd. first.
 
+### On Vercel, with visitor numbers
+
+1. Make a project in Vercel from this folder. The preset is Next.js, and no other setting has to change.
+2. Open the project in the Vercel dashboard, then **Analytics**, and press **Enable**.
+3. Deploy, or deploy again. The address of the counting script comes only with the next deployment after step 2.
+4. Open the real address and visit two pages. The numbers appear under **Analytics**. In the network list of the browser you can also see a request that ends in `/view`.
+
+If no numbers come, look in the project settings under Environment Variables. The box "Enable access to System Environment Variables" has to be ticked. Some ad blockers also stop the counting for their users.
+
 ## What the site stores
 
-Your progress and your choice of light or dark are saved only in your browser. The site sets no cookies, counts no visitors and sends nothing that you type to a server. Next.js, the tool that builds the site, sends anonymous numbers about the build from your computer. `npx next telemetry disable` turns that off.
+Your progress and your choice of light or dark are saved only in your browser. The site sets no cookies and sends nothing that you type to a server.
+
+On Vercel, the site counts page views and visitors with Vercel Web Analytics: the page, the time, the website somebody came from, the rough location, the system, the browser and the kind of device. There are no custom events, and everything after `?` or `#` in an address is cut off. On your own computer, or on a host that is not Vercel, nothing is loaded and nothing is counted. The code is `src/components/Visits.tsx`. To stop counting, take `<Visits />` out of `src/app/layout.tsx`.
+
+Next.js, the tool that builds the site, sends anonymous numbers about the build from your computer. `npx next telemetry disable` turns that off.
 
 ## For developers
 
@@ -81,6 +94,7 @@ Your progress and your choice of light or dark are saved only in your browser. T
 | `src/screens/`, `src/app/` | The pages |
 | `src/data/architecture/` | The components, connections, views and questions of the architecture section |
 | `src/data/` | Lists of lessons, labs, exercises, projects and commands |
+| `content/walkthroughs/` | Short pieces of the C source of Redis, with an explanation for each step |
 | `docs/PLAIN-ENGLISH.md` | How to write for this site |
 | `docs/AUTHORING.md` | How to add a lesson, a lab or an exercise |
 | `docs/DESIGN.md` | Colours, type and building blocks |
@@ -88,6 +102,6 @@ Your progress and your choice of light or dark are saved only in your browser. T
 | `docs/AUDIT.md` | The audit of 22 December 2026: what was wrong and what changed |
 | `docs/PLAN.md` | The plan for the whole course |
 
-The modules are finished one at a time. Topics without lessons are marked "Not ready yet" on the site.
+All 35 modules are ready. Of the 13 projects, one is ready. The other 12 are marked "not ready yet" on the site.
 
 This is an independent learning project. Redis Ltd. did not make it and does not support it. Redis is a trademark of Redis Ltd.

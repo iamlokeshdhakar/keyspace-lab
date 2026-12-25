@@ -1,0 +1,78 @@
+{
+ "title": "processCommand(): may you do this?",
+ "file": "server.c",
+ "symbol": "processCommand",
+ "line": 4866,
+ "intro": "The user app has the rules ~cart:* +@read. It is logged in and sends SET cart:7 x.",
+ "lines": [
+  "    if (authRequired(c)) {",
+  "        /* AUTH and HELLO and no auth commands are valid even in",
+  "         * non-authenticated state. */",
+  "        if (!(c->cmd->flags & CMD_NO_AUTH)) {",
+  "            rejectCommand(c,shared.noautherr);",
+  "            return C_OK;",
+  "        }",
+  "    }",
+  "",
+  "    if (c->flags & CLIENT_MULTI && c->cmd->flags & CMD_NO_MULTI) {",
+  "        rejectCommandFormat(c,\"Command not allowed inside a transaction\");",
+  "        return C_OK;",
+  "    }",
+  "",
+  "    /* Check if the user can run this command according to the current",
+  "     * ACLs. */",
+  "    int acl_errpos;",
+  "    int acl_retval = ACLCheckAllPerm(c,c->current_pending_cmd,&acl_errpos);",
+  "    if (acl_retval != ACL_OK) {",
+  "        addACLLogEntry(c,acl_retval,(c->flags & CLIENT_MULTI) ? ACL_LOG_CTX_MULTI : ACL_LOG_CTX_TOPLEVEL,acl_errpos,NULL,NULL);",
+  "        sds msg = getAclErrorMessage(acl_retval, c->user, c->cmd, c->argv[acl_errpos]->ptr, 0);",
+  "        rejectCommandFormat(c, \"-NOPERM %s\", msg);",
+  "        sdsfree(msg);",
+  "        return C_OK;",
+  "    }"
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 8,
+   "note": "First question: are you logged in? A few commands, for example AUTH, are allowed without that. For all others, the function ends here.",
+   "vars": {
+    "authRequired": "0",
+    "user": "app"
+   }
+  },
+  {
+   "from": 10,
+   "to": 13,
+   "note": "Second question: are you inside MULTI? Some commands make no sense there. Our client is not inside MULTI.",
+   "vars": {
+    "CLIENT_MULTI": "no"
+   }
+  },
+  {
+   "from": 17,
+   "to": 18,
+   "note": "Third question: may this user run this command, with these keys? The answer is a number. This user may only read, and SET writes.",
+   "vars": {
+    "acl_retval": "ACL_DENIED_CMD"
+   }
+  },
+  {
+   "from": 20,
+   "to": 20,
+   "note": "Redis writes the refusal into ACL LOG, together with the client. Look there if a program suddenly gets errors.",
+   "vars": {
+    "ACL LOG": "one entry more"
+   }
+  },
+  {
+   "from": 21,
+   "to": 24,
+   "note": "The client gets an error that begins with NOPERM. The function gives back C_OK all the same. The server has done its job, and the connection stays open.",
+   "vars": {
+    "answer": "-NOPERM ...",
+    "gives back": "C_OK"
+   }
+  }
+ ]
+}

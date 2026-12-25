@@ -1,0 +1,100 @@
+{
+ "title": "lpInsert(): make a gap",
+ "file": "listpack.c",
+ "symbol": "lpInsert",
+ "line": 1111,
+ "intro": "A listpack holds 5, 1000 and redis. It has 19 bytes. The number 9 should go before redis, which begins at byte 11.",
+ "lines": [
+  "    /* Realloc before: we need more room. */",
+  "    if (new_listpack_bytes > old_listpack_bytes &&",
+  "        new_listpack_bytes > lp_malloc_size(lp)) {",
+  "        if ((lp = lp_realloc(lp,new_listpack_bytes)) == NULL) return NULL;",
+  "        dst = lp + poff;",
+  "    }",
+  "",
+  "    /* Setup the listpack relocating the elements to make the exact room",
+  "     * we need to store the new one. */",
+  "    if (where == LP_BEFORE) {",
+  "        memmove(dst+enclen+backlen_size,dst,old_listpack_bytes-poff);",
+  "    } else { /* LP_REPLACE. */",
+  "        memmove(dst+enclen+backlen_size,",
+  "                dst+replaced_len,",
+  "                old_listpack_bytes-poff-replaced_len);",
+  "    }",
+  "",
+  "    /* Realloc after: we need to free space. */",
+  "    if (new_listpack_bytes < old_listpack_bytes) {",
+  "        if ((lp = lp_realloc(lp,new_listpack_bytes)) == NULL) return NULL;",
+  "        dst = lp + poff;",
+  "    }",
+  "",
+  "    /* Store the entry. */",
+  "    if (newp) {",
+  "        *newp = dst;",
+  "        /* In case of deletion, set 'newp' to NULL if the next element is",
+  "         * the EOF element. */",
+  "        if (delete && dst[0] == LP_EOF) *newp = NULL;",
+  "    }",
+  "    if (!delete) {",
+  "        if (enctype == LP_ENCODING_INT) {",
+  "            memcpy(dst,eleint,enclen);",
+  "        } else if (elestr) {",
+  "            lpEncodeString(dst,elestr,size);",
+  "        } else {",
+  "            redis_unreachable();",
+  "        }"
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 6,
+   "note": "The new entry needs 2 bytes: one for the 9, and one for its length. So we need 21 bytes. The piece of memory has 24, so it is big enough.",
+   "vars": {
+    "bytes before": "19",
+    "bytes after": "21",
+    "memory": "24"
+   }
+  },
+  {
+   "from": 10,
+   "to": 11,
+   "note": "Make a gap: everything from redis to the end moves 2 bytes to the right. This moving is the real work. That is why a listpack must stay short.",
+   "vars": {
+    "poff": "11",
+    "bytes that move": "8"
+   }
+  },
+  {
+   "from": 12,
+   "to": 16,
+   "note": "This is for replacing an entry. To delete one, Redis replaces it with nothing.",
+   "vars": {
+    "where": "LP_BEFORE"
+   }
+  },
+  {
+   "from": 18,
+   "to": 22,
+   "note": "If the listpack is smaller now, Redis gives memory back. Ours is bigger.",
+   "vars": {
+    "bytes after": "21"
+   }
+  },
+  {
+   "from": 25,
+   "to": 30,
+   "note": "Tell the caller where the new entry is.",
+   "vars": {
+    "*newp": "byte 11"
+   }
+  },
+  {
+   "from": 31,
+   "to": 38,
+   "note": "Write the entry. 9 is a small number, so it needs only one byte.",
+   "vars": {
+    "dst[0]": "09"
+   }
+  }
+ ]
+}

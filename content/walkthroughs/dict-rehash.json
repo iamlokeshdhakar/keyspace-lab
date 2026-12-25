@@ -1,0 +1,107 @@
+{
+ "title": "dictRehash(): one bucket at a time",
+ "file": "dict.c",
+ "symbol": "dictRehash",
+ "line": 406,
+ "intro": "A table grows from 8 to 16 buckets. The buckets 0 and 1 have already moved, 2 and 3 are empty, and 4 holds two entries. A client sends a GET, and Redis uses the moment for one step.",
+ "lines": [
+  "int dictRehash(dict *d, int n) {",
+  "    int empty_visits = n*10; /* Max number of empty buckets to visit. */",
+  "    unsigned long s0 = DICTHT_SIZE(d->ht_size_exp[0]);",
+  "    unsigned long s1 = DICTHT_SIZE(d->ht_size_exp[1]);",
+  "    dictResizeEnable can_resize;",
+  "    atomicGet(dict_can_resize, can_resize);",
+  "    if (can_resize == DICT_RESIZE_FORBID || !dictIsRehashing(d)) return 0;",
+  "    /* If dict_can_resize is DICT_RESIZE_AVOID, we want to avoid rehashing.",
+  "     * - If expanding, the threshold is dict_force_resize_ratio which is 4.",
+  "     * - If shrinking, the threshold is 1 / (HASHTABLE_MIN_FILL * dict_force_resize_ratio) which is 1/32. */",
+  "    if (can_resize == DICT_RESIZE_AVOID &&",
+  "        ((s1 > s0 && s1 < dict_force_resize_ratio * s0) ||",
+  "         (s1 < s0 && s0 < HASHTABLE_MIN_FILL * dict_force_resize_ratio * s1)))",
+  "    {",
+  "        return 0;",
+  "    }",
+  "",
+  "    while(n-- && d->ht_used[0] != 0) {",
+  "        /* Note that rehashidx can't overflow as we are sure there are more",
+  "         * elements because ht[0].used != 0 */",
+  "        assert(DICTHT_SIZE(d->ht_size_exp[0]) > (unsigned long)d->rehashidx);",
+  "        while(d->ht_table[0][d->rehashidx] == NULL) {",
+  "            d->rehashidx++;",
+  "            if (--empty_visits == 0) return 1;",
+  "        }",
+  "        /* Move all the keys in this bucket from the old to the new hash HT */",
+  "        rehashEntriesInBucketAtIndex(d, d->rehashidx);",
+  "        d->rehashidx++;",
+  "    }",
+  "",
+  "    return !dictCheckRehashingCompleted(d);",
+  "}"
+ ],
+ "steps": [
+  {
+   "from": 2,
+   "to": 4,
+   "note": "One step: move one bucket. On the way, Redis may look at 10 empty ones at most. So a step is always short.",
+   "vars": {
+    "n": "1",
+    "empty_visits": "10",
+    "s0": "8",
+    "s1": "16"
+   }
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "note": "If moving is forbidden, or if nothing has to move, the function ends here.",
+   "vars": {
+    "can_resize": "ENABLE",
+    "rehashidx": "2"
+   }
+  },
+  {
+   "from": 11,
+   "to": 16,
+   "note": "Does a child process save the data at the moment? Then moving would copy many pages of memory. So Redis waits, unless the table is much too small or much too big. Now nobody saves.",
+   "vars": {
+    "can_resize": "ENABLE"
+   }
+  },
+  {
+   "from": 18,
+   "to": 21,
+   "note": "One bucket to move. The old table still has 6 entries, and the new one has 3.",
+   "vars": {
+    "n": "0",
+    "rehashidx": "2",
+    "entries, old and new": "6, 3"
+   }
+  },
+  {
+   "from": 22,
+   "to": 25,
+   "note": "The buckets 2 and 3 are empty. Redis goes past them and counts each one.",
+   "vars": {
+    "empty_visits": "8",
+    "rehashidx": "4"
+   }
+  },
+  {
+   "from": 27,
+   "to": 28,
+   "note": "Bucket 4 has two entries. Both move into the new table, to bucket 4 or 12. One more bit of the hash decides which one.",
+   "vars": {
+    "rehashidx": "5",
+    "entries, old and new": "4, 5"
+   }
+  },
+  {
+   "from": 31,
+   "to": 31,
+   "note": "Is the old table empty now? No, 4 entries are left. The answer 1 means that there is more to do.",
+   "vars": {
+    "gives back": "1"
+   }
+  }
+ ]
+}

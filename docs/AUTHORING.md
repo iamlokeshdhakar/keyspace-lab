@@ -90,7 +90,7 @@ You write sections and blocks. `src/lib/steps.ts` cuts them into steps. No text 
 
 ## Adding a source walkthrough
 
-`content/walkthroughs/<id>.json` holds a short excerpt and its steps. A lesson shows it with `:::lab source <id>`.
+`content/walkthroughs/<id>.json` holds a short excerpt and its steps. A lesson shows it with `:::lab source <id>`. Add the id to `src/data/walkthroughs.ts` and to the variants of the lab `source`. Then run `node scripts/check-walkthroughs.mjs /path/to/redis`. It compares every line with a checkout of Redis, so that no line is wrong or out of date.
 
 ## The architecture section
 

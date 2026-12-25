@@ -1,0 +1,86 @@
+{
+ "title": "getNodeByQuery(): a slot is moving",
+ "file": "cluster.c",
+ "symbol": "getNodeByQuery",
+ "line": 1476,
+ "intro": "Slot 500 is moving from server A to server B, one key after the other. The key k1 is already on B, and k2 is still on A.",
+ "lines": [
+  "    /* If we don't have all the keys and we are migrating the slot, send",
+  "     * an ASK redirection or TRYAGAIN. */",
+  "    if (migrating_slot && missing_keys) {",
+  "        /* If we have keys but we don't have all keys, we return TRYAGAIN */",
+  "        if (existing_keys) {",
+  "            if (error_code) *error_code = CLUSTER_REDIR_UNSTABLE;",
+  "            return NULL;",
+  "        } else {",
+  "            if (error_code) *error_code = CLUSTER_REDIR_ASK;",
+  "            return getMigratingSlotDest(slot);",
+  "        }",
+  "    }",
+  "",
+  "    /* If we are receiving the slot, and the client correctly flagged the",
+  "     * request as \"ASKING\", we can serve the request. However if the request",
+  "     * involves multiple keys and we don't have them all, the only option is",
+  "     * to send a TRYAGAIN error. */",
+  "    if (importing_slot &&",
+  "        (c->flags & CLIENT_ASKING || cmd_flags & CMD_ASKING))",
+  "    {",
+  "        if (multiple_keys && missing_keys) {",
+  "            if (error_code) *error_code = CLUSTER_REDIR_UNSTABLE;",
+  "            return NULL;",
+  "        } else {",
+  "            return myself;",
+  "        }",
+  "    }"
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 3,
+   "note": "A client asks A for k1. The slot is moving away, and the key is not here any more.",
+   "vars": {
+    "server": "A",
+    "missing_keys": "1",
+    "existing_keys": "0"
+   }
+  },
+  {
+   "from": 8,
+   "to": 11,
+   "note": "So A answers ASK: \"for this one command, go to B\". The client should not change its map yet.",
+   "vars": {
+    "error_code": "ASK",
+    "gives back": "B"
+   }
+  },
+  {
+   "from": 4,
+   "to": 7,
+   "note": "Now a client asks A for both keys at once. One is here, and one is on B. No server can answer that. TRYAGAIN means: come back a little later.",
+   "vars": {
+    "missing_keys": "1",
+    "existing_keys": "1",
+    "answer": "TRYAGAIN"
+   }
+  },
+  {
+   "from": 14,
+   "to": 20,
+   "note": "Now we are on B, and a client wants k1. The slot isn't fully here yet. So B answers only if the client has said ASKING first.",
+   "vars": {
+    "server": "B",
+    "importing_slot": "yes",
+    "ASKING": "yes"
+   }
+  },
+  {
+   "from": 21,
+   "to": 26,
+   "note": "It is only one key, and the client has said ASKING. So B says: I do it myself.",
+   "vars": {
+    "multiple_keys": "0",
+    "gives back": "myself"
+   }
+  }
+ ]
+}

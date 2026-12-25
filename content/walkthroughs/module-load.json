@@ -1,0 +1,81 @@
+{
+ "title": "moduleLoad(): a file becomes a part of Redis",
+ "file": "module.c",
+ "symbol": "moduleLoad",
+ "line": 14099,
+ "intro": "The settings file has the line loadmodule /opt/counter.so.",
+ "lines": [
+  "int moduleLoad(const char *path, void **module_argv, int module_argc, int is_loadex, configSource source) {",
+  "    int (*onload)(void *, void **, int);",
+  "    void *handle;",
+  "",
+  "    struct stat st;",
+  "    if (stat(path, &st) == 0) {",
+  "        /* This check is best effort */",
+  "        if (!(st.st_mode & (S_IXUSR  | S_IXGRP | S_IXOTH))) {",
+  "            serverLog(LL_WARNING, \"Module %s failed to load: It does not have execute permissions.\", path);",
+  "            return C_ERR;",
+  "        }",
+  "    }",
+  "",
+  "    handle = dlopen(path,RTLD_NOW|RTLD_LOCAL);",
+  "    if (handle == NULL) {",
+  "        serverLog(LL_WARNING, \"Module %s failed to load: %s\", path, dlerror());",
+  "        return C_ERR;",
+  "    }",
+  "    onload = (int (*)(void *, void **, int))(unsigned long) dlsym(handle,\"RedisModule_OnLoad\");",
+  "    if (onload == NULL) {",
+  "        dlclose(handle);",
+  "        serverLog(LL_WARNING,",
+  "            \"Module %s does not export RedisModule_OnLoad() \"",
+  "            \"symbol. Module not loaded.\",path);",
+  "        return C_ERR;",
+  "    }",
+  "",
+  "    return moduleOnLoad(onload, path, handle, module_argv, module_argc, is_loadex, source);",
+  "}"
+ ],
+ "steps": [
+  {
+   "from": 5,
+   "to": 12,
+   "note": "May this file be executed? If not, Redis refuses it. So a file that somebody only copied into a data folder usually doesn't work.",
+   "vars": {
+    "path": "/opt/counter.so",
+    "may be executed": "yes"
+   }
+  },
+  {
+   "from": 14,
+   "to": 18,
+   "note": "dlopen() loads the file into the running program. From now on, its code can do everything that Redis can do.",
+   "vars": {
+    "handle": "valid"
+   }
+  },
+  {
+   "from": 19,
+   "to": 19,
+   "note": "Every module must have a function with exactly this name. Redis looks for the name in the file.",
+   "vars": {
+    "onload": "found"
+   }
+  },
+  {
+   "from": 20,
+   "to": 26,
+   "note": "If the name is missing, the file is something else. Redis closes it again and gives an error. Here the name is there.",
+   "vars": {
+    "onload": "found"
+   }
+  },
+  {
+   "from": 28,
+   "to": 28,
+   "note": "moduleOnLoad() calls the function of the module. If all goes well, the module is now on the list.",
+   "vars": {
+    "gives back": "C_OK"
+   }
+  }
+ ]
+}

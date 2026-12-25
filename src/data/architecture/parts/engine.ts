@@ -15,7 +15,7 @@ export const ENGINE: Part[] = [
       f("An empty server needs about 3 MB.", "develop/get-started/faq: An empty instance uses ~ 3MB of memory"),
     ],
     settings: [["databases", "How many numbered databases there are."]],
-    lessons: ["server-anatomy", "server-lifecycle"], labs: ["lifecycle"],
+    lessons: ["server-anatomy", "server-lifecycle", "src-init"], labs: ["lifecycle"],
   },
   {
     id: "loop", name: "Event loop", layer: "engine", line: "Waits for events and handles them one by one.",
@@ -28,7 +28,7 @@ export const ENGINE: Part[] = [
     ],
     inside: [f("Two kinds of events: file events for connections, and time events for regular jobs.", "ae.h aeEventLoop: aeFileEvent *events; /* Registered events"), f("The order in which ready clients are served isn't promised.", "develop/reference/clients: the order should be considered as unspecified")],
     mind: [f("While one command runs, all other clients wait. So one slow command makes everybody slow.", "optimization/latency: when a request is slow to serve all the other clients will wait for this request to be served"), f("INFO shows how long the turns take.", "commands/info: instantaneous_eventloop_duration_usec")],
-    lessons: ["event-loop-basics", "file-and-time-events", "loop-head-of-line"], labs: ["event-loop", "turn"],
+    lessons: ["event-loop-basics", "file-and-time-events", "loop-head-of-line", "src-ae"], labs: ["event-loop", "turn"],
   },
   {
     id: "cron", name: "Timer (serverCron)", layer: "engine", line: "Regular jobs, normally ten times a second.",
@@ -55,7 +55,7 @@ export const ENGINE: Part[] = [
     ],
     inside: [f("It also wakes up blocked clients and closes connections that have to go.", "server.c beforeSleep: Close clients that need to be closed asynchronous")],
     mind: [f("With appendfsync always, one wait for the disk covers all commands of the turn.", "aof.c flushAppendOnlyFile: we accumulate all the AOF writes in a memory buffer and write it on disk using this function just before entering")],
-    lessons: ["run-and-reply", "aof-write-path"], labs: ["aof", "turn"],
+    lessons: ["run-and-reply", "aof-write-path", "src-ae"], labs: ["aof", "turn"],
   },
   {
     id: "table", name: "Command table", layer: "engine", line: "The list of all commands and what they need.",
@@ -70,7 +70,7 @@ export const ENGINE: Part[] = [
       f("Key specifications say which arguments are keys. Cluster and the access rights need to know that.", "key-specs: describes a rule for extracting the names of one or more keys from the arguments of a given command"),
     ],
     mind: [f("You can read the table with the command COMMAND.", "commands/command: Return an array with details about every Redis command"), own("Modules and renamed commands change this table, too.", "redis.conf: It is possible to change the name of dangerous commands in a shared environment")],
-    lessons: ["check-a-command", "command-journey"], labs: ["checks", "journey"],
+    lessons: ["check-a-command", "command-journey", "src-call"], labs: ["checks", "journey"],
   },
   {
     id: "checks", name: "Checks before a command", layer: "engine", line: "May this command run here and now?",
@@ -98,7 +98,7 @@ export const ENGINE: Part[] = [
     ],
     inside: [f("A counter called dirty goes up with every change. It also tells Redis when a snapshot is due.", "server.h: Changes to DB from the last save"), f("Scripts and transactions call this function for each of their commands.", "server.c processCommand: Both EXEC and scripts call call() directly")],
     mind: [f("Most commands work in constant time. For the others, the documentation names the cost on the page of each command.", "optimization/latency: algorithmic complexity of all commands is documented")],
-    lessons: ["run-and-reply", "command-journey"], labs: ["journey", "turn"],
+    lessons: ["run-and-reply", "command-journey", "src-call"], labs: ["journey", "turn"],
   },
   {
     id: "propagate", name: "Pass changes on", layer: "engine", line: "Each change goes to the log and to the replicas.",
@@ -111,7 +111,7 @@ export const ENGINE: Part[] = [
     ],
     inside: [f("Expired and evicted keys are passed on, too, as a DEL.", "commands/expire: a DEL operation is synthesized in both the AOF file and gains all the attached replicas nodes")],
     mind: [f("A script passes on its changes, not its text.", "eval-intro: only the script's data-modifying commands are replicated")],
-    lessons: ["aof-log", "replication-basics"], labs: ["aof", "replication"],
+    lessons: ["aof-log", "replication-basics", "src-call"], labs: ["aof", "replication"],
   },
   {
     id: "blocked", name: "Blocked clients", layer: "engine", line: "Clients that wait, while the server goes on.",
@@ -137,7 +137,7 @@ export const ENGINE: Part[] = [
     ],
     inside: [f("Each setting has a name, a type, a default value and a rule for when it can change.", "config.c standardConfig: struct standardConfig {")],
     mind: [f("Without a file, Redis starts with its own default values. The documentation recommends that only for tests.", "management/config: this setup is only recommended for testing and development purposes")],
-    lessons: ["server-settings"],
+    lessons: ["server-settings", "ops-config"],
   },
   {
     id: "observe", name: "Measurements", layer: "engine", line: "INFO, slow log, latency monitor: how you look inside.",
@@ -150,7 +150,7 @@ export const ENGINE: Part[] = [
     inside: [f("For each command Redis counts the calls and the time, and it knows percentiles, too.", "commands/info: The latencystats section provides latency percentile distribution statistics based on the command type"), f("HOTKEYS finds the keys that cost the most time or traffic.", "commands/hotkeys: a method for identifying hotkeys inside a Redis server")],
     mind: [f("The latency monitor is off until you give it a limit.", "optimization/latency-monitor: Monitoring is turned off by default")],
     settings: [["slowlog-log-slower-than", "From how many microseconds on a command counts as slow."], ["slowlog-max-len", "How many entries the slow log keeps."], ["latency-monitor-threshold", "From how many milliseconds on a pause is noted. 0 means off."]],
-    lessons: ["perf-slowlog", "perf-monitor", "perf-hotkeys"], labs: ["visits", "incident"],
+    lessons: ["perf-slowlog", "perf-monitor", "perf-hotkeys", "ops-monitoring"], labs: ["visits", "incident"],
   },
   {
     id: "bio", name: "Background threads", layer: "engine", line: "Three threads for slow work beside the main thread.",

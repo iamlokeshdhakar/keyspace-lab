@@ -133,7 +133,7 @@ export const SERVERS: Part[] = [
       ["repl-backlog-size", "How much of the history is kept."],
       ["repl-backlog-ttl", "Seconds without any replica until the memory is freed."],
     ],
-    lessons: ["replication-psync"],
+    lessons: ["replication-psync", "src-replication"],
     labs: ["replication"],
   },
   {
@@ -157,7 +157,7 @@ export const SERVERS: Part[] = [
     ],
     inside: [f("The primary compares the ID with both of its own IDs.", "management/replication: the master will match their IDs and offsets both with the current ID and the secondary ID")],
     mind: [own("INFO stats counts how often it worked and how often not. Many full syncs mean that the backlog is too small.", "commands/info: sync_partial_err")],
-    lessons: ["replication-psync"],
+    lessons: ["replication-psync", "src-replication"],
     labs: ["replication"],
   },
   {
@@ -365,7 +365,7 @@ export const SERVERS: Part[] = [
       ["sentinel failover-timeout", "How long a try may take, in milliseconds.", "180000"],
       ["sentinel parallel-syncs", "How many replicas change to the new primary at the same time.", "1"],
     ],
-    lessons: ["sentinel-failover", "sentinel-clients"],
+    lessons: ["sentinel-failover", "sentinel-clients", "ops-upgrades"],
     labs: ["sentinel"],
   },
   {
@@ -571,7 +571,7 @@ export const SERVERS: Part[] = [
       ["cluster-replica-validity-factor", "How old the data of a replica may be. 0 means any age."],
       ["cluster-migration-barrier", "How many replicas must stay before a spare one moves."],
     ],
-    lessons: ["cluster-election"],
+    lessons: ["cluster-election", "src-cluster"],
     labs: ["gossip"],
   },
   {
@@ -621,7 +621,7 @@ export const SERVERS: Part[] = [
     ],
     inside: [f("If the keys of one command are in different slots, the answer is CROSSSLOT.", "cluster.c clusterRedirectClient: CROSSSLOT Keys in request don't hash to the same slot")],
     mind: [own("After a move there are many redirects for a short time. Then the clients have a new map, and it is quiet again.")],
-    lessons: ["cluster-redirects", "cluster-ask"],
+    lessons: ["cluster-redirects", "cluster-ask", "src-cluster"],
     labs: ["partition"],
   },
   {

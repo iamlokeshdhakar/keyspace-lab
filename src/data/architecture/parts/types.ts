@@ -116,7 +116,7 @@ export const TYPES: Part[] = [
     ],
     inside: [f("There are five headers of different size. Short texts get a short one.", "sds.c sdsReqType: return SDS_TYPE_5;")],
     mind: [f("Up to 1 MB the room doubles. Beyond that, 1 MB is added each time.", "sds.h SDS_MAX_PREALLOC: SDS_MAX_PREALLOC (1024*1024)")],
-    lessons: ["strings-sds", "strings-memory"], labs: ["string"],
+    lessons: ["strings-sds", "strings-memory", "src-objects"], labs: ["string"],
   },
   {
     id: "listpack", name: "Listpack", layer: "types", line: "Small values in one block, side by side.",
@@ -129,7 +129,7 @@ export const TYPES: Part[] = [
     ],
     inside: [own("Small hashes, sets, sorted sets and lists use it. So do the nodes of a quicklist and the blocks of a stream.", "redis.conf: Hashes are encoded using a memory efficient data structure when they have a small number of entries")],
     mind: [own("Finding and inserting means walking and moving bytes. With a few hundred entries that is quick, because all of it lies together.", "memory-optimization: like a linear array with length-prefixed key-value pairs")],
-    lessons: ["lists-listpack", "hashes-small"], labs: ["pack"],
+    lessons: ["lists-listpack", "hashes-small", "src-listpack"], labs: ["pack"],
   },
   {
     id: "quicklist", name: "Quicklist", layer: "types", line: "A chain of listpacks for long lists.",
@@ -142,7 +142,7 @@ export const TYPES: Part[] = [
     inside: [f("A node has 32 bytes: its neighbours, its size, its number of entries and a few signs.", "quicklist.h: quicklistNode is a 32 byte struct describing a listpack for a quicklist")],
     mind: [f("The nodes in the middle can be compressed. The two ends always stay open, because they are used most.", "redis.conf: The head and tail of the list are always uncompressed for fast push/pop operations")],
     settings: [["list-max-listpack-size", "How large one node may get. -2 means 8 KB."], ["list-compress-depth", "How many nodes at each end stay uncompressed. 0 means no compression."]],
-    lessons: ["lists-quicklist"], labs: ["list-walk", "list"],
+    lessons: ["lists-quicklist", "src-listpack"], labs: ["list-walk", "list"],
   },
   {
     id: "intset", name: "Intset", layer: "types", line: "Whole numbers, sorted, in one block.",
@@ -167,7 +167,7 @@ export const TYPES: Part[] = [
     ],
     inside: [f("Each step knows how many members it jumps over. So Redis can calculate the rank.", "server.h: Span is the number of elements between this node and the next node at this level")],
     mind: [f("Redis 8.12 still has its code. The B+ tree has replaced it for large sorted sets, because it needs less memory.", "zset_btree.c: The traditional Redis encoding uses a hash table for the first question and a skiplist for the second")],
-    lessons: ["zset-skiplist", "zset-dual"], labs: ["skiplist"],
+    lessons: ["zset-skiplist", "zset-dual", "src-zset"], labs: ["skiplist"],
   },
   {
     id: "btree", name: "B+ tree", layer: "types", line: "Sorted blocks with signposts above them.",
@@ -180,7 +180,7 @@ export const TYPES: Part[] = [
     ],
     inside: [f("A leaf has at most 96 members and 4 KB. An inner block has at most 32 blocks below it.", "zset_btree.c ZBT_SCORE_LEAF_MAX: #define ZBT_SCORE_LEAF_MAX 96", "zset_btree.c ZBT_SCORE_INNER_MAX: #define ZBT_SCORE_INNER_MAX 32")],
     mind: [f("Scores are packed as small differences. Numbers that follow each other need very little room.", "zset_btree.c: Consecutive integer scores benefit especially from this")],
-    lessons: ["zset-btree", "zset-cost"], labs: ["zset-tree"],
+    lessons: ["zset-btree", "zset-cost", "src-zset"], labs: ["zset-tree"],
   },
   {
     id: "rax", name: "Radix tree", layer: "types", line: "Names that start alike share a way.",

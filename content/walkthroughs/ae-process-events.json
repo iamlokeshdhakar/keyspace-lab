@@ -1,0 +1,102 @@
+{
+ "title": "aeProcessEvents(): how long to sleep?",
+ "file": "ae.c",
+ "symbol": "aeProcessEvents",
+ "line": 384,
+ "intro": "One turn of the loop. The next timer is in 40 ms. While the server sleeps, two clients send something.",
+ "lines": [
+  "        if (eventLoop->beforesleep != NULL && (flags & AE_CALL_BEFORE_SLEEP))",
+  "            eventLoop->beforesleep(eventLoop);",
+  "",
+  "        /* The eventLoop->flags may be changed inside beforesleep.",
+  "         * So we should check it after beforesleep be called. At the same time,",
+  "         * the parameter flags always should have the highest priority.",
+  "         * That is to say, once the parameter flag is set to AE_DONT_WAIT,",
+  "         * no matter what value eventLoop->flags is set to, we should ignore it. */",
+  "        if ((flags & AE_DONT_WAIT) || (eventLoop->flags & AE_DONT_WAIT)) {",
+  "            tv.tv_sec = tv.tv_usec = 0;",
+  "            tvp = &tv;",
+  "        } else if (flags & AE_TIME_EVENTS) {",
+  "            usUntilTimer = usUntilEarliestTimer(eventLoop);",
+  "            if (usUntilTimer >= 0) {",
+  "                tv.tv_sec = usUntilTimer / 1000000;",
+  "                tv.tv_usec = usUntilTimer % 1000000;",
+  "                tvp = &tv;",
+  "            }",
+  "        }",
+  "        /* Call the multiplexing API, will return only on timeout or when",
+  "         * some event fires. */",
+  "        numevents = aeApiPoll(eventLoop, tvp);",
+  "",
+  "        /* Don't process file events if not requested. */",
+  "        if (!(flags & AE_FILE_EVENTS)) {",
+  "            numevents = 0;",
+  "        }",
+  "",
+  "        /* After sleep callback. */",
+  "        if (eventLoop->aftersleep != NULL && flags & AE_CALL_AFTER_SLEEP)",
+  "            eventLoop->aftersleep(eventLoop);",
+  "",
+  "        for (j = 0; j < numevents; j++) {",
+  "            int fd = eventLoop->fired[j].fd;",
+  "            aeFileEvent *fe = &eventLoop->events[fd];",
+  "            int mask = eventLoop->fired[j].mask;",
+  "            int fired = 0; /* Number of events fired for current fd. */"
+ ],
+ "steps": [
+  {
+   "from": 1,
+   "to": 2,
+   "note": "Before it sleeps, Redis does the work that waits. This is the function beforeSleep(). It writes the append-only file and sends the answers.",
+   "vars": {
+    "next timer": "in 40 ms",
+    "tvp": "NULL"
+   }
+  },
+  {
+   "from": 9,
+   "to": 11,
+   "note": "Is it allowed to sleep? If somebody has set AE_DONT_WAIT, the time is zero. Then Redis only looks and doesn't wait. This is not the case now.",
+   "vars": {
+    "AE_DONT_WAIT": "not set",
+    "tvp": "NULL"
+   }
+  },
+  {
+   "from": 12,
+   "to": 18,
+   "note": "The next timer decides how long Redis may sleep: 40 ms. Without any timer, tvp would stay NULL. Then Redis would sleep until a client calls.",
+   "vars": {
+    "usUntilTimer": "40000",
+    "tvp": "40 ms"
+   }
+  },
+  {
+   "from": 22,
+   "to": 22,
+   "note": "Here the main thread sleeps, and only here. Linux wakes it up when a client sends something. That happens after 3 ms already.",
+   "vars": {
+    "slept": "3 ms",
+    "numevents": "2"
+   }
+  },
+  {
+   "from": 29,
+   "to": 31,
+   "note": "Awake again. The function afterSleep() looks at the clock. All commands of this turn use this time.",
+   "vars": {
+    "numevents": "2"
+   }
+  },
+  {
+   "from": 33,
+   "to": 36,
+   "note": "Now one client after the other. The connection has the number 9, so its entry is events[9]. Redis doesn't have to search.",
+   "vars": {
+    "j": "0",
+    "fd": "9",
+    "mask": "AE_READABLE"
+   }
+  }
+ ]
+}

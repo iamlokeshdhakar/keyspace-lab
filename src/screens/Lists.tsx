@@ -25,6 +25,8 @@ const LAB_GROUPS: [string, string, string, number, number][] = [
   ["Speed", "Make it wait", "Then find out why", 16, 19],
   ["Many servers", "Stop a server", "See who takes over", 20, 24],
   ["Programs and messages", "Do more in one step", "And tell the others", 25, 28],
+  ["Real systems", "Keep it right", "When everybody wants it at once", 29, 32],
+  ["The source code", "Open the machine", "And read it line by line", 33, 35],
 ];
 
 export function LabsScreen() {

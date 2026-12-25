@@ -1,0 +1,112 @@
+{
+ "title": "_sdsMakeRoomFor(): more room than needed",
+ "file": "sds.c",
+ "symbol": "_sdsMakeRoomFor",
+ "line": 278,
+ "intro": "A string has 50 bytes, and there is free room for 2 more. APPEND adds 8 bytes.",
+ "lines": [
+  "sds _sdsMakeRoomFor(sds s, size_t addlen, int greedy) {",
+  "    void *sh, *newsh;",
+  "    size_t avail = sdsavail(s);",
+  "    size_t len, newlen, reqlen;",
+  "    char type, oldtype = sdsType(s);",
+  "    int hdrlen;",
+  "    size_t bufsize, usable;",
+  "    int use_realloc;",
+  "",
+  "    /* Return ASAP if there is enough space left. */",
+  "    if (avail >= addlen) return s;",
+  "",
+  "    len = sdslen(s);",
+  "    sh = (char*)s-sdsHdrSize(oldtype);",
+  "    reqlen = newlen = (len+addlen);",
+  "    assert(newlen > len);   /* Catch size_t overflow */",
+  "    if (greedy == 1) {",
+  "        if (newlen < SDS_MAX_PREALLOC)",
+  "            newlen *= 2;",
+  "        else",
+  "            newlen += SDS_MAX_PREALLOC;",
+  "    }",
+  "",
+  "    type = sdsReqType(newlen);",
+  "",
+  "    /* Don't use type 5: the user is appending to the string and type 5 is",
+  "     * not able to remember empty space, so sdsMakeRoomFor() must be called",
+  "     * at every appending operation. */",
+  "    if (type == SDS_TYPE_5) type = SDS_TYPE_8;",
+  "",
+  "    hdrlen = sdsHdrSize(type);",
+  "    assert(hdrlen + newlen + 1 > reqlen);  /* Catch size_t overflow */",
+  "    use_realloc = (oldtype == type);",
+  "    if (use_realloc) {",
+  "        newsh = s_realloc_usable(sh, hdrlen + newlen + 1, &bufsize, NULL);",
+  "        if (newsh == NULL) return NULL;",
+  "        s = (char*)newsh + hdrlen;"
+ ],
+ "steps": [
+  {
+   "from": 3,
+   "to": 8,
+   "note": "First Redis looks at what is there: 2 free bytes, and the type of the header.",
+   "vars": {
+    "avail": "2",
+    "oldtype": "SDS_TYPE_8"
+   }
+  },
+  {
+   "from": 11,
+   "to": 11,
+   "note": "If there is enough free room, the function is already done. This is the usual case. But 2 is less than 8.",
+   "vars": {
+    "avail": "2",
+    "addlen": "8"
+   }
+  },
+  {
+   "from": 13,
+   "to": 16,
+   "note": "How long will the string be? 50 + 8 = 58 bytes.",
+   "vars": {
+    "len": "50",
+    "reqlen": "58",
+    "newlen": "58"
+   }
+  },
+  {
+   "from": 17,
+   "to": 22,
+   "note": "Now Redis asks for more than it needs: double the length. Then the next APPEND finds free room. From 1 MB on, it doesn't double. It takes 1 MB more.",
+   "vars": {
+    "newlen": "116",
+    "reqlen": "58"
+   }
+  },
+  {
+   "from": 24,
+   "to": 29,
+   "note": "The header must be able to count up to 116. One byte is enough for that. This is type 8.",
+   "vars": {
+    "type": "SDS_TYPE_8"
+   }
+  },
+  {
+   "from": 31,
+   "to": 33,
+   "note": "The header stays the same size. So the memory can grow without moving the text by hand.",
+   "vars": {
+    "hdrlen": "3",
+    "use_realloc": "1"
+   }
+  },
+  {
+   "from": 34,
+   "to": 37,
+   "note": "Redis asks for 3 + 116 + 1 = 120 bytes. The allocator has no piece of 120, so it gives 128. Redis uses all of it: the string now has room for 124 bytes.",
+   "vars": {
+    "asked for": "120",
+    "bufsize": "128",
+    "room for": "124"
+   }
+  }
+ ]
+}

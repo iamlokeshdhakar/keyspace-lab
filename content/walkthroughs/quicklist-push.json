@@ -1,0 +1,88 @@
+{
+ "title": "quicklistPushTail(): this node or a new one?",
+ "file": "quicklist.c",
+ "symbol": "quicklistPushTail",
+ "line": 641,
+ "intro": "RPUSH adds a value of 100 bytes. A node may have 8,192 bytes, and the last node already has 8,120.",
+ "lines": [
+  "int quicklistPushTail(quicklist *quicklist, void *value, size_t sz) {",
+  "    quicklistNode *orig_tail = quicklist->tail;",
+  "    if (unlikely(isLargeElement(sz, quicklist->fill))) {",
+  "        __quicklistInsertPlainNode(quicklist, quicklist->tail, value, sz, 1);",
+  "        return 1;",
+  "    }",
+  "",
+  "    if (likely(",
+  "            _quicklistNodeAllowInsert(quicklist->tail, quicklist->fill, sz))) {",
+  "        size_t oldsize = quicklist->tail->sz;",
+  "        quicklist->tail->entry = lpAppend(quicklist->tail->entry, value, sz);",
+  "        quicklistNodeUpdateSz(quicklist->tail);",
+  "        quicklistUpdateAllocSize(quicklist, quicklist->tail->sz, oldsize);",
+  "    } else {",
+  "        quicklistNode *node = quicklistCreateNode(quicklist);",
+  "        node->entry = lpAppend(lpNew(0), value, sz);",
+  "        quicklistNodeUpdateSz(node);",
+  "        quicklistUpdateAllocSize(quicklist, node->sz, 0);",
+  "        _quicklistInsertNodeAfter(quicklist, quicklist->tail, node);",
+  "    }",
+  "    quicklist->count++;",
+  "    quicklist->tail->count++;",
+  "    return (orig_tail != quicklist->tail);",
+  "}"
+ ],
+ "steps": [
+  {
+   "from": 2,
+   "to": 2,
+   "note": "Remember the last node. At the end, Redis wants to know if there is a new one.",
+   "vars": {
+    "size of the last node": "8120",
+    "values in the list": "900"
+   }
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "note": "Is the value alone bigger than a node may be? Then it gets a node only for itself. 100 bytes are far from that.",
+   "vars": {
+    "sz": "100",
+    "limit": "8192"
+   }
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "note": "Does it fit into the last node? 8,120 + 100 + 8 bytes for safety are 8,228. That is too much.",
+   "vars": {
+    "size after it": "8228",
+    "fits": "no"
+   }
+  },
+  {
+   "from": 10,
+   "to": 13,
+   "note": "This is the usual way: add the value at the end of the last node. Not this time.",
+   "vars": {
+    "used now": "no"
+   }
+  },
+  {
+   "from": 15,
+   "to": 19,
+   "note": "So Redis makes a new node with a new listpack, and puts it behind the last one. The old nodes don't change. It doesn't matter how long the list is.",
+   "vars": {
+    "new nodes": "1"
+   }
+  },
+  {
+   "from": 21,
+   "to": 23,
+   "note": "Count the value in the list and in its node. The answer 1 means that there is a new node.",
+   "vars": {
+    "values in the list": "901",
+    "values in the last node": "1",
+    "gives back": "1"
+   }
+  }
+ ]
+}

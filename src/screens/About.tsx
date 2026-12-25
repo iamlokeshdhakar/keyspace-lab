@@ -2,11 +2,12 @@ import Link from "next/link";
 import { LabelRow, PageHead, Title } from "@/components/brand";
 import { CHALLENGES } from "@/data/challenges";
 import { LABS } from "@/data/labs";
-import { LEVELS, READY_LESSONS } from "@/data/curriculum";
+import { MODULES, READY_LESSONS } from "@/data/curriculum";
+import { PROJECTS } from "@/data/projects";
 import { BASELINE } from "@/engine/redis";
 
 export function AboutScreen() {
-  const planned = LEVELS.flatMap((l) => l.modules).filter((m) => !m.lessons.some((x) => x.id));
+  const planned = PROJECTS.filter((x) => !x.href);
   return (
     <div className="wrap page about">
       <PageHead label="About" right="Free, no sign-up" title="About this site">
@@ -82,16 +83,25 @@ export function AboutScreen() {
       <section className="section">
         <LabelRow left="05 / Not ready yet" />
         <h2>
-          <Title text="What is still planned" />
+          <Title text="The projects are still planned" />
         </h2>
-        <p>These topics have no lessons yet: {planned.map((m) => m.title).join(", ")}.</p>
+        <p>
+          All {MODULES.length} modules are ready. Of the {PROJECTS.length} <Link href="/system-design">projects</Link>, {PROJECTS.length - planned.length === 1 ? "one is" : `${PROJECTS.length - planned.length} are`} ready. These are still planned: {planned.map((x) => x.title).join(", ")}.
+        </p>
       </section>
       <section className="section">
         <LabelRow left="06 / Your data" />
         <h2>
           <Title text="What the site knows about you" />
         </h2>
-        <p>The people who run this site learn nothing about you. There is no account and there are no cookies. Your progress and your choice of light or dark are saved only in your browser, and what you type is not sent to a server.</p>
+        <p>There is no account, and the site sets no cookies. Your progress and your choice of light or dark are saved only in your browser. What you type is not sent to a server.</p>
+        <p>
+          On the public site, we count visits with Vercel Web Analytics. For each page that is opened, Vercel stores the page, the time and the website you came from. It also stores your rough location, your system, your browser and the kind of device. Vercel says that it doesn&apos;t connect this with a person or an IP address. It can recognize the same visitor for at most 24 hours. You can read more in{" "}
+          <a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noreferrer">
+            Vercel&apos;s page about privacy
+          </a>
+          .
+        </p>
       </section>
     </div>
   );

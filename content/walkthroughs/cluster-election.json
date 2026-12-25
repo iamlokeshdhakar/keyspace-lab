@@ -1,0 +1,97 @@
+{
+ "title": "clusterHandleSlaveFailover(): please vote for me",
+ "file": "cluster_legacy.c",
+ "symbol": "clusterHandleSlaveFailover",
+ "line": 4663,
+ "intro": "A cluster has three primaries. One of them has failed. Its replica runs this function again and again. The newest election has the number 7.",
+ "lines": [
+  "    /* Ask for votes if needed. */",
+  "    if (server.cluster->failover_auth_sent == 0) {",
+  "        server.cluster->currentEpoch++;",
+  "        server.cluster->failover_auth_epoch = server.cluster->currentEpoch;",
+  "        serverLog(LL_NOTICE,\"Starting a failover election for epoch %llu.\",",
+  "            (unsigned long long) server.cluster->currentEpoch);",
+  "        clusterRequestFailoverAuth();",
+  "        server.cluster->failover_auth_sent = 1;",
+  "        clusterDoBeforeSleep(CLUSTER_TODO_SAVE_CONFIG|",
+  "                             CLUSTER_TODO_UPDATE_STATE|",
+  "                             CLUSTER_TODO_FSYNC_CONFIG);",
+  "        return; /* Wait for replies. */",
+  "    }",
+  "",
+  "    /* Check if we reached the quorum. */",
+  "    if (server.cluster->failover_auth_count >= needed_quorum) {",
+  "        /* We have the quorum, we can finally failover the master. */",
+  "",
+  "        serverLog(LL_NOTICE,",
+  "            \"Failover election won: I'm the new master.\");",
+  "",
+  "        /* Update my configEpoch to the epoch of the election. */",
+  "        if (myself->configEpoch < server.cluster->failover_auth_epoch) {",
+  "            myself->configEpoch = server.cluster->failover_auth_epoch;",
+  "            serverLog(LL_NOTICE,",
+  "                \"configEpoch set to %llu after successful failover\",",
+  "                (unsigned long long) myself->configEpoch);",
+  "        }",
+  "",
+  "        /* Take responsibility for the cluster slots. */",
+  "        clusterFailoverReplaceYourMaster();",
+  "    } else {",
+  "        clusterLogCantFailover(CLUSTER_CANT_FAILOVER_WAITING_VOTES);",
+  "    }",
+  "}"
+ ],
+ "steps": [
+  {
+   "from": 2,
+   "to": 4,
+   "note": "The first visit. The replica gives this election a new number: 8.",
+   "vars": {
+    "currentEpoch": "8",
+    "votes": "0"
+   }
+  },
+  {
+   "from": 5,
+   "to": 13,
+   "note": "It asks all primaries for their votes. Then the function ends. It doesn't wait here, because the server has other work.",
+   "vars": {
+    "failover_auth_sent": "1",
+    "votes": "0"
+   }
+  },
+  {
+   "from": 15,
+   "to": 16,
+   "note": "Some visits later, two primaries have voted. It needs more than half of three, and that is two. The dead one counts, too.",
+   "vars": {
+    "votes": "2",
+    "needed_quorum": "2"
+   }
+  },
+  {
+   "from": 22,
+   "to": 28,
+   "note": "The replica has won. It takes the number 8 as its own. If the old primary comes back with a smaller number, it must give way.",
+   "vars": {
+    "configEpoch": "8"
+   }
+  },
+  {
+   "from": 30,
+   "to": 31,
+   "note": "Now it becomes a primary, takes over the slots, and tells everybody.",
+   "vars": {
+    "role": "primary"
+   }
+  },
+  {
+   "from": 32,
+   "to": 34,
+   "note": "With only one vote, it would land here at every visit. After some time, it would have to give up and try again.",
+   "vars": {
+    "used now": "no"
+   }
+  }
+ ]
+}

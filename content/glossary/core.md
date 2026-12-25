@@ -75,6 +75,9 @@ Event loop | The endless loop at the heart of Redis: wait until something happen
 Atomic | Done completely or not at all, with nothing else in between. | Two clients send `INCR` at the same time. Both are counted.
 Race condition, Race | A mistake that happens only when two things run at the same time in an unlucky order. | Two people read "1 seat left" and both book it.
 Lost update | A change that disappears because somebody else saved an older copy over it. | Two people edit the same file, and the second save removes the first person's work.
+Lease | A lock that ends by itself after a time. | "It is yours until 11 o'clock"
+Fencing token | A number that grows with each lock. The storage refuses everything that comes with an older number. | 34 is refused after 35 was there
+Redlock | A way to take a lock on several separate Redis servers. It counts if more than half say yes.
 Lock | A mark that says "I am working on this, please wait". | The sign on the door of a changing room.
 Buffer | A piece of memory where data waits until it is used or sent. | A reply waits in a buffer until the network can take it.
 Function | A named piece of code that does one job. | In the Redis source code, `getCommand()` does the work of `GET`.
@@ -98,6 +101,7 @@ Hit | The cache had the answer. | The opposite is a miss.
 Miss | The cache did not have the answer, so the database had to be asked.
 Hit rate | The share of reads that the cache could answer. | 90 hits in 100 reads are a hit rate of 90%.
 Stale read | An answer that is out of date, because the copy in the cache was not refreshed. | The price is 25, but the page still shows 20.
+Invalidation | Making a copy in the cache invalid after a change, mostly by deleting it. | `DEL price:42` after the price has changed
 Cold cache | A cache that is empty or nearly empty, for example after a restart. Most reads are misses.
 Source of truth | The one place whose data is right when two copies disagree. | The database holds the real price. The cache only has a copy.
 
@@ -136,3 +140,23 @@ Queue | Jobs waiting in a line. The first that came in is the first that is done
 Leaderboard | A list of players ordered by score.
 Secondary index | A second list that helps you find data by something other than its key. | A set with the IDs of all users in Pune.
 Simulation | A model that behaves like the real thing, so that you can try things out. Nothing real can break.
+
+## Finding data by its content
+
+Search index | A second structure next to your data, made by `FT.CREATE`. It lets you find hashes or JSON documents by what is in them. | "All products under 60"
+Schema | The list of fields that an index knows, with the type of each field. | `price NUMERIC`
+Inverted index | For every word, a list of the documents that contain it. The last pages of a book work like this. | `wireless`: 1, 3, 4
+Stop word | A very common word that a search leaves out. | the, for, with
+Stemming | Cutting a word down to its stem, so that different forms count as one. | "speakers" also finds "speaker"
+Search score | A number that says how well a document fits the question. The best one comes first.
+BM25 | The formula that Redis uses for the score. Rare words and short texts count more.
+Aggregation | Turning many rows into a few numbers, for example a sum or an average. | The average price in each category
+Language model | A program that writes answers to questions in normal language. Each call costs time and money.
+Distance | How different two vectors are. A small distance means that two things are similar.
+HNSW | A way to find near vectors without comparing all. It follows links from one point to the next, and may miss one.
+Quantization | Storing each number of a vector with fewer bits. It saves memory and loses a little accuracy. | 8 bits in place of 32
+Hybrid search | A search by words and a search by meaning, put together into one list.
+Rank fusion, RRF | A way to join two lists. Only the place in each list counts, not the score. | Place 1 gives 1/61
+Semantic cache | A cache that also gives the old answer when a new question means nearly the same. | "Forgot my password" finds "How do I reset my password?"
+Threshold | A limit that you choose. A value on one side of it counts as yes, on the other side as no. | A similarity of at least 0.9
+Retrieval, RAG | First finding the texts that fit a question, then giving them to a language model together with the question.

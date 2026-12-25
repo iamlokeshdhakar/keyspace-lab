@@ -1,0 +1,91 @@
+{
+ "title": "zbtreeRank(): counting without counting",
+ "file": "zset_btree.c",
+ "symbol": "zbtScoreRank",
+ "line": 3458,
+ "intro": "A client sent ZREVRANK board mia. The sorted set has 5,000 members, and mia is at place 17 in its leaf.",
+ "lines": [
+  "static unsigned long zbtScoreRank(zbtScoreLeaf *leaf, unsigned int pos) {",
+  "    unsigned long rank = pos;",
+  "    zbtScoreNode *node = &leaf->n;",
+  "    while (node->parent) {",
+  "        zbtScoreInner *parent = node->parent;",
+  "        for (unsigned int i = 0; i < node->parent_index; i++)",
+  "            rank += parent->child_count[i];",
+  "        node = &parent->n;",
+  "    }",
+  "    return rank;",
+  "}",
+  "",
+  "/* Return the zero-based rank of a member, or -1 if it does not exist.",
+  " * 'reverse' counts from the greatest element instead. */",
+  "long zbtreeRank(zbtreeSet *zs, sds ele, int reverse, double *score) {",
+  "    uint32_t hash = (uint32_t)dictGenHashFunction(ele, sdslen(ele));",
+  "    zbtScoreLeaf *leaf;",
+  "    unsigned int pos;",
+  "",
+  "    if (!zbtIndexFind(zs, hash, (unsigned char *)ele,",
+  "                      sdslen(ele), score, &leaf, &pos, NULL, NULL))",
+  "        return -1;",
+  "",
+  "    unsigned long rank = zbtScoreRank(leaf, pos);",
+  "    return reverse ? zs->length - rank - 1 : rank;",
+  "}"
+ ],
+ "steps": [
+  {
+   "from": 16,
+   "to": 22,
+   "note": "First Redis looks for the member. A second table leads from the name to the right leaf. If the member doesn't exist, the answer is -1.",
+   "vars": {
+    "leaf": "found",
+    "pos": "17"
+   }
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "note": "In the same leaf, 17 members come before mia. This is the first part of the rank.",
+   "vars": {
+    "rank": "17",
+    "node": "leaf"
+   }
+  },
+  {
+   "from": 4,
+   "to": 8,
+   "note": "One step up. The page above knows how many members are below each of its children. Two children are left of our leaf, with 60 and 72 members.",
+   "vars": {
+    "rank": "149",
+    "node": "the page above"
+   }
+  },
+  {
+   "from": 4,
+   "to": 8,
+   "note": "One more step up, to the root. One child is left of us, with 1,500 members.",
+   "vars": {
+    "rank": "1649",
+    "node": "root"
+   }
+  },
+  {
+   "from": 4,
+   "to": 10,
+   "note": "The root has nothing above it, so the loop ends. Redis has read only three pages.",
+   "vars": {
+    "rank": "1649"
+   }
+  },
+  {
+   "from": 24,
+   "to": 25,
+   "note": "ZREVRANK counts from the other end: 5,000 - 1,649 - 1.",
+   "vars": {
+    "length": "5000",
+    "rank": "1649",
+    "gives back": "3350"
+   }
+  }
+ ]
+}

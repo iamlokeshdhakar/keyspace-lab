@@ -127,4 +127,20 @@ export const TYPES: Challenge[] = [
     ],
     solution: ["XTRIM readings MAXLEN ~ 6", "XADD readings 13-0 temp 21 hum 60"],
   },
+  {
+    id: "design-watching",
+    lesson: "design-method",
+    type: "terminal",
+    title: "Build the number of viewers",
+    prompt: "These people watch lesson 7, with the second of each message: ana at 1000, bo at 1030, chen at 1055, and ana again at 1058. Now it is second 1100, and somebody counts for 60 seconds. Save the messages in `watching:7`. Remove everybody who is too old. Make sure that the key ends by itself when nobody watches any more. At the end, ask for the number.",
+    hint: "In ZADD, the score is the time and the member is the person. Which times are too old, if now is 1100?",
+    setup: [],
+    goals: [
+      { label: "In watching:7 there are chen with 1055 and ana with 1058", ok: (r) => zitems(r, "watching:7").map((x) => `${x.ele}@${x.score}`).join() === "chen@1055,ana@1058" },
+      { label: "The old ones were removed by their time", ok: (_, h) => ran(h, /^zremrangebyscore\s+"?watching:7"?\s/i) },
+      { label: "The key has a time to live", ok: (r) => (r.lookup("watching:7", "peek")?.expireAt ?? 0) > r.now() },
+      { label: "You asked for the number with one command", ok: (_, h) => ran(h, /^(zcard|zcount)\s+"?watching:7/i) },
+    ],
+    solution: ["ZADD watching:7 1000 ana", "ZADD watching:7 1030 bo", "ZADD watching:7 1055 chen", "ZADD watching:7 1058 ana", "ZREMRANGEBYSCORE watching:7 -inf 1040", "EXPIRE watching:7 120", "ZCARD watching:7"],
+  },
 ];

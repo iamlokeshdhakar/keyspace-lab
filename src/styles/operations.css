@@ -1,1 +1,26 @@
 /* Extra styles for the operations labs. */
+
+/* A source excerpt. The lit lines also carry a bar, so that colour isn't the only sign. */
+.src { overflow-x: auto; background: var(--term-bg); color: var(--term-ink); border-radius: var(--r-tile); padding: 14px 0; font: 13.5px/1.65 var(--font-mono); font-variant-ligatures: none; }
+.src > div { display: flex; width: max-content; min-width: 100%; border-left: 4px solid transparent; padding-right: 18px; }
+.src > div:not(.on) code { opacity: 0.78; }
+.src > div.on { border-left-color: var(--lilac); background: var(--night-2); }
+.src .no { flex: none; width: 58px; padding-right: 14px; text-align: right; color: var(--term-dim); user-select: none; }
+.src code { background: none; padding: 0; font-size: inherit; white-space: pre; overflow-wrap: normal; }
+.src-note h4 { margin-bottom: 6px; }
+.src-note p { margin-bottom: 14px; }
+.vars { margin: 0; border-top: 1px solid var(--line); font-size: 14px; }
+.vars > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.vars dt { font-family: var(--font-mono); }
+.vars dd { margin: 0; font-family: var(--font-mono); font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.vars dd .muted { font-weight: 400; }
+
+/* A configuration file whose values can be changed in place. */
+.conf { border-top: 1px solid var(--line); align-self: start; }
+.conf label { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px 12px; align-items: center; padding: 5px 0 5px 10px; border-bottom: 1px solid var(--line); border-left: 4px solid transparent; font: 14px/1.35 var(--font-mono); overflow-wrap: anywhere; }
+.conf label.on { border-left-color: var(--accent); background: var(--panel); }
+.conf select { width: 100%; min-height: 44px; padding: 6px 8px; border: 1px solid var(--line-strong); border-radius: var(--r-field); background: var(--field-bg); color: var(--ink); font: 14px var(--font-mono); }
+@media (max-width: 480px) { .conf label { grid-template-columns: minmax(0, 1fr); } }
+
+/* The buttons of one server stay inside its box. */
+.node .stack .btn { width: 100%; white-space: normal; }

@@ -1,0 +1,98 @@
+{
+ "title": "rdbSaveBackground(): one call, two processes",
+ "file": "rdb.c",
+ "symbol": "rdbSaveBackground",
+ "line": 2352,
+ "intro": "A client sent BGSAVE. There were 25 changes since the last snapshot.",
+ "lines": [
+  "int rdbSaveBackground(int req, char *filename, rdbSaveInfo *rsi, int rdbflags) {",
+  "    pid_t childpid;",
+  "",
+  "    if (hasActiveChildProcess()) return C_ERR;",
+  "    server.stat_rdb_saves++;",
+  "",
+  "    server.dirty_before_bgsave = server.dirty;",
+  "    server.lastbgsave_try = time(NULL);",
+  "",
+  "    if ((childpid = redisFork(CHILD_TYPE_RDB)) == 0) {",
+  "        int retval;",
+  "",
+  "        /* Child */",
+  "        redisSetProcTitle(\"redis-rdb-bgsave\");",
+  "        redisSetCpuAffinity(server.bgsave_cpulist);",
+  "        retval = rdbSave(req, filename,rsi,rdbflags);",
+  "        if (retval == C_OK) {",
+  "            sendChildCowInfo(CHILD_INFO_TYPE_RDB_COW_SIZE, \"RDB\");",
+  "        }",
+  "        exitFromChild((retval == C_OK) ? 0 : 1, 0);",
+  "    } else {",
+  "        /* Parent */",
+  "        if (childpid == -1) {",
+  "            server.lastbgsave_status = C_ERR;",
+  "            serverLog(LL_WARNING,\"Can't save in background: fork: %s\",",
+  "                strerror(errno));",
+  "            return C_ERR;",
+  "        }",
+  "        serverLog(LL_NOTICE,\"Background saving started by pid %ld\",(long) childpid);",
+  "        server.rdb_save_time_start = time(NULL);",
+  "        server.rdb_child_type = RDB_CHILD_TYPE_DISK;",
+  "        return C_OK;",
+  "    }",
+  "    return C_OK; /* unreached */",
+  "}"
+ ],
+ "steps": [
+  {
+   "from": 4,
+   "to": 5,
+   "note": "Is there already a child process? Then this must wait. There is never more than one.",
+   "vars": {
+    "child process": "no"
+   }
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "note": "Remember the 25 changes. They will be in the snapshot. Changes that come later will not.",
+   "vars": {
+    "dirty": "25",
+    "dirty_before_bgsave": "25"
+   }
+  },
+  {
+   "from": 10,
+   "to": 10,
+   "note": "This line starts the child process. From here on, two processes run the same code. The child gets the answer 0, and the parent gets the number of the child.",
+   "vars": {
+    "in the child": "0",
+    "in the parent": "4711"
+   }
+  },
+  {
+   "from": 13,
+   "to": 20,
+   "note": "This is what the child does: it writes the file and then ends. It never comes back to the clients.",
+   "vars": {
+    "who": "the child"
+   }
+  },
+  {
+   "from": 22,
+   "to": 28,
+   "note": "This is the parent. If the child could not start, there is an error in the log. All went well here.",
+   "vars": {
+    "who": "the parent",
+    "childpid": "4711"
+   }
+  },
+  {
+   "from": 29,
+   "to": 32,
+   "note": "The parent notes the time and goes back to its clients. Later, serverCron() will notice that the child is done.",
+   "vars": {
+    "who": "the parent",
+    "gives back": "C_OK"
+   }
+  }
+ ]
+}

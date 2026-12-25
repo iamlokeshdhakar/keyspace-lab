@@ -1,0 +1,114 @@
+{
+ "title": "zslInsertNode(): a new node in the skip list",
+ "file": "t_zset.c",
+ "symbol": "zslInsertNode",
+ "line": 275,
+ "intro": "The list holds al 10, bo 20, cy 30 and di 40. Only bo is also on the upper level. The new node ca with the score 25 will be on both levels.",
+ "lines": [
+  "    /* Find the position where this node should be inserted */",
+  "    x = zsl->header;",
+  "    for (i = zsl->level-1; i >= 0; i--) {",
+  "        /* store rank that is crossed to reach the insert position */",
+  "        rank[i] = i == (zsl->level-1) ? 0 : rank[i+1];",
+  "        while (zslCompareWithNode(score, ele, x->level[i].forward) > 0) {",
+  "            rank[i] += zslGetNodeSpanAtLevel(x, i);",
+  "            x = x->level[i].forward;",
+  "        }",
+  "        update[i] = x;",
+  "    }",
+  "",
+  "    /* Update skiplist level if needed */",
+  "    if (level > zsl->level) {",
+  "        for (i = zsl->level; i < level; i++) {",
+  "            rank[i] = 0;",
+  "            update[i] = zsl->header;",
+  "            zslSetNodeSpanAtLevel(update[i], i, zsl->length);",
+  "        }",
+  "        zsl->level = level;",
+  "        zslGetNodeInfo(zsl->header)->levels = level;",
+  "    }",
+  "",
+  "    /* Insert the node at the found position */",
+  "    for (i = 0; i < level; i++) {",
+  "        node->level[i].forward = update[i]->level[i].forward;",
+  "        update[i]->level[i].forward = node;",
+  "",
+  "        /* update span covered by update[i] as node is inserted here */",
+  "        zslSetNodeSpanAtLevel(node, i, zslGetNodeSpanAtLevel(update[i], i) - (rank[0] - rank[i]));",
+  "        zslSetNodeSpanAtLevel(update[i], i, (rank[0] - rank[i]) + 1);",
+  "    }",
+  "",
+  "    /* increment span for untouched levels */",
+  "    for (i = level; i < zsl->level; i++) {",
+  "        zslIncrNodeSpanAtLevel(update[i], i, 1);",
+  "    }"
+ ],
+ "steps": [
+  {
+   "from": 2,
+   "to": 5,
+   "note": "Begin at the head of the list, on the upper level.",
+   "vars": {
+    "level i": "1",
+    "x": "head",
+    "rank[1]": "0"
+   }
+  },
+  {
+   "from": 6,
+   "to": 10,
+   "note": "The next node on this level is bo. 20 is less than 25, so go there. This link passes over 2 places, and Redis counts them. Then the level ends. Redis remembers bo, because its link must change.",
+   "vars": {
+    "level i": "1",
+    "x": "bo",
+    "rank[1]": "2",
+    "update[1]": "bo"
+   }
+  },
+  {
+   "from": 3,
+   "to": 11,
+   "note": "One level down, and still at bo. The next node is cy with 30. That is too far. So bo is the last node before the new one on this level, too.",
+   "vars": {
+    "level i": "0",
+    "x": "bo",
+    "rank[0]": "2",
+    "update[0]": "bo"
+   }
+  },
+  {
+   "from": 14,
+   "to": 22,
+   "note": "Is the new node higher than the list? Then there would be new levels. Here both have 2.",
+   "vars": {
+    "level": "2",
+    "zsl->level": "2"
+   }
+  },
+  {
+   "from": 25,
+   "to": 27,
+   "note": "On each level, ca takes over the link of bo, and bo now points to ca. All other nodes stay as they are.",
+   "vars": {
+    "level 0": "bo, ca, cy",
+    "level 1": "bo, ca"
+   }
+  },
+  {
+   "from": 30,
+   "to": 31,
+   "note": "Each link knows over how many places it passes. The old number is divided between the two new links.",
+   "vars": {
+    "from bo to ca": "1"
+   }
+  },
+  {
+   "from": 35,
+   "to": 37,
+   "note": "On higher levels, one link now passes over one more node. Here there are no higher levels.",
+   "vars": {
+    "rank of ca": "2, counted from 0"
+   }
+  }
+ ]
+}

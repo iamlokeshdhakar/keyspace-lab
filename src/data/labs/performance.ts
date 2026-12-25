@@ -67,4 +67,33 @@ export const PERFORMANCE: LabMeta[] = [
     },
     limits: "Reads come at random moments, but the same dice are rolled after every Reset. The database always needs the time that you set. A real one gets slower when it has a lot to do.",
   },
+  {
+    id: "cache-strategy",
+    variants: [["strategies", "Six ways to use a cache"], ["race", "Who comes first?"]],
+    title: "Cache and database",
+    module: 29,
+    mode: "Visual simulation",
+    blurb: "One price in a cache and in a database. Change it, break things, and look for old prices.",
+    goal: "Shows how a copy in the cache can become wrong, and which way of changing it is safe.",
+    start: {
+      strategies: 'Press "Read the price" twice, and then "Change the price". Read again.',
+      race: 'Press "Next step of A" twice, "Next step of B" twice, and then "Next step of A" once.',
+    },
+    limits: "There is only one price, and each step takes no time. The second view tries every possible order of the steps that you see. A real system has more steps, more programs and copies of the database.",
+  },
+  {
+    id: "lock",
+    variants: [["basic", "One lock, two workers"], ["fencing", "Numbers that only go up"], ["redlock", "Five servers decide"]],
+    title: "Only one at a time",
+    module: 31,
+    mode: "Visual simulation",
+    blurb: "Take a lock, let its owner fall asleep, break servers and clocks, and see who writes.",
+    goal: "Shows how two workers can think that they have the same lock, and what helps against it.",
+    start: {
+      basic: 'Press "A: take the lock", and then "B: take the lock".',
+      fencing: 'Press "A: take the lock", "A: stand still", and "Wait 5 seconds" twice. Then let B work.',
+      redlock: 'Press "A: take the lock". Read in the log how long the lock counts.',
+    },
+    limits: "A server answers after 5 ms. If one can't be reached, the workers wait 50 ms. The clocks of the workers are always right, and the clock of a server jumps only when you say so. For different clocks, the lab takes off 1% of the time and 2 ms.",
+  },
 ];

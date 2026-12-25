@@ -71,7 +71,7 @@ export const PROGRAMS: Part[] = [
     inside: [f("Since Redis 8, JSON, time series, search and the probabilistic types come with Redis.", "develop/whats-new/8-0: Existing ACL categories such as @read and @write now include commands for JSON, time series")],
     mind: [f("Long work can run in a thread of the module, while the client waits.", "module.c RM_BlockClient: Block a client in the context of a blocking command"), own("A mistake in a module can stop the whole server, because it runs in the same process.")],
     settings: [["loadmodule", "Load a module at the start.", "none"]],
-    lessons: ["json", "probabilistic", "time-series"], labs: ["json", "timeseries"],
+    lessons: ["json", "probabilistic", "time-series", "search-index", "src-modules"], labs: ["json", "timeseries", "search"],
   },
   {
     id: "pubsub", name: "Pub/Sub channels", layer: "programs", line: "Like a radio: who listens now, hears it.",

@@ -31,7 +31,7 @@ export const ACCESS: Part[] = [
     ],
     mind: [f("Protected mode keeps strangers out: a server with the default settings and no password answers only on the same computer.", "management/security: Redis enters a special mode called protected mode when it is executed with the default configuration")],
     settings: [["port", "The port for clients."], ["maxclients", "How many clients may be connected at the same time."], ["tcp-backlog", "How many new connections may wait in the operating system."], ["protected-mode", "Refuse other computers while there is no password and no fixed address."]],
-    lessons: ["client-connections", "problem-connections"], labs: ["buffers"],
+    lessons: ["client-connections", "problem-connections", "src-init"], labs: ["buffers"],
   },
   {
     id: "conn", name: "Client record", layer: "access", line: "What Redis remembers about one connection.",
@@ -110,7 +110,7 @@ export const ACCESS: Part[] = [
     inside: [f("Rules name commands or whole groups of them, and patterns for keys and channels.", "security/acl: Add all the commands in such category to be called by the user")],
     mind: [f("At the start, the default user needs no password and may do everything.", "security/acl: to access every possible key"), f("Users can stand in the settings file or in a file of their own.", "redis.conf: Using an external ACL file")],
     settings: [["aclfile", "A separate file with the users.", "none"], ["requirepass", "A password for the default user.", "none"]],
-    lessons: ["check-a-command"], labs: ["checks"],
+    lessons: ["check-a-command", "ops-security"], labs: ["checks"],
   },
   {
     id: "reply", name: "Reply buffer", layer: "access", line: "Answers that wait to be sent.",
