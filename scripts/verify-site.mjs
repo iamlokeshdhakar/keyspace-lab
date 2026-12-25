@@ -14,7 +14,8 @@ if (!existsSync(OUT)) {
 const at = readFileSync(path.resolve(import.meta.dirname, "../src/site.ts"), "utf8").match(/^\s*url: "([^"]+)"/m)[1].replace(/\/$/, "");
 const pages = new Map();
 for (const f of readdirSync(OUT, { recursive: true }).map((x) => x.replaceAll("\\", "/"))) {
-  if (!f.endsWith(".html") || /(^|\/)_/.test(f)) continue;
+  // The countdown before the opening is no page of the site.
+  if (!f.endsWith(".html") || /(^|\/)_/.test(f) || f === "opening.html") continue;
   const doc = new JSDOM(readFileSync(path.join(OUT, f), "utf8")).window.document;
   pages.set(f === "index.html" ? "/" : `/${f.slice(0, -5)}`, { doc, ids: new Set([...doc.querySelectorAll("[id]")].map((e) => e.id)) });
 }

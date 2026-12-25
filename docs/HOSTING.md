@@ -6,9 +6,32 @@ The site runs on Vercel at the address in `src/site.ts`. This page says how to p
 
 1. Put the new files in the place of the old ones. If the project on Vercel is connected to a Git repository, replace the files there, commit them and push. `node_modules` and `.next` stay out of Git; `.gitignore` sees to that. If you use the command line, run `vercel --prod` in the folder with `package.json`.
 2. Vercel installs and builds by itself. Leave the preset on Next.js and every other setting as it is.
-3. Open the real address and look at the foot of the page, one lesson, `/robots.txt`, `/sitemap.xml` and `/llms.txt`.
+3. Open the real address. Before the opening it shows the countdown. After it, look at one lesson, `/robots.txt`, `/sitemap.xml` and `/llms.txt`.
 
 Delete files that the new version no longer has. The simplest way is to empty the folder first, except for the hidden folder `.git`, and to unpack the zip into it.
+
+## The countdown
+
+Until the moment in `opens` in `src/site.ts`, every address of the public site shows a countdown. Then the site opens by itself, for everybody at once and without a new build. A page that was left open changes to the site too.
+
+**How it works.** `src/proxy.ts` runs on the server before every page and asks the server's clock. Before the opening it sends the countdown instead of the page, so the clock and the time zone of a visitor don't matter. The page asks the server for its time and counts by that.
+
+**To look at the site before the opening,** add `?look=` and the word from `src/look.ts` to any address, for example `/labs?look=...`. It holds in that browser until the opening, and `?look=off` ends it. This is not a password: everybody with the link gets in, and so does everybody who can read the code, for example in a public repository. The program files of the site, without the lessons, can be downloaded by somebody who knows their exact names. On your own computer the site is always open, and `/opening` shows the countdown.
+
+**Search engines.**
+
+| | Before | After |
+|---|---|---|
+| Home page | The countdown, may be listed | The home page |
+| Every other page | The countdown, with "noindex" | The page, may be listed |
+| `robots.txt` | Lets everybody in, names no sitemap | Names the sitemap |
+| `sitemap.xml`, `llms.txt` | Not there (404) | There |
+
+All of this changes by itself. Hand in the sitemap in Search Console only after the opening.
+
+**To change or remove it.** Another date: change `opens`, build and deploy. No countdown: write `opens: ""`, build and deploy. After the opening the file `src/proxy.ts` still runs before every page and lets it through. To save that work, delete these when you deploy the next time: `src/proxy.ts`, `src/look.ts`, `src/app/opening/`, `src/components/Countdown.tsx`, `src/styles/opening.css` and `tests/opening.test.tsx`.
+
+It was tried on a server on one computer, also across the moment itself. It was not tried on Vercel.
 
 ## Visitor numbers
 
@@ -20,7 +43,7 @@ If no numbers come, look in the project settings under Environment Variables. Th
 
 ## Search engines
 
-Do this once, after the new version is online.
+Do this once, after the new version is online. Before the opening you can do steps 1 and 2. The rest has to wait until the site is open.
 
 1. Open [Google Search Console](https://search.google.com/search-console) and add the address as a **URL prefix**. The other kind, "Domain", needs a DNS entry, and an address that ends in `vercel.app` belongs to Vercel, so it doesn't work there.
 2. Choose **HTML tag** as the proof. Google shows a line with `content="..."`. Copy only the part between the quotes into `google` in `src/site.ts`, deploy again, and then press **Verify**.

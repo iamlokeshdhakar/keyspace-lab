@@ -6,7 +6,9 @@ import { labLook, moduleLook, type Hue } from "@/data/look";
 import { LAB_TITLES, LESSON_TITLES, MODULE_TITLES, PAGE_TITLES } from "@/data/titles";
 import { BASELINE } from "@/engine/redis";
 import { content, lessonById } from "@/lib/content";
+import { openingDay } from "@/lib/opening";
 import { plain } from "@/lib/path";
+import { SITE } from "@/site";
 
 /** What the world outside sees of a page. Search results, shared links and their pictures, the sitemap, structured data and llms.txt all read it from here. */
 export interface PageInfo {
@@ -98,5 +100,18 @@ export function pageInfo(at: string): PageInfo {
   if (!p) throw new Error(`src/lib/pages.ts does not know the page ${at}`);
   return p;
 }
+/** The countdown before the opening. It is no page of the site, so it isn't in the list. */
+export const OPENING: PageInfo = {
+  path: "/opening",
+  kind: "home",
+  title: `${SITE.name}: a free Redis course, opens ${openingDay()}`,
+  name: "Opening",
+  label: "Free online course",
+  heading: ["Learn Redis by trying it", `Opens ${openingDay()}`],
+  hue: "lilac",
+  art: "clock",
+  description: `A free Redis course in plain English opens here on ${openingDay()}: ${content.lessons.length} short lessons and ${LABS.length} labs that run in your browser. No sign-up.`,
+  above: [],
+};
 /** Where the build puts the picture of a page. */
 export const pictureOf = (at: string) => `/share${at === "/" ? "/home" : at}.png`;

@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSelectedLayoutSegment } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { BASELINE } from "@/engine/redis";
 import { lessonContext, READY_LESSONS } from "@/data/curriculum";
@@ -205,6 +205,9 @@ export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname() ?? "/";
   // A lesson brings its own bar and its own way on.
   const lesson = path.startsWith("/learn/") && !!lessonContext(path.slice(7).replace(/\/$/, ""));
+  // The countdown stands alone. It answers under every address, so the address can't tell.
+  const waiting = useSelectedLayoutSegment() === "opening";
+  if (waiting) return <main id="content">{children}</main>;
   return (
     <>
       <button type="button" className="skip" onClick={() => document.getElementById("content")?.focus()}>

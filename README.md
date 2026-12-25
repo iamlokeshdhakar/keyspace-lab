@@ -59,11 +59,13 @@ Any host for Next.js can run it. If you make it public, read the trademark rules
 
 Its public address stands in `src/site.ts`, in the line `url`. Change it there if the site moves, and build again. The sitemap, the pictures of shared links and `llms.txt` are made from it.
 
+Until the moment in the line `opens`, the public site shows a countdown and then opens by itself. On your own computer the site is always open.
+
 `docs/HOSTING.md` has the steps for Vercel, the visitor numbers, Google Search Console and a move to another address.
 
 ## What the site stores
 
-Your progress and your choice of light or dark are saved only in your browser. The site sets no cookies and sends nothing that you type to a server.
+Your progress and your choice of light or dark are saved only in your browser. The site sets no cookies for its visitors and sends nothing that you type to a server.
 
 On Vercel, the site counts page views and visitors with Vercel Web Analytics: the page, the time, the website somebody came from, the rough location, the system, the browser and the kind of device. There are no custom events, and everything after `?` or `#` in an address is cut off. On your own computer, or on a host that is not Vercel, nothing is loaded and nothing is counted. The code is `src/components/Visits.tsx`. To stop counting, take `<Visits />` out of `src/app/layout.tsx`.
 

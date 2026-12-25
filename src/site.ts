@@ -7,6 +7,13 @@ export const SITE = {
    */
   url: "https://keyspace-lab.vercel.app",
   /**
+   * THE OPENING. Until this moment every address of the public site shows the countdown, and then the site opens by itself, without a new build.
+   * It is one moment for the whole world: date, time and the distance to UTC, which is +05:30 for India. While it is empty, there is no countdown.
+   */
+  opens: "2027-01-01T00:00:00+05:30",
+  /** The name of that time zone, as the countdown says it. */
+  opensZone: "India time",
+  /**
    * The code that proves to Google Search Console and Bing Webmaster Tools that the site is yours. They call it "HTML tag" or "meta tag". Only the part inside content="...".
    * It is public anyway, and it stands on the home page only.
    */

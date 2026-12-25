@@ -318,6 +318,7 @@ You asked for one module at a time, so the roadmap is a queue. A module is finis
 | Architecture | How Redis is built inside: an interactive diagram with nine views, a panel for each of 92 components, 16 questions step by step, all of it as text, a list of what the documentation leaves open, all sources | Done |
 | Visitor numbers | Vercel Web Analytics: page views and visitors, no cookies, no custom events. Loaded only in a build on Vercel. The steps are in `docs/HOSTING.md` | Done. Analytics has to be enabled in Vercel |
 | Ready for the public | `robots.txt`, a sitemap, `llms.txt`, a title and description for each page, pictures for shared links, icons, facts for search engines, a helpful 404 page, safety headers, and a check of all finished pages | Done. Opens on 1 January 2027 |
+| Countdown | Every address shows it until the opening on 1 January 2027, India time. The server opens the site by itself | Done. Not tried on Vercel yet |
 | Check of the live site in a browser | 32 faults found and changed, see `docs/ACCURACY.md` | Done. The new version needs one more look |
 | 12 more projects | One by one, with the module they build on | Planned |
 | Real Redis sandbox | Section 7 | Designed. Needs hosting |

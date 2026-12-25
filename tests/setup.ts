@@ -11,7 +11,7 @@ HTMLDialogElement.prototype.showModal = function () {
 HTMLDialogElement.prototype.close = function () {
   this.open = false;
 };
-vi.mock("next/navigation", () => ({ usePathname: () => "/learn" }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/learn", useSelectedLayoutSegment: () => null }));
 afterEach(() => {
   cleanup();
   setReading("steps");

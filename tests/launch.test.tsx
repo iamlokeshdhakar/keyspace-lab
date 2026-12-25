@@ -37,12 +37,12 @@ describe("the address of the site", () => {
 describe("titles and descriptions", () => {
   it("exist for every page of the site", () => {
     const files = globSync("src/app/**/page.tsx").map((f) => f.replaceAll("\\", "/").slice("src/app".length, -"/page.tsx".length) || "/");
-    expect(files.filter((f) => !f.includes("[")).sort()).toEqual(pages.filter((p) => p.kind === "home" || p.kind === "page").map((p) => p.path).sort());
+    expect(files.filter((f) => !f.includes("[") && f !== "/opening").sort()).toEqual(pages.filter((p) => p.kind === "home" || p.kind === "page").map((p) => p.path).sort());
     expect(pages).toHaveLength(Object.keys(PAGE_TITLES).length + MODULES.length + READY_LESSONS.length + LABS.length);
     expect(Object.keys(MODULE_TITLES)).toEqual(MODULES.map((m) => m.slug));
     expect(Object.keys(LAB_TITLES).sort()).toEqual(LABS.map((l) => l.id).sort());
     expect(Object.keys(LESSON_TITLES).filter((id) => !lessonById(id))).toEqual([]);
-    for (const f of globSync("src/app/**/page.tsx")) expect(readFileSync(f, "utf8"), f).toMatch(/meta\([\s\S]*<Facts path=/);
+    for (const f of globSync("src/app/**/page.tsx").filter((x) => !x.includes("opening"))) expect(readFileSync(f, "utf8"), f).toMatch(/meta\([\s\S]*<Facts path=/);
   });
   it("name Redis, are short enough, and appear only once", () => {
     for (const p of pages) {

@@ -1,0 +1,39 @@
+/* The countdown before the opening. Lilac by day, night with coloured fireworks in the dark. */
+.opening { --sky: #c5c0ed; --line-of: #22221f; --h0: #3149d8; --h1: #22221f; --h2: #a93a1c; position: relative; isolation: isolate; min-height: 100vh; min-height: 100dvh; overflow: hidden; background: var(--sky); color: #22221f; --ink: #22221f; --ink-2: #3f3d4c; --accent: #3149d8; --bg-2: rgb(255 255 255 / 0.35); }
+:root[data-theme="dark"] .opening { --sky: #20201f; --h0: #c5c0ed; --h1: #e9cb87; --h2: #ffab95; color: #f2eee7; --ink: #f2eee7; --ink-2: #c7c4bc; --accent: #a89ff1; --bg-2: #2d2d2a; }
+.opening p { margin: 0; }
+.opening-in { position: relative; z-index: 1; display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; max-width: calc(1480px + 2 * var(--gutter)); margin-inline: auto; padding: clamp(16px, 2.4vw, 30px) var(--gutter); }
+.opening header { display: flex; align-items: center; justify-content: space-between; }
+.opening-say { display: grid; justify-items: start; gap: clamp(14px, 2.3vh, 24px); width: min(62%, 860px); margin-block: auto; padding-block: 28px; }
+.opening h1 { font-size: clamp(32px, min(4.5vw, 8.4vh), 68px); line-height: 1.02; letter-spacing: -0.062em; }
+.clock { display: flex; flex-wrap: wrap; gap: 8px clamp(16px, 2.6vw, 42px); }
+.clock > span { display: grid; justify-items: start; }
+.clock b { min-width: 2ch; font: 800 clamp(52px, min(7.6vw, 15vh), 118px)/1 var(--font-display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.clock small { font: 600 12px/1.4 var(--font-text); letter-spacing: 0.08em; text-transform: uppercase; }
+.ttl-line { min-width: min(320px, 100%); padding: 12px 18px; border-radius: var(--r-tile); background: #20201f; color: #f2eee7; font: 15px/1.6 var(--font-mono); font-variant-ligatures: none; font-variant-numeric: tabular-nums; }
+:root[data-theme="dark"] .ttl-line { background: #181817; box-shadow: inset 0 0 0 1px #45443f; }
+.ttl-line p + p { color: #e9cb87; }
+.ttl-line p > span { color: #a89ff1; }
+.opening-what { max-width: 52ch; font: 400 clamp(17px, 1.4vw, 20px)/1.42 var(--font-display); letter-spacing: -0.02em; }
+.opening .small { max-width: 74ch; color: var(--ink-2); }
+.opening-foot { font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+html:not(.js) .needs-js, html.js .without-js { display: none; }
+
+.works { position: absolute; z-index: 0; right: calc(var(--gutter) - 10px); top: 50%; width: min(38vw, 76vh, 640px); height: auto; transform: translateY(-50%); }
+.burst { stroke: var(--h0); stroke-width: 1.6; animation: burst 5.6s ease-out infinite; }
+.burst.h1 { stroke: var(--h1); animation-delay: -1.9s; }
+.burst.h2 { stroke: var(--h2); animation-delay: -3.7s; }
+.burst .solid { fill: var(--h0); stroke: none; }
+.burst.h1 .solid { fill: var(--h1); }
+.burst.h2 .solid { fill: var(--h2); }
+.burst .trail { stroke-dasharray: 3 7; opacity: 0.5; }
+@keyframes burst { 0% { transform: scale(0.12); opacity: 0; } 14% { opacity: 1; } 30% { transform: scale(1); } 80% { transform: scale(1.03); opacity: 1; } 100% { transform: scale(1.08); opacity: 0; } }
+@media (max-width: 900px) {
+  .opening-say { width: auto; margin-block: 0; padding-block: clamp(26px, 5vh, 56px) 24px; }
+  .works { position: static; order: 1; display: block; width: min(64vw, 34vh); margin: 0 auto 18px; transform: none; }
+  .opening { display: flex; flex-direction: column; }
+  .opening-in { min-height: 0; flex: 1; }
+  .opening-foot { margin-top: auto; }
+}
+@media (max-width: 480px) { .clock { justify-content: space-between; width: 100%; gap: 8px; } .clock b { font-size: clamp(42px, 15vw, 60px); } }
+@media (prefers-reduced-motion: reduce) { .burst { animation: none; } }
