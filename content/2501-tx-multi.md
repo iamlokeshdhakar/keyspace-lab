@@ -10,9 +10,7 @@ objectives:
 concepts:
 - Transaction
 - MULTI
-- Atomic
 - Pipelining
-- Main thread
 ---
 ## problem: Half a payment
 

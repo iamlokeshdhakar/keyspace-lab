@@ -11,9 +11,7 @@ concepts:
 - Listpack
 - Hash table
 - O(1)
-- Main thread
 - TTL
-- Millisecond
 ---
 ## problem: One command stops the shop
 
@@ -55,8 +53,8 @@ The answer has two parts. First comes a number, the [[cursor]]. Then come the fi
 
 ```text
 1) "327680"
-2) 1) "user:4711"
-   2) "value711"
+2) 1) "product:4711"
+   2) "19.90"
    ...
 ```
 

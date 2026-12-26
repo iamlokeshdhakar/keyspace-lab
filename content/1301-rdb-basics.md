@@ -10,7 +10,6 @@ objectives:
 concepts:
 - Snapshot
 - Save rule
-- Child process
 - Backup
 - Cache
 ---

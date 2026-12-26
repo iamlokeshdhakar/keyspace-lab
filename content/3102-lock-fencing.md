@@ -10,7 +10,6 @@ concepts:
 - Lock
 - Lease
 - Fencing token
-- Atomic
 ---
 ## problem: Back from a long sleep
 
@@ -81,10 +80,10 @@ The storage has to check the number. In a database, that's one more condition:
 
 ```text
 UPDATE reports SET text = '...', number = 34
-WHERE id = 7 AND number < 34
+WHERE id = 7 AND number <= 34
 ```
 
-If the answer is "0 rows changed", somebody newer was there.
+The sign `<=` also lets the worker write a second time with the same number. If the answer is "0 rows changed", somebody newer was there.
 
 In a cluster, [both keys must have the same slot](/learn/lua-cluster). That's why `{report}` is in both names.
 

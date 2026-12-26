@@ -10,8 +10,8 @@ objectives:
 concepts:
 - Script
 - Main thread
-- Snapshot
-- Slow log
+- Threshold
+- Command
 ---
 ## problem: Everything stands still
 
@@ -68,7 +68,7 @@ And `INCR` is one of the quickest commands. If each step deletes a big key, it t
 4. The server stops without saving. Everything since the last save is gone.
 :::
 
-We tried all of this on a real server, with the same answers.
+A real server gives the same answers.
 
 ## application: Cut the job into parts
 

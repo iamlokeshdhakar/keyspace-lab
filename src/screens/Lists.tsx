@@ -86,6 +86,7 @@ export function LabScreen({ id }: { id: string }) {
   const m = MODULES.find((x) => x.n === meta?.module);
   if (!meta || !m) return null;
   const next = LABS[(LABS.indexOf(meta) + 1) % LABS.length]!;
+  const mode = meta.modes?.[v] ?? meta.mode;
   /** Its own module, and every module that has no other lab. */
   const homes = MODULES.filter((x) => x === m || (x.labIds.length > 0 && x.labIds.every((l) => l === id)));
   return (
@@ -101,8 +102,8 @@ export function LabScreen({ id }: { id: string }) {
           <div>
             <p>{meta.blurb}</p>
             <details className="real">
-              <summary>{meta.mode}. What is real here?</summary>
-              <p>{MODE[meta.mode]}</p>
+              <summary>{mode}. What is real here?</summary>
+              <p>{MODE[mode]}</p>
               <p>{meta.limits}</p>
             </details>
           </div>
@@ -178,7 +179,7 @@ export function ChallengesScreen() {
   const list = IN_ORDER.filter((c) => (!module || lessonContext(c.lesson)?.module.n === module) && (f === "all" || !p.challenges[c.id] || c.id === open));
   return (
     <div className="wrap page">
-      <PageHead label="Challenges" right={`${solved} of ${CHALLENGES.length} solved`} title="Redis exercises" light="Checked for you">
+      <PageHead label="Challenges" right={`${solved} of ${CHALLENGES.length} solved`} title="Redis exercises" light="See at once if you are right">
         Press a title to open the exercise. The page tells you if your answer is right, and you can try as often as you like. They are in the same order as the lessons. Read the lesson first if you are new to the topic.
       </PageHead>
       <div className="row end">

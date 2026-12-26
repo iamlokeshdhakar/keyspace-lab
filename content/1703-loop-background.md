@@ -13,7 +13,6 @@ concepts:
 - Child process
 - Fork
 - fsync
-- jemalloc
 ---
 ## problem: Deleting is slow, too
 

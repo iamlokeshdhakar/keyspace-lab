@@ -112,7 +112,7 @@ And always write a `PREFIX`. Without it, the index follows every hash on the ser
 
 This part is for people who like to read code. You don't need it for the questions.
 
-The search part is a module with its own source code, in another repository. This site has read its documentation, not its code. But in the source of Redis you can see the door that it uses:
+The search part is a module with its own source code, in another repository. This lesson follows its documentation. In the source of Redis you can see the door that it uses:
 
 - A module can ask for messages about changes with `RM_SubscribeToKeyspaceEvents()`.
 - After a change, `moduleNotifyKeyspaceEvent()` calls every module that asked. This happens before the client gets its answer.

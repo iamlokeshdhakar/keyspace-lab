@@ -3,6 +3,7 @@ import { useReducer, useState } from "react";
 import { Btn, LabFrame, Log, Range, Seg, Stats } from "@/components/ui";
 import { fmtBytes } from "@/engine/sizes";
 import { initVisits, nextMove, VISIT_BYTES, visitsReducer, type Design, type Who } from "@/sims/visits";
+import { plural } from "@/lib/words";
 
 const DESIGNS: [Design, string][] = [["opaque", "Read the whole list, then write it back"], ["checked", "The same, but check for changes first"], ["list", "A Redis list"]];
 const CODE: Record<Design, string> = {
@@ -41,7 +42,7 @@ export function VisitsLab() {
         <header>
           <b>The saved list</b>
           <span className="muted small">
-            {s.stored.length} of at most {s.keep} visits
+            {s.stored.length} of at most {plural(s.keep, "visit")}
           </span>
         </header>
         <div className="chips">

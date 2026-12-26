@@ -21,5 +21,5 @@ export function reportsLink(raw: string = SITE.reports): string | undefined {
   if (!to) return undefined;
   if (/^https:\/\/\S+$/.test(to)) return to;
   if (/^[^\s@/]+@[^\s@/]+\.[^\s@/]+$/.test(to)) return `mailto:${to}?subject=${encodeURIComponent(`Mistake on ${SITE.name}`)}`;
-  throw new Error(`"reports" in src/site.ts is "${raw}". Use an email address, or a page that starts with https://.`);
+  throw new Error(`The address for reports is "${raw}". Use an email address, or a page that starts with https://.`);
 }

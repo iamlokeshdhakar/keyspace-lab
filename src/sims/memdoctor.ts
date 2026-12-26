@@ -154,6 +154,6 @@ export function doctor(s: MemScenario): DoctorCheck[] {
     { id: "procrss", label: "Much memory outside the allocator", value: `${r2(m.rss_overhead_ratio)}, ${mb(m.rss_overhead_bytes)}`, rule: "rss_overhead_ratio is above 1.1, with more than 10 MB", fired: m.rss_overhead_ratio > 1.1 && m.rss_overhead_bytes > 10 * MB },
     { id: "clientbuf", label: "Clients need much memory", value: `${Math.round(perClient / 1024).toLocaleString("en-US")} KB for each`, rule: "more than 200 KB for each client, on average", fired: perClient > 200 * 1024 },
     { id: "replicabuf", label: "Replicas need much memory", value: mb(m.mem_clients_slaves), rule: "more than 10 MB in the buffers for replicas", fired: s.replicas > 0 && m.mem_clients_slaves > 10 * MB },
-    { id: "scripts", label: "Many stored scripts", value: String(s.scripts), rule: "more than 1000 scripts", fired: s.scripts > 1000 },
+    { id: "scripts", label: "Many stored scripts", value: s.scripts.toLocaleString("en-US"), rule: "more than 1,000 scripts", fired: s.scripts > 1000 },
   ];
 }

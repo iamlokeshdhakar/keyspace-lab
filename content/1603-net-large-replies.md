@@ -11,7 +11,6 @@ concepts:
 - Bandwidth
 - Latency
 - Output buffer
-- Big key
 ---
 ## problem: Redis is bored, but everything is slow
 
@@ -94,7 +93,9 @@ Cloud servers often have a limit for the network that depends on their size. A s
 
 This part is for people who like to read code. You don't need it for the questions.
 
-`addReplyBulk()` in `networking.c` puts a value into the answer. Small answers go into a buffer of 16 KB that each client has. If that is full, `_addReplyProtoToList()` adds more blocks to a list.
+`addReplyBulk()` in `networking.c` puts a value into the answer. Normally it copies the value into a buffer of 16 KB that each client has. If that is full, `_addReplyProtoToList()` adds more blocks to a list.
+
+A long text isn't copied. From 16 KB on, `tryAvoidBulkStrCopyToReply()` only writes down where the text is, and Redis sends it from there. With [[I/O threads]] this begins at 64 KB, and with seven or more of them it is done for every text that has a block of its own.
 
 `writeToClient()` sends at most 64 KB for one client in each turn, `NET_MAX_WRITES_PER_EVENT`. Then the next client gets its turn. So one huge answer doesn't stop the sending of all the others. But running the command did.
 

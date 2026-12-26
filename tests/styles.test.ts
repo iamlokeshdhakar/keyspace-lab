@@ -22,3 +22,14 @@ it("every screen that calls itself a page gets only the page's own rules", () =>
   expect(alone.has("page")).toBe(false);
   expect(selectors).toContain(".wrap.page");
 });
+it("the styles of the projects stay in the projects", () => {
+  // A chart was once called "ending", like the last step of a lesson, and cut that step off.
+  const own = readFileSync("src/styles/projects.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const heads = [...own.matchAll(/([^{}]+)\{/g)].flatMap((m) => m[1]!.trim().split(/,(?![^(]*\))/)).map((s) => s.trim()).filter((s) => s && !s.startsWith("@"));
+  expect(heads.length).toBeGreaterThan(20);
+  expect(heads.filter((s) => !/\.(p-|project)/.test(s))).toEqual([]);
+  const names = new Set(heads.flatMap((s) => [...s.matchAll(/\.((?:p-|project)[\w-]*)/g)].map((m) => m[1]!)));
+  const others = globSync("src/**/*.tsx").filter((f) => !/screens[\\/]projects|RateLimiter|ProjectPage/.test(f));
+  expect(others.length).toBeGreaterThan(50);
+  expect(others.flatMap((f) => [...readFileSync(f, "utf8").matchAll(/className=(?:"([^"]*)"|\{([^\n]*?)\}[\s>])/g)].flatMap((m) => (m[1] ?? m[2] ?? "").split(/[^\w-]+/)).filter((c) => names.has(c)).map((c) => `${f}: ${c}`))).toEqual([]);
+});

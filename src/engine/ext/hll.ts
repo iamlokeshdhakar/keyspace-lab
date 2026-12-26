@@ -263,7 +263,7 @@ export function registerHll(def: Def): void {
     }
     if (updated) {
       r.changed(a[1]);
-      if (!wasDense && isDense(b)) r.note(`The small (sparse) form would need more than ${max} bytes, the limit in hll-sparse-max-bytes. So Redis changed to the full (dense) form: 16,384 counters of 6 bits, ${DENSE_SIZE.toLocaleString("en-US")} bytes in total. It stays in that form.`);
+      if (!wasDense && isDense(b)) r.note(`The small (sparse) form would need more than ${max.toLocaleString("en-US")} bytes, the limit in hll-sparse-max-bytes. So Redis changed to the full (dense) form: 16,384 counters of 6 bits, ${DENSE_SIZE.toLocaleString("en-US")} bytes in total. It stays in that form.`);
     } else {
       r.note("None of the counters (registers) changed. Redis has seen these elements before, or they tell it nothing new for its estimate.");
     }

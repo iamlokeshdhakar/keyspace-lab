@@ -21,6 +21,9 @@ BLESS, Blessed key | A command that protects one key. Redis never deletes a prot
 Sample, Sampling | Looking at a few items that were picked at random, instead of at all of them. | You taste one spoon of soup and not the whole pot.
 Candidate pool, Eviction pool | A short list of at most 16 keys that Redis may delete next, the best choice first.
 OOM, Out of memory | There is no more room in memory. Redis writes these letters at the beginning of the error for refused commands.
+Heap | The part of its memory from which a program takes blocks while it runs, and to which it gives them back. | When you save a key, Redis takes a block from the heap. When you delete the key, it gives the block back.
+jemalloc | The allocator that comes with Redis on Linux. It hands out blocks of fixed sizes. | Redis asks for 34 bytes, and jemalloc gives it a block of 40.
+Peak memory, Peak | The highest value that `used_memory` ever had since the server started. | Today 3 GB, but last week 9 GB: the peak is 9 GB.
 
 ## Time
 
@@ -29,8 +32,8 @@ Active expiration, Active expire cycle | Redis looks for expired keys by itself,
 Jitter | A small random time that you add to a TTL, so that many keys don't expire at the same moment. | One key lives 3,612 seconds and the next one 3,847.
 Timestamp | A moment written as one number, usually the seconds since 1 January 1970. | 1700000000 is 14 November 2023.
 Keyspace notification | A message that Redis sends when something happens to a key, for example when it is deleted. You have to turn it on. | `expired`, sent when Redis deletes an expired key.
-Heap | The part of its memory from which a program takes blocks while it runs, and to which it gives them back. | When you save a key, Redis takes a block from the heap. When you delete the key, it gives the block back.
-jemalloc | The allocator that comes with Redis on Linux. It hands out blocks of fixed sizes. | Redis asks for 34 bytes, and jemalloc gives it a block of 40.
-Peak memory, Peak | The highest value that `used_memory` ever had since the server started. | Today 3 GB, but last week 9 GB: the peak is 9 GB.
+
+## Networking and speed
+
 Pub/Sub, Publish and subscribe | A way to send messages: one program sends a message to a channel, and everybody who listens to it at this moment gets it. Redis doesn't store the message. | It is like an announcement at a station.
 Channel | A name to which messages are sent. Programs listen to the channels that they need. | `SUBSCRIBE news` listens to the channel `news`.

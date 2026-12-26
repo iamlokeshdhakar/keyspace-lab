@@ -4,6 +4,7 @@ import { labById } from "@/data/labs";
 import { Title } from "./brand";
 import { MoreBelow } from "./MoreBelow";
 import { markLab } from "@/lib/progress";
+import { grouped } from "@/lib/words";
 
 export const LabContext = createContext<{ variant?: string; alone: boolean; run: number; restart?: () => void }>({ alone: false, run: 0 });
 
@@ -66,7 +67,7 @@ export function LabFrame({ id, title, onReset, wide = false, inside = false, chi
         <h3 className={alone && (!title || title === meta?.title) ? "sr" : ""}>
           <Title text={title ?? meta?.title ?? id} />
         </h3>
-        {!alone && <span className="tag">{meta?.mode}</span>}
+        {!alone && <span className="tag">{meta?.modes?.[variant ?? ""] ?? meta?.mode}</span>}
         {again}
       </div>
       {(meta?.goal || (alone && start)) && (
@@ -82,7 +83,7 @@ export function LabFrame({ id, title, onReset, wide = false, inside = false, chi
       {inside ? children : <LabParts wide={wide}>{children}</LabParts>}
       {!alone && (
         <p className="lab-foot">
-          <strong>What is simplified here:</strong> {meta?.limits}
+          <strong>{meta?.variants ? "What is simplified in this lab and its other versions:" : "What is simplified here:"}</strong> {meta?.limits}
         </p>
       )}
       <MoreBelow lab={root} />
@@ -178,7 +179,7 @@ export function Stats({ items }: { items: [string, ReactNode, ("good" | "bad")?]
     <div className="stats">
       {items.map(([label, v, tone]) => (
         <div key={label} className={`stat ${tone ?? ""}`}>
-          <b>{v}</b>
+          <b>{typeof v === "number" ? v.toLocaleString("en-US") : typeof v === "string" ? grouped(v) : v}</b>
           <span>{label}</span>
         </div>
       ))}
@@ -213,8 +214,8 @@ export function Log({ entries, unit }: { entries: { at?: number; text: string; k
         {entries
           .map((e, i) => (
             <li key={i}>
-              {e.at !== undefined && unit && <span className="at">{unit(e.at)}</span>}
-              <span className={e.kind}>{e.text}</span>
+              {e.at !== undefined && unit && <span className="at">{grouped(unit(e.at))}</span>}
+              <span className={e.kind}>{grouped(e.text)}</span>
             </li>
           ))
           .reverse()}

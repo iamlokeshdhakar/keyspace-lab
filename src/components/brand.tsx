@@ -16,14 +16,25 @@ export function Title({ text, light, accent = false }: { text: string; light?: s
     </>
   );
 }
+/** The name of a program stays on one line: redis-cli. */
+const whole = (t: string) =>
+  t.split(/(redis-\w+)/).map((x, i) =>
+    i % 2 ? (
+      <span key={i} style={{ whiteSpace: "nowrap" }}>
+        {x}
+      </span>
+    ) : (
+      x
+    ),
+  );
 function Stopped({ text, accent }: { text: string; accent: boolean }) {
   const t = text.replace(/\.$/, "");
-  if (/[?!…]$/.test(t)) return t;
+  if (/[?!…]["”]?$/.test(t)) return whole(t);
   // The last word and the stop stay on one line.
   const cut = t.lastIndexOf(" ") + 1;
   return (
     <>
-      {t.slice(0, cut)}
+      {whole(t.slice(0, cut))}
       <span style={{ whiteSpace: t.length - cut > 22 ? undefined : "nowrap" }}>
         {t.slice(cut)}
         <span className={accent ? "stop" : undefined}>.</span>

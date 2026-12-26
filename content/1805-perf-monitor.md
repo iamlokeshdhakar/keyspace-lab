@@ -12,8 +12,6 @@ concepts:
 - Fork
 - fsync
 - Slow log
-- Active expiration
-- Hit rate
 ---
 ## problem: Slow, but no command is to blame
 
@@ -100,7 +98,7 @@ You don't need a hundred diagrams. Ask `INFO` once in a minute and keep these nu
 | `rdb_last_bgsave_status`, `aof_last_write_status` | Is saving fine? |
 | `master_link_status` on a replica | Is the copy connected? |
 
-Most of them only count up. So look at how much they grow in a minute, not at the number itself.
+`rejected_connections`, `keyspace_hits`, `keyspace_misses` and `evicted_keys` only count up. For these four, look at how much they grow in a minute, not at the number itself.
 
 And measure p99 in your own program. No number inside Redis can replace it.
 

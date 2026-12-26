@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { LabFrame, Range, Seg, Stats } from "@/components/ui";
 import { clock, evaluate, METRICS, SAMPLES, STEP_MIN, type Rule } from "@/sims/alerts";
+import { plural } from "@/lib/words";
 
 const W = 720;
 const H = 200;
@@ -28,7 +29,7 @@ export function AlertsLab() {
         <Range label="Alarm from" value={rule.threshold} min={m.step} max={m.max} step={m.step} unit={m.unit} onChange={(threshold) => set({ threshold })} />
         <Range label="For at least" value={rule.hold} min={0} max={60} step={STEP_MIN} unit=" min" onChange={(hold) => set({ hold })} />
       </div>
-      <svg className="plot" viewBox={`0 0 ${W} ${H + 40}`} role="img" aria-label={`${m.name} over a day. ${s.firings.length} alarms, ${s.falseAlarms} of them for nothing.`}>
+      <svg className="plot" viewBox={`0 0 ${W} ${H + 40}`} role="img" aria-label={`${m.name} over a day. ${plural(s.firings.length, "alarm")}, ${s.falseAlarms} of them for nothing.`}>
         {m.problems.map((p) => (
           <g key={p.from}>
             <rect x={x(p.from)} y={0} width={x(p.to - p.from)} height={H} fill="var(--panel-2)" />

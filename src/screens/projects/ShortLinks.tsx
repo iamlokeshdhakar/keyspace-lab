@@ -181,8 +181,9 @@ export function ShortLinksScreen() {
         <P text="A program tries codes to find links. Most of these codes don't exist. They are never in Redis, so each one asks the database, and the cache doesn't help at all." />
         <Amounts
           label="Questions to the database for 10,000 wrong codes"
+          full={10_000}
           items={[
-            { name: "The same wrong code", n: unknown === "no" ? 1 : unknown === "bloom" ? 100 : 10_000, text: unknown === "no" ? "1" : unknown === "bloom" ? "0 or all" : "10,000", bad: !unknown || unknown === "none" },
+            { name: "The same wrong code", n: unknown === "no" ? 1 : unknown === "bloom" ? 0 : 10_000, text: unknown === "no" ? "1" : unknown === "bloom" ? "0, rarely all" : "10,000", bad: !unknown || unknown === "none" },
             { name: "A new code each time", n: unknown === "bloom" ? 100 : 10_000, text: unknown === "bloom" ? "about 100" : "10,000", bad: unknown !== "bloom" },
           ]}
         />

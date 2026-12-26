@@ -13,7 +13,7 @@ export const PROGRAMMING: LabMeta[] = [
       race: 'Press "A sends GET balance" and then "B sends GET balance". Now finish both. Is the balance right?',
       guarantees: 'Press "Move 30 from alice to bob", and read the answers and the log.',
     },
-    limits: "You decide who sends the next command. On a real server, that depends on who arrives first. The rules and the bytes in the log are the real ones, and we compared them with Redis 7.0.15. In the lab, a crash always hits the end of the log.",
+    limits: "You decide who sends the next command. On a real server, that depends on who arrives first. The rules and the bytes in the log are the real ones. In the lab, a crash always hits the end of the log.",
   },
   {
     id: "script",
@@ -30,7 +30,7 @@ export const PROGRAMMING: LabMeta[] = [
       slow: 'Press "EVAL". Then ask as another client: press "PING".',
       cluster: 'Press "EVAL". If the answer is MOVED, send it to the server that it names.',
     },
-    limits: "The page has its own small Lua, which was compared with a real Redis 7.0.15. A few rare parts of Lua are missing. The clock stands still. A script with very many steps counts as one that never ends.",
+    limits: "The page has its own small Lua. A few rare parts of Lua are missing. The clock stands still. A script with very many steps counts as one that never ends.",
   },
   {
     id: "messaging",
@@ -66,6 +66,6 @@ export const PROGRAMMING: LabMeta[] = [
       semantic: 'Move "Similarity needed" up and down, and watch the cost.',
     },
     limits:
-      "The products, the vectors with two numbers and the similarities are invented. The search language has only its most important parts, without stems. Scores count words only, with the BM25 formula and the usual numbers 1.2 and 0.75. The vector search compares all products, so it never misses one. It follows the documentation of Redis Search and was not compared with a real server.",
+      "The products, the vectors with two numbers and the similarities are invented. The search language has only its most important parts, without stems. Scores count words only, with the BM25 formula and the usual numbers 1.2 and 0.75. The vector search compares all products, so it never misses one. It follows the documentation of Redis Search. A real server can answer differently in details.",
   },
 ];

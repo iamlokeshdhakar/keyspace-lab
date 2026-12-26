@@ -3,8 +3,9 @@ import { useMemo, useReducer, useState } from "react";
 import { Btn, LabFrame, Log, Pick, Range, Seg, Stats } from "@/components/ui";
 import { BENCH_CMDS, BENCH_DEFAULT, runBench, type BenchParams } from "@/sims/bench";
 import { BIG_KEY, commandstats, DEFAULT_HOT, DEFAULT_QUEUE, initSlow, md1WaitUs, offeredLoad, runHotkeys, runQueue, SLOW_COMMANDS, slowReducer, type HotParams, type Loop, type QueueParams } from "@/sims/workload";
+import { plural } from "@/lib/words";
 
-const us = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)} ms` : `${n.toFixed(0)} µs`);
+const us = (n: number) => (n >= 1000 ? `${(n >= 10000 ? Math.round(n / 1000).toLocaleString("en-US") : (n / 1000).toFixed(1))} ms` : `${n.toFixed(0)} µs`);
 const num = (n: number) => Math.round(n).toLocaleString("en-US");
 
 function Latency() {
@@ -120,16 +121,16 @@ function Slowlog() {
         </Btn>
       </div>
       <div>
-        <h4 style={{ fontSize: 15, marginBottom: 8 }}>SLOWLOG GET: {s.entries.length} entries, at most {s.maxLen}</h4>
+        <h4 style={{ fontSize: 15, marginBottom: 8 }}>SLOWLOG GET: {plural(s.entries.length, "entry", "entries")}, at most {s.maxLen}</h4>
         <div className="scroll" tabIndex={0} aria-label="Slow log entries">
           <table>
             <thead>
               <tr>
                 <th>Number</th>
-                <th>Time in µs</th>
+                <th style={{ textTransform: "none" }}>TIME IN µs</th>
                 <th>Command</th>
                 <th>Parts</th>
-                <th>Processor time in µs</th>
+                <th style={{ textTransform: "none" }}>PROCESSOR TIME IN µs</th>
               </tr>
             </thead>
             <tbody>
@@ -182,6 +183,8 @@ function Hotkeys() {
   const by = (k: (typeof r.truth)[number]) => (p.metric === "CPU" ? k.cpu : k.net);
   const total = p.metric === "CPU" ? r.allUs : r.allNet;
   const top = Math.max(1, ...r.reported.map((x) => x.value));
+  /** One part of the line, to explain it: "256=51". */
+  const bin = /(256)=(\d+)/.exec(r.keysizes[0]!) ?? /(\d+)=(\d+)/.exec(r.keysizes[0]!)!;
   return (
     <LabFrame id="workload" title="Which keys cost the most?" onReset={() => setP(DEFAULT_HOT)}>
       <div className="row">
@@ -231,7 +234,7 @@ function Hotkeys() {
             <div key={l}>{l}</div>
           ))}
         </div>
-        <p className="small muted" style={{ margin: "6px 0 0" }}>256=51 means: 51 strings have 256 to 511 bytes.</p>
+        <p className="small muted" style={{ margin: "6px 0 0" }}>{bin[0]} means: {plural(Number(bin[2]), "string has", "strings have")} {num(Number(bin[1]))} to {num(2 * Number(bin[1]) - 1)} bytes.</p>
       </div>
     </LabFrame>
   );
@@ -272,7 +275,7 @@ function Bench() {
           ["p50", us(r.p50)],
           ["p95", us(r.p95)],
           ["p99", us(r.p99)],
-          ["Time for all commands", r.seconds < 10 ? `${r.seconds.toFixed(2)} s` : `${r.seconds.toFixed(0)} s`],
+          ["Time for all commands", r.seconds < 10 ? `${r.seconds.toFixed(2)} s` : `${Math.round(r.seconds).toLocaleString("en-US")} s`],
         ]}
       />
       <div className="bars" role="img" aria-label={`The main thread is busy ${Math.round(r.thread * 100)}% of the time, and the network is ${Math.round(r.line * 100)}% full.`}>

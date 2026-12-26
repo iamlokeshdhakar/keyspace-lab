@@ -12,7 +12,6 @@ concepts:
 - Failover
 - Connection pool
 - Primary
-- Replica
 ---
 ## problem: Everything is repaired, and the shop is still broken
 

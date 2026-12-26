@@ -12,7 +12,6 @@ concepts:
 - Quorum
 - Subjectively down
 - Objectively down
-- Pub/Sub
 ---
 ## problem: Dead, or can I just not see it?
 

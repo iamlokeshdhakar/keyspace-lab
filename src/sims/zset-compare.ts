@@ -7,6 +7,7 @@ import { MiniRedis, type ZsetVal } from "@/engine/redis";
 import type { SkipNode, TraceHop } from "@/engine/skiplist";
 import { makeRng } from "@/engine/util";
 import type { ZNode } from "@/engine/zbtree";
+import { plural } from "@/lib/words";
 
 export type Order = "random" | "sorted";
 export interface Compared {
@@ -88,8 +89,8 @@ export function compareStores(n: number, order: Order, want: number): Compared {
     reads: [
       row("Read the score of one member (ZSCORE)", sum.name),
       row("Find the position of one member (ZRANK)", sum.rank),
-      row(`Read ${want} members by place (ZRANGE)`, sum.range),
-      row(`Read ${want} members by score (ZRANGE BYSCORE)`, sum.score),
+      row(`Read ${plural(want, "member")} by place (ZRANGE)`, sum.range),
+      row(`Read ${plural(want, "member")} by score (ZRANGE BYSCORE)`, sum.score),
     ],
     skipBytes: Math.round(old.r.keyMemory(old.kv) / n),
     treeBytes: Math.round(now.r.keyMemory(now.kv) / n),

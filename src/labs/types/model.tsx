@@ -68,7 +68,7 @@ export function ModelLab({ variant = "" }: { variant?: string }) {
           </div>
         )}
       </div>
-      {guess && <p className={`verdict ${right ? "ok" : "no"}`} style={{ margin: 0 }} aria-live="polite">{right ? "Yes, this one is the smallest." : "No, another one is smaller."} Now open the smallest one and read its weak point.</p>}
+      {guess && <p className={`verdict ${right ? "ok" : "no"}`} style={{ margin: 0 }} aria-live="polite">{right ? (rows.filter((r) => r.x.memory === least).length > 1 ? "Yes. More than one way needs this little memory." : "Yes, this one is the smallest.") : "No, another one is smaller."} Now open the smallest one and read its weak point.</p>}
       <Seg named label="Look at one way" value={cur.m.id} options={rows.map(({ m }) => [m.id, m.name] as const)} onChange={setPicked} />
       <Stats
         items={[

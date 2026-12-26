@@ -2,7 +2,7 @@
 title: "From start to stop: the life of a server"
 minutes: 13
 summary: When Redis starts, it reads its settings, opens its port and loads the saved data into memory. Only then does it answer normally. When you stop it in the right way, it saves the data first. When it is killed, everything since the last save is lost.
-versions: The log messages and the ways to stop were tried on a Redis 7.0.15 server, and compared with the source code of 8.12.2. Newer versions show a few more lines in the log.
+versions: The log messages are from Redis 7.0.15. They and the ways to stop are also in the source code of 8.12.2. Newer versions show a few more lines in the log.
 objectives:
 - Say what a server does between the start and "Ready"
 - Stop a server without losing data

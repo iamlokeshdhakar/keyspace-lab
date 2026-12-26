@@ -112,7 +112,7 @@ describe("lesson: stampedes, negative caching and warming", () => {
     click("Renew it early");
     expect(stat("Database queries")).toBe("5,470");
     click("Give the old value");
-    expect([stat("Database queries"), stat("Old values given")]).toEqual(["400", "1463"]);
+    expect([stat("Database queries"), stat("Old values given")]).toEqual(["400", "1,463"]);
     expect(Number(stat("Most in one second"))).toBeGreaterThan(100);
     expect(text()).toContain("100");
   });

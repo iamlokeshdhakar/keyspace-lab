@@ -11,7 +11,6 @@ concepts:
 - Pending entry
 - Acknowledge
 - Idempotent
-- Consumer group
 - Stream
 ---
 ## problem: Paid twice
@@ -106,7 +105,7 @@ This part is for people who like to read code. You don't need it for the questio
 - Since 8.4 there is a second order: by the time when they were given out. So `XREADGROUP ... CLAIM 60000` finds the oldest ones at once. It gives you old pending entries first, and then new ones.
 - With `XNACK`, a worker gives an entry back on purpose. It goes to the front, and somebody else can take it without waiting.
 
-We tried `XPENDING` and `XAUTOCLAIM` on a real server (7.0.15). `CLAIM`, `IDMP` and `XNACK` need newer versions. For them, the lab follows the source code.
+`XPENDING` and `XAUTOCLAIM` work since Redis 6.2 in the form that you see here. `CLAIM`, `IDMP` and `XNACK` need newer versions. For them, the lab follows the source code of 8.12.2.
 
 ## check: Check yourself
 

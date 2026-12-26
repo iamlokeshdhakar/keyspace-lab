@@ -60,7 +60,7 @@ The last byte of each entry is the [[back length]]. With it, Redis can also walk
 3. It replaces the entry with nothing. So one function can do three jobs.
 :::
 
-We tried this on the real server, too. With `RPUSH l 5 1000 9 redis`, the block has 21 bytes. Between `c3 e8 02` and `85` stands now `09 01`: the number 9, and its length.
+A real server shows this, too. With `RPUSH l 5 1000 9 redis`, the block has 21 bytes. Between `c3 e8 02` and `85` stands now `09 01`: the number 9, and its length.
 
 ## concept: A chain of small blocks
 

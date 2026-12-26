@@ -10,7 +10,6 @@ concepts:
 - Rehash
 - Bucket
 - Load factor
-- Main thread
 - Snapshot
 - Child process
 ---

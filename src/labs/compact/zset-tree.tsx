@@ -5,6 +5,7 @@ import { TreePages } from "@/components/views";
 import { compareStores, type Order } from "@/sims/zset-compare";
 import { hash32 } from "@/engine/util";
 import { ZTree, type Leaf, type ZNode } from "@/engine/zbtree";
+import { plural } from "@/lib/words";
 
 export function ZsetTreeLab({ variant = "tree" }: { variant?: string }) {
   return variant === "compare" ? <CompareLab /> : <TreeLab />;
@@ -36,7 +37,6 @@ function watch(tree: ZTree, f: () => void): string[] {
   return [...new Set(notes)].slice(-6);
 }
 const f = (n: number) => n.toLocaleString("en");
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 function TreeLab() {
   const [s, setS] = useState(() => boot());

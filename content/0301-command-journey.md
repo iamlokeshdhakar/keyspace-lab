@@ -12,7 +12,6 @@ concepts:
 - RESP
 - Main thread
 - Query buffer
-- Command table
 - Output buffer
 - Append-only file
 ---

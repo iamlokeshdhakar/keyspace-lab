@@ -1,7 +1,8 @@
 "use client";
 import { useReducer, useState } from "react";
 import { Btn, LabFrame, Range, Seg, Stats } from "@/components/ui";
-import { flowReducer, flowStart, runArch, WINDOW, type ArchEvent, type ArchMode, type ArchParams, type Place } from "@/sims/arch";
+import { flowReducer, flowStart, priceAt, runArch, WINDOW, type ArchEvent, type ArchMode, type ArchParams, type Place } from "@/sims/arch";
+import { plural } from "@/lib/words";
 
 const START: ArchParams = { requests: 400, readPct: 90, keys: 50, skew: 0.5, redisMs: 0.5, pgReadMs: 8, pgWriteMs: 10, ttl: 60, event: "none", outsidePct: 0, unsaved: 20 };
 const MODES: [ArchMode, string][] = [["pg", "PostgreSQL only"], ["cache", "PostgreSQL with Redis as a cache"], ["primary", "Redis only"]];
@@ -46,14 +47,14 @@ function Flow() {
               <b>{NODE[p][0]}</b>
               <span className="small muted">{cur?.from === p ? "sends" : cur?.to === p ? "receives" : ""}</span>
             </header>
-            <span className="mono small">{p === "app" ? (s.request || "waiting for a request") : `product:7 = ${(p === "pg" ? s.pg : s.redis) ?? "nothing"}`}</span>
+            <span className="mono small">{p === "app" ? (s.request || "waiting for a request") : `product:7 = ${priceAt(s, p) ?? "nothing"}`}</span>
           </div>
         ))}
       </div>
       <ol className="log" aria-live="polite" style={{ maxHeight: "none" }}>
         {s.legs.slice(0, s.at + 1).map((l, i) => (
           <li key={i}>
-            <span className="at" style={{ minWidth: 190 }}>
+            <span className="at" style={{ minWidth: 224 }}>
               {i + 1}. {NODE[l.from][0]} → {NODE[l.to][0]}
             </span>
             <span>
@@ -76,7 +77,7 @@ function Flow() {
         </p>
       )}
       <p className="small muted" style={{ margin: 0 }}>
-        The boxes show what each server has when the request is finished.
+        The boxes show what each server has at this step.
       </p>
     </LabFrame>
   );
@@ -165,14 +166,14 @@ function Load({ failure }: { failure: boolean }) {
       <Seg label="Design to look at" value={mode} options={MODES} onChange={setMode} />
       <div>
         <h4 style={{ marginBottom: 8 }}>Work for PostgreSQL over time: queries in every {WINDOW} requests</h4>
-        <div className="wave" style={{ height: 96 }} role="img" aria-label={`From ${Math.min(...cur.pgLoad)} to ${Math.max(...cur.pgLoad)} queries in every ${WINDOW} requests`}>
+        <div className="wave" style={{ height: 96 }} role="img" aria-label={`From ${Math.min(...cur.pgLoad)} to ${plural(Math.max(...cur.pgLoad), "query", "queries")} in every ${WINDOW} requests`}>
           {cur.pgLoad.map((n, i) => (
             <i key={i} style={{ height: `${(n / peak) * 100}%`, background: failure && i >= half ? "var(--fail)" : "var(--persist)" }} />
           ))}
         </div>
         {failure && (
           <p className="small muted" style={{ margin: "8px 0 0" }} aria-live="polite">
-            Before the server stopped, 50 requests caused {sum(before)} queries in PostgreSQL. After it, 50 requests caused {sum(next)}.
+            Before the server stopped, 50 requests caused {plural(sum(before), "query", "queries")} in PostgreSQL. After it, 50 requests caused {sum(next)}.
           </p>
         )}
       </div>

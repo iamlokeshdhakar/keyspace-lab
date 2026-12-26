@@ -146,7 +146,7 @@ export function lockReducer(s: LockState, a: LockAction): LockState {
         const other: Who = a.who === "A" ? "B" : "A";
         const clash = believes(x, other);
         if (clash) x = { ...x, violations: x.violations + 1 };
-        const how = multi ? `${got} of ${s.nodes.length} servers said OK, in ${elapsed} ms. The lock counts for ${s.ttl} - ${elapsed} - ${drift(s.ttl)} = ${validity} ms.` : `SET lock ${token} NX PX ${s.ttl} gives OK.`;
+        const how = multi ? `${got} of ${s.nodes.length} servers said OK, in ${elapsed} ms. The lock counts for ${s.ttl.toLocaleString("en-US")} - ${elapsed} - ${drift(s.ttl)} = ${validity.toLocaleString("en-US")} ms.` : `SET lock ${token} NX PX ${s.ttl} gives OK.`;
         return say(x, `${a.who} has the lock. ${how}${fence !== null ? ` INCR lock:number gives ${fence}.` : ""}${clash ? ` But ${other} thinks that it has the lock, too.` : ""}`, clash ? "bad" : "good");
       }
       // Failed: undo whatever was set, with the safe conditional delete.

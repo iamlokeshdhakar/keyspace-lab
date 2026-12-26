@@ -18,7 +18,7 @@ export function AboutScreen() {
           <Title text="What you can do here" />
         </h2>
         <p>
-          You can read {READY_LESSONS.length} short lessons, try {LABS.length} labs, solve {CHALLENGES.length} small exercises, look up every Redis command and design one real system. The course is for everybody who wants to understand Redis: students, developers and people who run it at work. For the first lessons you only need to know a little programming.
+          You can read {READY_LESSONS.length} short lessons, try {LABS.length} labs, solve {CHALLENGES.length} small exercises, look up every Redis command and design {PROJECTS.length} small systems. The course is for everybody who wants to understand Redis: students, developers and people who run it at work. For the first lessons you only need to know a little programming.
         </p>
         <p>
           The name comes from Redis. A <Link href="/glossary">keyspace</Link> is all the data in one Redis database: every key and its value.
@@ -33,21 +33,21 @@ export function AboutScreen() {
           When you type a command here, no real Redis server answers. A small copy of Redis, written for this site, runs in your browser. That is why nothing can break and nothing has to be installed.
         </p>
         <p>
-          We compared the copy with a real Redis server, version 7.0.15. Both got the same commands, chosen at random: more than 150,000 for the basic data types and 480,000 for the others. All answers were the same.
+          The copy follows the source code: it stores data in the same forms, changes them at the same sizes, and gives the same error messages. It has the commands that the lessons need, and not all of them.
         </p>
         <p>
-          The lessons describe a newer version, Redis {BASELINE}. What is new since version 7.0 was read in the source code of {BASELINE}. We did not test all of these newer parts on a real server. If your work depends on such a detail, please test it on your own server.
+          The lessons describe a newer version, Redis {BASELINE}. Your own server can have an older version or other settings. If your work depends on a detail, try it there first.
         </p>
       </section>
       <section className="section">
-        <LabelRow left="03 / How the facts were checked" />
+        <LabelRow left="03 / Sources" />
         <h2>
           <Title text="Where the facts come from" />
         </h2>
         <p>
-          The facts come from the source code of Redis {BASELINE} and from the official docs. At the end of each lesson you find links to both, so that you can check them yourself. If an older version behaves differently, the lesson says so.
+          The facts come from the <a href="https://redis.io/docs/latest/" target="_blank" rel="noreferrer">official Redis docs</a> and from the <a href="https://github.com/redis/redis/tree/8.12.2" target="_blank" rel="noreferrer">source code of Redis {BASELINE}</a>. At the end of each lesson and project you find links to the pages and lines behind it. If an older version behaves differently, the lesson says so.
         </p>
-        <p>The times in the labs are examples that you can change. No number on this site is a speed test of a real server.</p>
+        <p>The times in the labs are examples that you can change. Where a lesson shows a measured time, it names the version of Redis. Your server can be faster or slower.</p>
       </section>
       <section className="section">
         <LabelRow left="04 / What is simplified" />

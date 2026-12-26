@@ -3,6 +3,7 @@ import { useReducer } from "react";
 import { Btn, LabFrame, Log, Range, Seg, Stats } from "@/components/ui";
 import { usePlay } from "@/lib/usePlay";
 import { initPartition, letter, missingWrites, partitionReducer, PDEFAULTS, quorum, voters, type PartitionAction, type PartitionState, type PNode } from "@/sims/partition";
+import { plural } from "@/lib/words";
 
 const START: Record<string, PartitionState["p"]> = {
   partition: PDEFAULTS,
@@ -35,7 +36,7 @@ function NodeCard({ n, s, go }: { n: PNode; s: PartitionState; go: (a: Partition
           {mark && mark !== "quiet" ? `, the others say: ${mark === "fail" ? "down" : "maybe down"}` : ""}
         </dd>
         <dt>has</dt>
-        <dd>{n.data.length} changes</dd>
+        <dd>{plural(n.data.length, "change")}</dd>
         {plan && n.up && (
           <>
             <dt>vote</dt>

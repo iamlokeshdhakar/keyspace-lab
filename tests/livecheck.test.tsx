@@ -98,13 +98,16 @@ describe("the map on a phone", () => {
     vi.stubGlobal("innerHeight", 800);
     const scroll = vi.fn();
     vi.stubGlobal("scrollBy", scroll);
-    const rect = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({ top: 700, bottom: 740, left: 0, right: 100, width: 100, height: 40, x: 0, y: 700, toJSON: () => ({}) });
+    const rect = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      const top = this.classList.contains("arch-panel") ? 448 : 700;
+      return { top, bottom: top + 40, left: 0, right: 100, width: 100, height: 40, x: 0, y: top, toJSON: () => ({}) };
+    });
     render(<Explorer />);
     fireEvent.click(within(screen.getByRole("group", { name: "Step by step" })).getByRole("button", { name: "What happens when the primary fails?" }));
     await vi.waitFor(() => expect(scroll).toHaveBeenCalled());
     const by = (scroll.mock.calls.at(-1)![0] as ScrollToOptions).top!;
     expect(700 - by).toBeGreaterThanOrEqual(92);
-    expect(740 - by).toBeLessThanOrEqual(800 - 416 - 8);
+    expect(740 - by).toBeLessThanOrEqual(448 - 8);
     rect.mockRestore();
     vi.unstubAllGlobals();
   });

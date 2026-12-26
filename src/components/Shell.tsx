@@ -1,9 +1,10 @@
 "use client";
+import { resumeAt, started } from "@/lib/resume";
 import Link from "next/link";
 import { usePathname, useSelectedLayoutSegment } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { BASELINE } from "@/engine/redis";
-import { lessonContext, READY_LESSONS } from "@/data/curriculum";
+import { lessonContext } from "@/data/curriculum";
 import { useProgress } from "@/lib/progress";
 import { reportsLink } from "@/lib/origin";
 import { SITE } from "@/site";
@@ -162,9 +163,9 @@ export function Menu() {
 
 /** Start, or go back to where the reader was. */
 function Resume() {
-  const { last } = useProgress();
-  const id = last && lessonContext(last) ? last : null;
-  return <Go href={`/learn/${id ?? READY_LESSONS[0]!.id}`}>{id ? "Continue" : "Start"}</Go>;
+  const p = useProgress();
+  const to = resumeAt(p);
+  return <Go href={to ? `/learn/${to.id}` : "/learn"}>{started(p) ? "Continue" : "Start"}</Go>;
 }
 
 function Foot() {
@@ -185,7 +186,7 @@ function Foot() {
         </div>
         <div className="foot-row line">
           <p>
-            Checked against Redis {BASELINE}. An independent learning project: Redis Ltd. did not make it and does not support it. Redis is a trademark of Redis Ltd. <Link href="/about">How the facts were checked</Link>. <Link href="/about#your-data">What the site knows about you</Link>.{reports && (
+            About Redis {BASELINE}, from the official docs and the source code. An independent learning project: Redis Ltd. did not make it and does not support it. Redis is a trademark of Redis Ltd. <Link href="/about">Where the facts come from</Link>. <Link href="/about#your-data">What the site knows about you</Link>.{reports && (
               <>
                 {" "}
                 <a href={reports}>Report a mistake</a>.

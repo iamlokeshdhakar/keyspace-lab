@@ -94,7 +94,7 @@ ACL SETUSER default off resetpass
 6. Save the users. With an `aclfile` use `ACL SAVE`, and without one `CONFIG REWRITE`. Otherwise they are gone after a restart.
 
 :::note trap
-Don't forget `resetpass`. We tried `ACL SETUSER default off` alone on a real server. After that, every other computer got `DENIED Redis is running in protected mode`, also with a correct name and password. The user was off, but it still counted as a user without a password. The error message suggests to turn protected mode off. Don't do that. Use `resetpass`.
+Don't forget `resetpass`. With `ACL SETUSER default off` alone, every other computer gets `DENIED Redis is running in protected mode`, also with a correct name and password. The user is off, but it still counts as a user without a password. The error message suggests to turn protected mode off. Don't do that. Use `resetpass`.
 :::
 
 **Test before you trust.** `ACL DRYRUN shop FLUSHALL` tells you what would happen, without doing it. `ACL LOG` shows the last commands that Redis refused, and who sent them.
@@ -119,7 +119,7 @@ tls-ca-cert-file /etc/redis/ca.crt
 
 `port 0` closes the port without TLS. If you forget this line, both are open.
 
-Clients need a certificate, too. We tried it: without one, the server closes the connection. A replica needs `tls-replication yes`, and a cluster `tls-cluster yes`. Without these lines they don't use TLS among each other.
+Clients need a certificate, too. Without one, the server closes the connection. A replica needs `tls-replication yes`, and a cluster `tls-cluster yes`. Without these lines they don't use TLS among each other.
 
 ## performance: What does it cost?
 

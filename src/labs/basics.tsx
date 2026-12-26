@@ -9,8 +9,8 @@ import { encodeCommand, encodeReply, formatReply } from "@/engine/reply";
 import { fromBytes, splitArgs } from "@/engine/util";
 import { story } from "@/lib/story";
 import { useRedis } from "@/lib/useRedis";
+import { plural } from "@/lib/words";
 
-const plural = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
 /** The simulator's own answer to a command that only a real server has. */
 const notHere = (r: ExecResult) => (r.reply.t === "error" && r.reply.v.startsWith("LAB ")) || r.spec?.name === "help";
 

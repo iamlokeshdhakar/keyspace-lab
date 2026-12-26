@@ -12,7 +12,6 @@ concepts:
 - Bit
 - Byte
 - String
-- Main thread
 ---
 ## problem: Who was here today?
 

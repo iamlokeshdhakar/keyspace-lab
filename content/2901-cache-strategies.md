@@ -8,9 +8,8 @@ objectives:
 - Know which way can lose saved changes
 concepts:
 - Cache-aside
-- Stale read
-- TTL
-- Hit rate
+- Cache
+- Database
 ---
 ## problem: Where does the new price go?
 

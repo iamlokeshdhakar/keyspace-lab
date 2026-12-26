@@ -53,7 +53,7 @@ export function IncidentLab({ variant = "" }: { variant?: string }) {
             {u.out.join("\n")}
           </div>
         ))}
-      {s.used.length > 4 && <p className="small muted" style={{ margin: 0 }}>{s.used.length - 4} older answers are hidden.</p>}
+      {s.used.length > 4 && <p className="small muted" style={{ margin: 0 }}>{s.used.length === 5 ? "1 older answer is" : `${s.used.length - 4} older answers are`} hidden.</p>}
       <div className="row end">
         <Pick label="What is the cause?" size="grow" value={label(CAUSES, cause)} options={CAUSES.map((c) => c[1])} onChange={(v) => setCause(fromLabel(CAUSES, v))} />
         <Pick label="What do you do?" size="grow" value={label(FIXES, fix)} options={FIXES.map((f) => f[1])} onChange={(v) => setFix(fromLabel(FIXES, v))} />

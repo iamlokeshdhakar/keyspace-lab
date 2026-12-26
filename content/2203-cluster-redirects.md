@@ -11,7 +11,6 @@ concepts:
 - Cluster
 - Slot table
 - Redirect
-- Client library
 - Hash slot
 ---
 ## problem: Six doors, one key

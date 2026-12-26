@@ -11,7 +11,6 @@ concepts:
 - Promote
 - Replication ID
 - Offset
-- Confirmed change
 - Partial sync
 - Full sync
 ---

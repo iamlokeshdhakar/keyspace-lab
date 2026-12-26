@@ -16,8 +16,8 @@ export const CHECKED = generated.docs;
 /** The three kinds of statement, in the words the reader sees. */
 export const KINDS: Record<Kind, { name: string; means: string }> = {
   documented: { name: "Officially documented", means: "The official Redis documentation says it, or the settings file redis.conf, which the documentation names as its own reference. The link leads to the section." },
-  code: { name: "From the source code", means: "The documentation doesn't say it. We read it in the code of Redis 8.12.2. The link leads to the line." },
-  simplified: { name: "Simplified", means: "Our own short picture. If a source stands beside it, the words go further than the source does." },
+  code: { name: "From the source code", means: "The documentation doesn't say it, but the code of Redis 8.12.2 shows it. The link leads to the line." },
+  simplified: { name: "Simplified", means: "A short picture made for this course. If a source stands beside it, the words go further than the source does." },
 };
 export const KindBadge = ({ kind }: { kind: Kind }) => <span className={`arch-kind ${kind}`}>{KINDS[kind].name}</span>;
 

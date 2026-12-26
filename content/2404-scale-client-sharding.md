@@ -9,7 +9,6 @@ objectives:
 - Add up the connections that every new server costs
 concepts:
 - Shard
-- Hash function
 - Hash slot
 - Connection pool
 - Cluster

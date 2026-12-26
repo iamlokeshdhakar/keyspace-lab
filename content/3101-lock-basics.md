@@ -9,10 +9,9 @@ objectives:
 - Choose how long a lock should last
 concepts:
 - Lock
-- TTL
 - Atomic
-- Race condition
-- Asynchronous
+- Worker
+- Replica
 ---
 ## problem: Two invoices
 

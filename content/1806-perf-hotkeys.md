@@ -12,7 +12,6 @@ concepts:
 - Big key
 - Sample
 - LFU
-- Main thread
 ---
 ## problem: Four million keys, and one is the problem
 
@@ -87,7 +86,7 @@ So you see at once whether a very big key exists. You don't see its name. For th
 |---|---|---|
 | Which key costs the most time? | `HOTKEYS START METRICS 1 CPU` | `redis-cli --hotkeys` |
 | Which key uses the network? | `HOTKEYS START METRICS 1 NET` | Measure it in your program |
-| Are there big keys? | `INFO keysizes` | `redis-cli --bigkeys` |
+| Are there big keys? | `INFO keysizes` (since 8.0) | `redis-cli --bigkeys` |
 | What are their names? | `redis-cli --bigkeys` or `--memkeys` | the same |
 | How big is this one? | `MEMORY USAGE key` | the same |
 
@@ -110,7 +109,7 @@ Counting four million keys would need a lot of memory. So Redis uses a trick. It
 `hotkeyStatsUpdateCurrentCmd()` in `hotkeys.c` shares the time of a command between its keys. For keys that stand out clearly, the result is very good. At the end of the list, the order can be wrong.
 
 :::note source
-We had no server with 8.6 or newer for a test. What stands here about `HOTKEYS` and `keysizes` comes from the documentation and the source code of 8.12.2.
+What stands here about `HOTKEYS` and `keysizes` comes from the documentation and the source code of 8.12.2.
 :::
 
 ## check: Check yourself

@@ -86,6 +86,8 @@ redis-cli PING
 
 After the first line, type the password and press Enter. You don't see the letters while you type. Now the last line answers `PONG`.
 
+With Docker, `redis-cli` runs inside the container and doesn't see this variable. Give it along in the last line: `docker exec -it -e REDISCLI_AUTH redis redis-cli PING`.
+
 ## application: What the message tells you
 
 Each message says how far your client came. Read the table from top to bottom: it follows the way of a connection.

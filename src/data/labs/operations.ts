@@ -15,7 +15,7 @@ export const OPERATIONS: LabMeta[] = [
       alerts: 'Move "Alarm from" up, until there are no false alarms.',
       upgrade: 'Press "Make a backup", and then "Upgrade node-b".',
     },
-    limits: "The answers about rules were compared with ACL DRYRUN of Redis 7.0.15, for 76 common commands. The settings file follows the rules in the source code, for one invented machine. The day with its numbers and the times of the upgrade are invented.",
+    limits: "The answers about rules are those of the command ACL DRYRUN, for 76 common commands. The settings file follows the rules in the source code, for one invented machine. The day with its numbers and the times of the upgrade are invented.",
   },
   {
     id: "source",
@@ -48,6 +48,6 @@ export const OPERATIONS: LabMeta[] = [
     blurb: "Short pieces of the real C code of Redis, one step at a time, with an example and simple words.",
     goal: "Shows what a piece of the real code does, line by line, and which values change.",
     start: 'Press "Next step", and read the bright lines together with the text.',
-    limits: "The lines are exactly those of Redis 8.12.2. We worked out the values by hand for one example. They don't come from a running server.",
+    limits: "The lines are exactly those of Redis 8.12.2. The values belong to one example that is calculated from these lines. They don't come from a running server.",
   },
 ];

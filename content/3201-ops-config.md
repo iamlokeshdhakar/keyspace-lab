@@ -37,7 +37,7 @@ So a change that should stay needs both: `CONFIG SET` for now, and the file for 
 
 ## example: Three small surprises
 
-We tried this with a real server. Its file said `maxmemory 8gb`, and the last line was `include common.conf`. In that second file stood `maxmemory 4gb`.
+Here is an example. The file of a server said `maxmemory 8gb`, and the last line was `include common.conf`. In that second file stood `maxmemory 4gb`.
 
 ```text
 > CONFIG GET maxmemory

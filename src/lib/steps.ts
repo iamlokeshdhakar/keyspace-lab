@@ -56,7 +56,7 @@ const weigh = (l: Block[]) => l.reduce((n, b) => n + size(b), 0);
 /** Tables and longer pieces of code stand beside the text. A line or two of code is part of it. */
 const isShow = (b: Block) => b.t === "table" || (b.t === "code" && b.text.split("\n").length > 4);
 /** A sentence like "Create a list:" belongs to what follows it. */
-const leadsIn = (b?: Block) => b?.t === "p" && /:\**$/.test(b.text.trim());
+const leadsIn = (b?: Block) => b?.t === "p" && /:\**$|^\*\*[^*]+\*\*$/.test(b.text.trim());
 
 type Beat = Pick<Step, "before" | "show" | "after" | "tasks">;
 const LIMIT = 2.9;
@@ -73,6 +73,8 @@ function beats(blocks: Block[]): Beat[] {
   /** Starts a new step, and takes a sentence that leads into the next block along. */
   const turn = () => {
     const from = cur.show ? cur.after : cur.before;
+    // Such a sentence alone is no step. It waits for its block.
+    if (!cur.show && from.length === 1 && leadsIn(from[0])) return;
     const lead = leadsIn(from.at(-1)) && (from.length > 1 || cur.show) ? from.pop() : undefined;
     flush();
     if (lead) cur.before.push(lead);

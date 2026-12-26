@@ -90,7 +90,7 @@ describe("wait for the replicas", () => {
     pick(/^How many replicas/, "2");
     press("SET, then WAIT 2 1000");
     for (let i = 0; i < 10; i++) step();
-    expect(text()).toContain("1000 msChange 1: WAIT answers (integer) 1, because the time is over.");
+    expect(text()).toContain("1,000 msChange 1: WAIT answers (integer) 1, because the time is over.");
     press("Crash the primary");
     press("Let a replica take over");
     expect(stat("Answered, but lost")).toBe("0");

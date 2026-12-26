@@ -2,7 +2,7 @@
 title: "Compact hashes: field names stored once"
 minutes: 12
 summary: Often thousands of hashes have the same field names. A normal hash stores these names again in every key. Redis 8.10 can store one shared list of names, and then each key holds only its values. You have to turn this on. It saves memory only when many keys have the same names.
-versions: New in Redis 8.10, and off at the start. Everything here comes from the source code and the docs. It was not tried on a real server.
+versions: New in Redis 8.10, and off at the start. Everything here comes from the docs and the source code of 8.12.2.
 objectives:
 - Say what is shared and what stays in each key
 - Decide whether your data gets smaller with it

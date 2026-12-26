@@ -100,6 +100,8 @@ function duplicate(s: Series, s0: Series, ts: number, v: number): AddResult {
   const nv = { first: old, last: v, min: Math.min(old, v), max: Math.max(old, v), sum: old + v }[policy];
   c.samples[c.samples.length - 1] = [ts, nv];
   s.last = [ts, nv];
+  // The bucket that is still open counts with the new number, as in upsertCompaction().
+  if (s.rule?.open) s.rule.open = { start: s.rule.open.start, values: [...s.rule.open.values.slice(0, -1), nv] };
   return { series: s, bits: null, error: null, note: `The stored number is now ${nv}.` };
 }
 

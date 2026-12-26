@@ -2,7 +2,7 @@
 title: "What a sorted set costs: time and memory"
 minutes: 12
 summary: Almost every command on a sorted set stays quick, also with millions of members. Only commands that read or remove many members take long. For memory, the version of your server matters. The B+ tree of Redis 8.12 needs less than half of the memory of a skip list.
-versions: The times were measured on a Redis 7.0.15 server, which uses a skip list. The numbers of the B+ tree are calculated with the rules of 8.12. They were not measured.
+versions: The times are from Redis 7.0.15, which uses a skip list. The numbers of the B+ tree are calculated with the rules in the source code of 8.12.2, not measured.
 objectives:
 - Say which commands get slow with a long list
 - Estimate the memory of a sorted set before you build it
@@ -12,8 +12,6 @@ concepts:
 - O(1)
 - Skip list
 - B+ tree
-- Main thread
-- Block of memory
 ---
 ## problem: Will it still work with ten million players?
 
@@ -60,7 +58,7 @@ This lab puts the same members into a [[skip list]] (Redis up to 8.10) and into 
 
 :::lab zset-tree compare
 
-1. Look at the line "Read 100 members by place (ZRANGE)". How many blocks are it in the two structures?
+1. Look at the line "Read 100 members by place (ZRANGE)". How many blocks does Redis read in each structure?
 2. Move "Members that you read in one range" to 1. Is the difference still big?
 3. Compare the bytes for each member.
 4. Choose "From low to high". What happens to the number of blocks in the B+ tree?
@@ -139,9 +137,9 @@ This part is for people who like to read code. You don't need it for the questio
 
 :::challenge estimate-zset
 
-## next: What does one key cost?
+## next: Which type fits?
 
-This was the last lesson about how Redis stores each type of data. The next lesson begins the part about memory: it calculates how many bytes a single key needs.
+You know the five basic types now: strings, lists, hashes, sets and sorted sets. The next module shows the other types of Redis. Its first lesson is about a choice: which type fits your data?
 
 ## refs
 - src: server.h zskiplistNode | One member in a skip list

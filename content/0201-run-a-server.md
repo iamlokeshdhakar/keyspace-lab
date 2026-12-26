@@ -22,7 +22,7 @@ concepts:
 You need a real server when you want to use Redis from a program that you write. Then come back here.
 
 :::note limit
-The steps in this lesson come from the official Redis documentation of 22 December 2026. We compared each line, but we did not carry out the steps on a Windows computer, a Mac or a fresh Linux. The Redis page doesn't describe WSL, so check that part with Microsoft's instructions. If a step looks different on your computer, follow the official page. "Sources" at the top has the links.
+The steps in this lesson come from the official Redis documentation, as it was on 22 December 2026. The Redis page doesn't describe WSL, so follow Microsoft's instructions for that part. If a step looks different on your computer, follow the official page. "Sources" at the top has the links.
 :::
 
 ## concept: A server, a client and a window

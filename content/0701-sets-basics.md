@@ -11,9 +11,8 @@ concepts:
 - Member
 - Key
 - Atomic
-- O(1)
 ---
-## problem: Ana likes a photo five times
+## problem: Ana likes a photo twice
 
 A website shows how many people like a photo. The first version uses a list and adds a name with every press on the heart:
 

@@ -109,7 +109,7 @@ If you have only a few thousand items, use a [sorted set](/learn/zset-basics) or
 
 You choose the size when you create the key. Every count and every question then needs the same few steps. The table never grows, so a very busy day needs no more memory than a quiet one.
 
-There is no way back, too: you can't make the table larger later. You have to create a new one and count again.
+You also can't make the table larger later. You have to create a new one and count again.
 
 ## internals: Why the names
 

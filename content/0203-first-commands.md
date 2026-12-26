@@ -96,7 +96,7 @@ Now the value is `empty`, and `TTL` answers `(integer) 120`, or a little less if
 
 ## experiment: Try them
 
-This terminal is a simulated Redis in your browser. Its answers were compared with those of a real Redis 7.0 server. Two boxes beside it help you. One says what changed in memory. The other follows the command through the server, from the bytes that arrive to the answer. Some words there are new. You don't need them yet.
+This terminal is a simulated Redis in your browser. It gives the same answers as a real Redis for the commands of this lesson. Two boxes beside it help you. One says what changed in memory. The other follows the command through the server, from the bytes that arrive to the answer. Some words there are new. You don't need them yet.
 
 :::lab terminal
 

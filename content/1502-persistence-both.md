@@ -2,7 +2,7 @@
 title: Running RDB and AOF together
 minutes: 11
 summary: You can use snapshots and the append-only file at the same time. After a restart, Redis then loads only the log, because it is newer. The snapshot is for you, as one file that is easy to copy away. Turn the log on while Redis is running. If you do it with a restart, Redis starts empty.
-versions: Tried on Redis 7.0. The rules are the same in 8.12.
+versions: The rules are the same in Redis 7.0 and 8.12.
 objectives:
 - Say what each of the two files is good for
 - Turn on the log without losing the data
@@ -11,7 +11,6 @@ concepts:
 - Snapshot
 - Append-only file
 - Base file
-- AOF rewrite
 - Backup
 - Child process
 ---

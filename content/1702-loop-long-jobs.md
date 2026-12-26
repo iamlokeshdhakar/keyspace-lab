@@ -8,9 +8,7 @@ objectives:
 - Explain why the steps take longer in total, and why that's fine
 - Choose a good size for one step
 concepts:
-- Head-of-line blocking
 - Cursor
-- O(n)
 - Lua script
 - Main thread
 ---

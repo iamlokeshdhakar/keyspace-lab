@@ -128,7 +128,7 @@ This part is for people who like to read code. You don't need it for the questio
 ? `TTL cart:5` answers -1. What does that mean?
 - [ ] The key is gone
 - [x] The key exists and has no end time
-- [ ] The time is over since one second
+- [ ] The time ended one second ago
 > -2 would mean that there is no such key.
 ? A counter has a TTL of 60 seconds. A program runs INCR on it. What happens to the end time?
 - [x] It stays as it was

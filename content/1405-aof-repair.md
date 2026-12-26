@@ -2,7 +2,7 @@
 title: When the log is damaged
 minutes: 10
 summary: After a power cut, the last command in the log can be incomplete. Redis cuts it off and starts. If something in the middle is damaged, Redis refuses to start, because it can't know what else is wrong. Then you repair a copy with redis-check-aof. The repair also deletes good commands after the damage.
-versions: Everything in this lesson was tried on Redis 7.0. The setting aof-load-corrupt-tail-max-size is newer. It exists in Redis 8.8 and 8.12.
+versions: The messages in this lesson are from Redis 7.0. The setting aof-load-corrupt-tail-max-size is newer. It exists in Redis 8.8 and 8.12.
 objectives:
 - Tell an incomplete end from real damage
 - Repair a log without losing more than necessary

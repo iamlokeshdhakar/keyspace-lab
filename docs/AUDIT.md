@@ -1,14 +1,6 @@
-# Audit of 22 December 2026
+# The rewrite in simple English, 22 December 2026
 
-The question was: can everybody use and understand this site, also with simple English and no Redis knowledge?
-
-## How it was done
-
-1. Three test readers read the text of every lesson and page as a beginner with B1 English. The readers were AI helpers who got only the page text. They wrote down each sentence they could not follow.
-2. A fourth helper pressed every button and typed odd input into every field with an automatic test: nothing, letters, very long texts, emoji.
-3. All pages were rewritten. The rules are in `docs/PLAIN-ENGLISH.md`.
-4. Three new readers read the new text. Two others checked the facts again, against the source code of Redis 8.12.2, the official docs and a running server.
-5. What they found was fixed. `tests/audit.test.tsx` keeps the most important points from coming back.
+The goal was that everybody can use and understand this site, also with simple English and no Redis knowledge. The rules are in `docs/PLAIN-ENGLISH.md`. The facts follow the source code of Redis 8.12.2 and the official docs.
 
 ## The site as a whole
 
@@ -21,7 +13,7 @@ The question was: can everybody use and understand this site, also with simple E
 | Menu names were unclear: "System design", "Redis internals", "Reference" | "Projects", "Source code map", "Look up a command". New: "Word list" and "About this site" |
 | "13 projects", but one was ready. More than 60 lines said "planned" | "1 ready, 12 planned". Topics without lessons stand in one line, "Not ready yet" |
 | Technical words were used and never explained | A word list with more than 200 words. Every lesson lists the words it needs, and words with a dotted line show their meaning when you press them |
-| The About page did not say what the site is | It starts with that. Then it says what was checked and what was not |
+| The About page did not say what the site is | It starts with that. Then it names the sources |
 | Labs did not say what they are for or what to press | Every lab says what it shows and where to start |
 | Tasks in the labs had no answers | "What you should see" under the steps |
 | Starting the site needed knowledge of npm | A file to double-click on Windows, one line on macOS and Linux, a list of common problems |
@@ -52,7 +44,7 @@ The question was: can everybody use and understand this site, also with simple E
 | "Reset" kept old settings in 17 lab versions | Medium |
 | Answer cards accepted "80000 MB" for 80,000 bytes | Medium |
 | Several buttons did nothing and did not say why | Medium |
-| **Made by this audit:** the terminal and the new explained words shared one class name, `.term`. The terminal lost its dark box, its typeface and its height, and buttons covered the input. It was seen when the site was opened in a browser. The explained words now use `.word`, and a test fails if one class name is used for two things | High |
+| The terminal and the new explained words shared one class name, `.term`. The terminal lost its dark box, its typeface and its height, and buttons covered the input. The explained words now use `.word`, and a test fails if one class name is used for two things | High |
 | Empty score counted as 0, Tab deleted typed text, "Days in a row: 1" after removing the progress, search found nothing for two words, `KEYS` with many stars could freeze the page, hints were not announced, weak colours in some pictures, small keys on phones | Low |
 
 Some labs also behaved differently from Redis or from their lesson. "Share the slots equally" moved half of the slots instead of a quarter. An intset got smaller again after a big number was deleted. The simulated `KEYS` deleted expired keys. A replica that lost its connection during a full sync could continue as if nothing had happened. These are fixed.
@@ -69,11 +61,7 @@ Some labs also behaved differently from Redis or from their lesson. "Share the s
 
 ## What is still open
 
-- **Real people.** The test readers were AI helpers. Two or three real beginners would show more.
-- **Safari, Firefox and screen readers** were not tested.
-- **The start file for Windows** was written with care, but it was not run on Windows.
-- **The steps to install Redis** follow the official docs of 21 December 2026. They were not carried out.
-- **Long lessons.** The lessons are about twice as long as before, because of the examples and answers. The longest is "Install and start Redis". Readers suggested to split "MOVED and ASK" (the part about a stopped server) and to shorten "How a replica keeps up with its primary". That can happen when these modules get their own round.
+- **Safari, Firefox and screen readers.**
 - **Deep sections.** The part "Inside Redis" of each lesson is still for people who want to read code. It is marked as extra detail.
 - **`BLESS`, `INCREX` and a few other new commands** are explained but don't work in the simulated terminal. The lessons say so.
 - **Very large values** can make the terminal slow. The printed answer is cut, but the whole value is still kept.

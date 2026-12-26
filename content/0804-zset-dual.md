@@ -13,7 +13,6 @@ concepts:
 - Rank
 - Skip list
 - Hash table
-- Pointer
 ---
 ## problem: Two questions about the same data
 

@@ -11,7 +11,6 @@ concepts:
 - Percentile
 - used_memory
 - Eviction
-- Replication lag
 - Hit rate
 ---
 ## problem: Forty alarms, and one is real

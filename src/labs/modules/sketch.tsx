@@ -66,13 +66,13 @@ function BloomPanel() {
         <Seg named label="When it is full" value={mode} options={[["scaling", "Add a layer"], ["nonscaling", "Take no more (NONSCALING)"]]} onChange={(m) => (setMode(m), setN(0))} />
       </div>
       <div className="row">
-        <Btn kind="primary" onClick={() => setN(n + 10)} disabled={n >= 2000}>
+        <Btn onClick={() => setN(n + 10)} disabled={n >= 2000}>
           Add 10 items
         </Btn>
         <Btn onClick={() => setN(n + 100)} disabled={n >= 2000}>
           Add 100 items
         </Btn>
-        <Btn onClick={() => setN(Math.max(n, capacity))}>Fill it</Btn>
+        <Btn kind="primary" onClick={() => setN(Math.max(n, capacity))}>Fill it</Btn>
       </div>
       <form className="row end" onSubmit={(e) => (e.preventDefault(), setAsked(probe))}>
         <Field label="Item to check" size="w-m" value={probe} onChange={(e) => setProbe(e.target.value)} />
@@ -88,7 +88,7 @@ function BloomPanel() {
           ["Wrong yes answers in 2,000 questions", pct(f.fp), f.fp > Number(error) ? "bad" : "good"],
         ]}
       />
-      <BitGrid bits={first.bits} isSet={(i) => ((first.data[i >> 3] >> (i & 7)) & 1) === 1} mark={shown} label={`The ${first.bits} bits of the filter`} />
+      <BitGrid bits={first.bits} isSet={(i) => ((first.data[i >> 3] >> (i & 7)) & 1) === 1} mark={shown} label={`The ${first.bits.toLocaleString("en-US")} bits of the filter`} />
       <div aria-live="polite">
         {asked && (
           <p className={`verdict ${answer && !wasAdded ? "no" : "ok"}`}>

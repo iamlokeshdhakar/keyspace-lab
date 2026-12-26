@@ -115,7 +115,7 @@ For this reason Redis has limits. For a list, one listpack may have at most 8 KB
 
 Redis uses a listpack for small [[hashes|hash]], [[sets|set]] and [[sorted sets|sorted set]] too. A hash with ten fields is a listpack with twenty entries: field, value, field, value.
 
-That is why many small hashes are a good way to save memory. The first lesson about hashes shows how much you can save.
+That is why many small hashes are a good way to save memory. [The lesson about small hashes](/learn/hashes-small) shows how much you can save.
 
 ## internals: How the first byte says what follows
 

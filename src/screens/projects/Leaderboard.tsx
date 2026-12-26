@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Code } from "@/components/Code";
-import { Btn, Range, Stats } from "@/components/ui";
+import { Btn, Range, Seg, Stats } from "@/components/ui";
 import { Amounts, Before, big, Check, Choice, cost, Guess, List, MEMORY, num, P, Project, Screen, Stage, Table, Task, useCli, word, type Verdict } from "./kit";
 
 const START = ["ZADD board 340 Ada 310 Ben 295 Caro 260 Dev 240 Eli 215 Finn 190 Gus 150 Mia"];
@@ -22,6 +22,7 @@ export function LeaderboardScreen() {
   const [players, setPlayers] = useState(1000);
   const [round, setRound] = useState(0);
   const [last, setLast] = useState("");
+  const [guard, setGuard] = useState<"no" | "id">("no");
   const cli = useCli(START);
   const [tie, setTie] = useState<Tie | "">("");
   const [most, setMost] = useState(1);
@@ -37,7 +38,10 @@ export function LeaderboardScreen() {
     const cmd = again ? last : kind === "best" ? `ZADD board GT ${p} Mia` : `ZINCRBY board ${p} Mia`;
     if (!again) cli.say(`Mia finished a round with ${p} points.`);
     else cli.say("The game server got no answer, so it sends the same command once more.");
-    cli.run(cmd, "ZREVRANK board Mia WITHSCORE");
+    const id = `round:${8731 + (again ? round - 1 : round)}`;
+    // With an ID for each round, the points are added only if Redis hasn't seen this round yet.
+    if (kind === "sum" && guard === "id" && cli.run(`SET ${id} 1 NX EX 86400`)[0].t === "nil") cli.say("This round was counted already, so the points are not added again.");
+    else cli.run(cmd, "ZREVRANK board Mia WITHSCORE");
     if (!again) setRound(round + 1);
     setLast(cmd);
   };
@@ -50,7 +54,7 @@ export function LeaderboardScreen() {
   const order = tie === "time" ? byTime() : byName();
   const per = cost(`ZADD board ${Array.from({ length: 1000 }, (_, i) => `${i * 37} player:${100000 + i}`).join(" ")}`) / 1000;
   const verdicts: Verdict[] = [
-    ["A message that comes twice does no harm", kind === "best", kind === "" ? "You haven't said what a score means. Go to step 1." : kind === "best" ? "`ZADD` with `GT` only ever keeps the better round, so the same message can come twice." : "`ZINCRBY` adds the points again. Give each round an ID, and count a round only if its ID is new, for example with `SET round:8731 1 NX EX 86400`. Or choose the best round in step 1."],
+    ["A message that comes twice does no harm", kind === "best" || (kind === "sum" && guard === "id"), kind === "" ? "You haven't said what a score means. Go to step 1." : kind === "best" ? "`ZADD` with `GT` only ever keeps the better round, so the same message can come twice." : guard === "id" ? "Each round has an ID, and Redis counts an ID only once." : "`ZINCRBY` adds the points again. Give each round an ID in step 3, or choose the best round in step 1."],
     ["Players with the same points have a clear order", tie === "same" || (tie === "time" && exact), tie === "" ? "You haven't chosen one. Go to step 4." : tie === "name" ? "The name decides who is first. Players will complain. Go back to step 4." : tie === "same" ? "They share a place." : exact ? "Whoever reached the points first is in front." : "Your numbers are too long, so Redis can't keep them exactly. Choose a smaller highest score in step 4."],
     ["Old weeks can still be seen", week === "each", week === "" ? "You haven't chosen how a new week begins. Go to step 5." : week === "each" ? "Every week has its own key, and Redis deletes it after some time." : "The results are gone as soon as you empty the board. Go back to step 5."],
     ["No server has too many changes", each <= limit, each <= limit ? `Each part gets about ${num(each)} thousand changes a second, and you said that a server can handle ${num(limit)} thousand.` : `One part gets ${num(each)} thousand changes a second. That is more than the ${num(limit)} thousand that you allowed. Use more parts in step 6.`],
@@ -92,7 +96,10 @@ export function LeaderboardScreen() {
         <Screen cli={cli} />
         <P muted text="`ZREVRANK` answers with the place and the score. Redis counts places from 0, so place 0 is the first one. The page adds 1." />
         <Table label="the board" head={["Place", "Player", "Points"]} rows={rows} pick={rows.findIndex((r) => r[1] === "Mia")} />
-        <P live text={!last ? "The list of the best ten comes from one command: `ZRANGE board 0 9 REV WITHSCORES`." : kind === "best" ? "Sending the message twice changes nothing: 170 isn't greater than 170." : "Sending the message twice adds the points twice. Nobody sees this mistake, except perhaps the other players."} />
+        <P live text={!last ? "The list of the best ten comes from one command: `ZRANGE board 0 9 REV WITHSCORES`." : kind === "best" ? "Sending the message twice changes nothing: 170 isn't greater than 170." : guard === "id" ? "The second message changes nothing, because the ID of the round is known." : "Sending the message twice adds the points twice. Nobody sees this mistake, except perhaps the other players."} />
+        {kind === "sum" && (
+          <Choice label="What protects you from a message that comes twice" value={guard} onChange={(v) => (setGuard(v), cli.reset(), setRound(0), setLast(""))} options={[["no", "Nothing", "Try it: send the last message again."], ["id", "An ID for each round", "Before the points, the server runs `SET round:8731 1 NX EX 86400`. Only the first message gets `OK`. If the server crashes between the two commands, the points are missing. A script that does both in one step prevents that."]]} />
+        )}
       </Stage>
 
       <Stage n={4} title="Decide who wins with the same points">
@@ -112,7 +119,7 @@ export function LeaderboardScreen() {
         {tie === "time" && (
           <>
             <P text="There is a limit. A score is a number with a decimal point, and it is exact only up to 9,007,199,254,740,992. With longer numbers, Redis rounds, and the time gets lost." />
-            <Range label="Highest score in your game" value={most} min={0} max={LIMITS.length - 1} onChange={setMost} unit="" />
+            <Seg named label="Highest score in your game" value={String(most)} options={LIMITS.map((x, i) => [String(i), num(x)] as const)} onChange={(v) => setMost(Number(v))} />
             <p aria-live="polite" className={`verdict ${exact ? "ok" : "no"}`}>
               {num(top)} points become {num(joined(top, 0))}. {exact ? "That fits." : "That is too long to be exact."}
             </p>
@@ -136,7 +143,7 @@ export function LeaderboardScreen() {
           <Btn onClick={weeks.reset}>Start again</Btn>
         </div>
         <Screen cli={weeks} />
-        <P muted text="`ZUNIONSTORE` adds the scores of each player. With `AGGREGATE MAX` it keeps the best week instead. With many players this command takes long, and all others wait. So run it once at night and not for every visitor. We checked these answers on a real Redis server." />
+        <P muted text="`ZUNIONSTORE` adds the scores of each player. With `AGGREGATE MAX` it keeps the best week instead. With many players this command takes long, and all others wait. So run it once at night and not for every visitor." />
       </Stage>
 
       <Stage n={6} title="When one server is not enough">

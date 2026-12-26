@@ -5,6 +5,8 @@ export interface LabMeta {
   blurb: string;
   module: number;
   mode: "Command simulator" | "Visual simulation" | "Exact calculation";
+  /** Versions of the lab that are of another kind. */
+  modes?: Record<string, LabMeta["mode"]>;
   /** What it is for, for somebody who has never seen it: "Shows why ...". */
   goal?: string;
   /** What to press first, and what to look at. One text, or one per version. */

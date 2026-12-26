@@ -1,7 +1,7 @@
 ---
 title: "How Redis and its clients talk: RESP"
 minutes: 14
-summary: Clients and Redis send each other short messages in a format called RESP. Every value in it comes with its length in front, so Redis always knows where a text ends. You never have to write RESP yourself, because your client library does it. But if you can read it, you understand the answers better, and you see why many small commands are slow.
+summary: Clients and Redis send each other short messages in a format called RESP. Every text in it can come with its length in front, so the reader always knows where it ends. You never have to write RESP yourself, because your client library does it. But if you can read it, you understand the answers better, and you see why many small commands are slow.
 objectives:
 - Read a command and an answer in RESP
 - Calculate how many bytes a command needs
@@ -11,7 +11,6 @@ concepts:
 - Protocol
 - RESP
 - Byte
-- Bulk string
 - RESP2
 - RESP3
 ---
@@ -36,9 +35,9 @@ GET user:1
 
 Redis may first receive `SET user:1 Jo`, and the rest a moment later. Or it may receive both commands at once. So the messages themselves must say where each part ends.
 
-One idea would be a special sign after each part, for example a space. But what if the value itself contains a space? A value may contain any [[byte]], even a whole picture. No sign is safe. So RESP says how long each value is, and the reader counts the bytes.
+One idea would be a special sign after each part, for example a space. But what if the value itself contains a space? A value may contain any [[byte]], even a whole picture. No sign is safe.
 
-RESP solves this in another way: **the length comes first**. "Now comes a text of 4 bytes." Redis then takes exactly 4 bytes and doesn't care what is in them. RESP is short for "Redis serialization protocol". To serialize means to write data as a row of bytes.
+So RESP does it without such a sign: **the length comes first**. "Now comes a text of 4 bytes." Redis then takes exactly 4 bytes and doesn't care what is in them. RESP is short for "Redis serialization protocol". To serialize means to write data as a row of bytes.
 
 ## example: Read a command in RESP
 

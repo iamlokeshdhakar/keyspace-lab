@@ -11,8 +11,6 @@ concepts:
 - Throughput
 - Latency
 - Pipelining
-- Percentile
-- Round trip
 ---
 ## problem: 110,000 on the laptop, 40,000 in real life
 

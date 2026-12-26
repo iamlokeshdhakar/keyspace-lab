@@ -126,7 +126,7 @@ export function CorrectCacheScreen() {
           <Range label="The copy is behind by" value={lag} min={10} max={2000} step={10} unit=" ms" onChange={setLag} />
           <Range label="A visitor comes after" value={visit} min={10} max={2000} step={10} unit=" ms" onChange={setVisit} />
         </div>
-        <Timeline label={l.back ? `The visitor reads the old price from the copy after ${visit} milliseconds and puts it into Redis.${fix === "second" ? " The second delete removes it." : " It stays there."}` : "Redis gets the new price."} rows={rows} end={end} unit="ms" legend={[["good", "new price"], ["bad", "old price"], ["wait", "second delete"]]} />
+        <Timeline label={l.back ? `The visitor reads the old price from the copy after ${visit} milliseconds and puts it into Redis.${fix === "second" ? " The second delete removes it." : " It stays there."}` : "Redis gets the new price."} rows={rows} end={end} unit="ms" legend={[["good", "new price"], ["bad", "old price"], ...(fix === "second" ? [["wait", "second delete", "mark"] as ["wait", string, "mark"]] : [])]} />
         <p aria-live="polite" className={`verdict ${l.back && l.until === Infinity ? "no" : "ok"}`}>
           {l.back ? (l.until === Infinity ? `The old price is back in Redis, and stays there for up to ${num(ttl)} seconds.` : `The old price was back for ${num(l.until - visit)} ms. Then the second delete removed it.`) : "Redis has the new price."}
         </p>

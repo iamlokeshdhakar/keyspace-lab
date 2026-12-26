@@ -13,7 +13,6 @@ concepts:
 - Channel
 - Sorted set
 - Timestamp
-- Active expiration
 ---
 ## problem: Auctions that end too late
 

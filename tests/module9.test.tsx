@@ -125,7 +125,7 @@ describe("types of Module 9", () => {
     const { unmount } = render(<SketchLab variant="bloom" />);
     press("Fill it");
     expect(stat("Wrong yes answers in 2,000 questions")).toBe("0.85%");
-    expect(stat("Bits in the filter")).toBe("1152");
+    expect(stat("Bits in the filter")).toBe("1,152");
     press("Add 100 items");
     expect(stat("Layers")).toBe("2");
     press("10%");

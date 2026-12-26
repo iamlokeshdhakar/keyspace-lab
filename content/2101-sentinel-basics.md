@@ -57,7 +57,7 @@ You start it like this:
 redis-server /etc/redis/sentinel.conf --sentinel
 ```
 
-You name only the primary. A Sentinel finds the replicas and the other Sentinels by itself. We tried it: a few seconds after the start, all three knew each other.
+You name only the primary. A Sentinel finds the replicas and the other Sentinels by itself. In an example with three Sentinels, a few seconds after the start, all three knew each other.
 
 ```text
 > SENTINEL CKQUORUM shop

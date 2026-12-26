@@ -4,6 +4,7 @@
  * Both lanes get exactly the same commands. A step is a small unit of time, not a measurement.
  */
 import { makeRng } from "@/engine/util";
+import { plural } from "@/lib/words";
 
 export const KEYS = Array.from({ length: 12 }, (_, i) => `{m}:${i + 1}`);
 type Store = Record<string, number>;
@@ -119,7 +120,7 @@ function fail(st: MoveState, why: string, say: Say) {
   Object.assign(m, { b: {}, snapshot: [], stream: [] });
   for (const w of m.waiting) release(st, w, "A");
   m.waiting = [];
-  say(`In one go: failed, because ${why}. B throws away the ${n} keys that it had. A is still the owner.`, "bad");
+  say(`In one go: failed, because ${why}. B throws away the ${plural(n, "key")} that it had. A is still the owner.`, "bad");
 }
 /** Runs a held write once the pause ends. */
 function release(st: MoveState, w: { key: string; v: number; since: number }, at: "A" | "B") {

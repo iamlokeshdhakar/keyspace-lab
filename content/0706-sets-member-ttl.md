@@ -2,7 +2,7 @@
 title: "Member expiration: a TTL inside a set"
 minutes: 12
 summary: Since Redis 8.12 a single member of a set can have its own time limit. The command SADDEX adds a member and sets its time in one step. If you add it again before the time is over, the time starts again. So a set can always hold only the people who are online now.
-versions: New in Redis 8.12. On older versions, use a sorted set, as this lesson shows. This lesson follows the source code and the docs. It was not tried on a real server.
+versions: New in Redis 8.12. On older versions, use a sorted set, as this lesson shows. This lesson follows the source code of 8.12.2 and the docs.
 objectives:
 - Keep a set whose members disappear by themselves
 - Choose between SADD, SEXPIRE and SADDEX
@@ -11,8 +11,6 @@ concepts:
 - TTL
 - Set
 - Member
-- Lazy expiration
-- Active expiration
 - Sorted set
 ---
 ## problem: Who is online right now?
@@ -153,7 +151,7 @@ This part is for people who like to read code. You don't need it for the questio
 
 ## next: Sets with an order
 
-You have now seen everything about simple sets. If each member gets a number and Redis keeps them in order, you have a sorted set. The next lesson shows the clever chain that keeps it sorted.
+You have now seen everything about simple sets. If each member gets a number and Redis keeps them in order, you have a sorted set. The next lesson shows how to use one, for example for the best players of a game.
 
 ## refs
 - src: t_set.c saddexCommand | Adds members and sets their time

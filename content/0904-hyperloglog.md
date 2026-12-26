@@ -10,7 +10,6 @@ concepts:
 - HyperLogLog
 - Register
 - Hash function
-- Union
 - Bit
 ---
 ## problem: How many different people?

@@ -10,7 +10,6 @@ objectives:
 concepts:
 - Pipelining
 - Round trip
-- Latency
 - Output buffer
 - Transaction
 ---
@@ -80,7 +79,7 @@ Look at the first line. There is no network at all, and still a pipeline helps a
 
 Each trip also costs work in the operating system. Redis has to be woken up, has to read from the [[socket]] and has to write to it. With 100 commands in one trip, it reads once and writes once for all of them.
 
-From 100 to 500 commands the gain is small. More and more of the time is the work itself.
+With 500 commands in one trip instead of 100, you send five times as many at once. But Redis runs only about half as many more in a second. More and more of the time is the work itself.
 
 ## concept: How many commands in one trip?
 

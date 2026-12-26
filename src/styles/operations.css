@@ -28,7 +28,7 @@
 .conf label { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px 12px; align-items: center; padding: 5px 0 5px 10px; border-bottom: 1px solid var(--line); border-left: 4px solid transparent; font: 14px/1.35 var(--font-mono); overflow-wrap: anywhere; }
 .conf label.on { border-left-color: var(--accent); background: var(--panel); }
 .conf select { width: 100%; min-height: 44px; padding: 6px 8px; border: 1px solid var(--line-strong); border-radius: var(--r-field); background: var(--field-bg); color: var(--ink); font: 14px var(--font-mono); }
-@media (max-width: 480px) { .conf label { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .conf label { grid-template-columns: minmax(0, 1fr); } }
 
 /* The buttons of one server stay inside its box. */
 .node .stack .btn { width: 100%; white-space: normal; }

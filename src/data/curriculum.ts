@@ -2,7 +2,7 @@ import ready from "./ready.generated.json";
 
 /**
  * The whole learning path. A lesson is ready when content/ has a file for it, and only then gets an
- * `id` here. The rest are planned, and the site says so instead of showing an empty page.
+ * `id` here. All lessons are there. One without a file would be shown as not ready, instead of as an empty page.
  */
 export interface LessonStub {
   id?: string;

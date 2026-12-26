@@ -2,7 +2,7 @@
 title: Run the command and send the answer
 minutes: 14
 summary: When a command runs, Redis does its work in memory and puts the answer into an output buffer. It sends the answer a moment later. If a client reads its answers too slowly, they pile up in this buffer and use memory. So a command can be quick while its client still waits.
-versions: The behaviour of a slow client was tried on a Redis 7.0.15 server. The slow log also shows processor time from version 8.12.
+versions: The numbers for a slow client are from Redis 7.0.15. The slow log also shows processor time from version 8.12.
 objectives:
 - Say what Redis does around the work of a command
 - Explain why the answer isn't sent at once

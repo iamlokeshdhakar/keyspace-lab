@@ -12,7 +12,6 @@ concepts:
 - Expire
 - Lazy expiration
 - Active expiration
-- Sample
 - Main thread
 ---
 ## problem: The keys are gone, but the memory is not
@@ -99,7 +98,7 @@ The rounds also stop when the time is up. The cleaning may use at most 25% of th
 
 If a million keys expire in the same second, every round finds many expired keys. So the cleaning uses all the time that it may use, again and again. For a quarter of the time, no command can run. Your users see slower answers.
 
-It is better if the keys don't all expire at the same moment. The next lesson shows how to do that.
+It is better if the keys don't all expire at the same moment. [The last lesson of this module](/learn/expiration-in-practice) shows how to do that.
 
 **Should you change the settings?** Look at `expired_stale_perc` in `INFO stats`. It is an estimate of how many percent of the keys with a TTL have expired but are still in memory. With the normal settings, Redis tries to keep it below about 10.
 

@@ -8,7 +8,6 @@ objectives:
 - Say why one result comes before another
 - Find out why a query is slow
 concepts:
-- Search index
 - Search score
 - BM25
 - Aggregation

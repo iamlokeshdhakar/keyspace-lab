@@ -14,7 +14,7 @@ function ChooserLab() {
   const rows = evaluateAll(x);
   const ok = rows.filter((r) => !r.fails.length);
   const name = (o: string) => OPTIONS.find(([k]) => k === o)![1];
-  const short = (v: number) => (v < 10 ? v.toFixed(1) : String(Math.round(v)));
+  const short = (v: number) => (v < 10 ? v.toFixed(1) : Math.round(v).toLocaleString("en-US"));
   return (
     <LabFrame id="durability" onReset={() => (setStory(0), setX(DUR_DEFAULTS))}>
       <Seg named label="What do you store?" value={String(story)} options={STORIES.map(([t], i) => [String(i), t] as const)} onChange={(v) => (setStory(Number(v)), setX(storyInput(Number(v))))} />

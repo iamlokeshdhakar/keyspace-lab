@@ -9,7 +9,6 @@ objectives:
 - Save memory by putting small facts together
 concepts:
 - Overhead
-- Block of memory
 - Hash
 - Snapshot
 ---

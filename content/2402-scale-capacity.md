@@ -10,9 +10,7 @@ objectives:
 concepts:
 - Main thread
 - Shard
-- Fork
 - Copy-on-write
-- Bandwidth
 ---
 ## problem: Three new servers, and nothing got faster
 

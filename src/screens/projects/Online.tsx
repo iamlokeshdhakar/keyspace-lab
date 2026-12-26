@@ -129,7 +129,7 @@ export function OnlineScreen() {
             { name: "Signals", marks: d.signals.map((x) => ({ at: x.at, tone: x.ok ? "good" : "bad" })) },
             { name: "Green dot", bars: d.green.map(([from, to]) => ({ from, to, tone: "good" as const })) },
           ]}
-          legend={[["calm", "the app is open"], ["good", "signal arrived, dot is green"], ["bad", "signal was lost"]]}
+          legend={[["calm", "the app is open"], ["good", "signal arrived", "mark"], ["bad", "signal was lost", "mark"], ["good", "the dot is green"]]}
         />
         <Stats items={[["Dot went out by mistake", d.gaps, d.gaps ? "bad" : "good"], ["Still green after the end", `${d.late} s`, d.late > wrong ? "bad" : undefined], ["Signals each second", num(n / every)]]} />
         <P text="A common rule: wait a little longer than three signals. Then two lost signals in a row don't matter. More signals make the dot more exact, but each one costs work and some battery." />

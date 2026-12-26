@@ -11,8 +11,6 @@ concepts:
 - LRU
 - LFU
 - Hit rate
-- Eviction policy
-- Sample
 ---
 ## problem: The slow morning
 

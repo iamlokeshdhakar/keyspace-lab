@@ -2,7 +2,7 @@
 title: "Whole numbers: INCR, DECR and the form int"
 minutes: 13
 summary: INCR adds 1 to a number and DECR subtracts 1. Each does it in one step, so no count is lost, even with thousands of clients. Redis can keep a whole number inside the description of the key, where it needs no memory of its own. A number with a decimal point is stored as a text.
-versions: The replies were tried on a Redis 7.0.15 server. INCREX, which can count and respect a limit in one step, is new in Redis 8.8.
+versions: The replies are the same in Redis 7.0 and 8.12. INCREX, which can count and respect a limit in one step, is new in Redis 8.8.
 objectives:
 - Count up and down with INCR, DECR, INCRBY and DECRBY
 - Say which values Redis can store as a whole number

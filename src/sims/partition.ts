@@ -5,6 +5,7 @@
  * of a partition instead of one per node.
  */
 import { makeRng } from "@/engine/util";
+import { plural } from "@/lib/words";
 
 const TICK = 100;
 type Kind = "info" | "good" | "bad";
@@ -257,7 +258,7 @@ function elect(st: PartitionState, side: 0 | 1, v: View, say: Say) {
       const rank = st.nodes.filter((x) => x.shard === n.shard && x.role === "replica" && x.id !== n.id && x.data.length > n.data.length).length;
       const delay = electionDelay(rank, makeRng(now + n.shard * 31 + n.id.length * 7)());
       v.plans[n.id] = { at: now + delay, rank, tooOld: false };
-      say(`${n.id} waits ${delay} ms before it asks for votes. It has ${n.data.length} changes, and ${rank === 0 ? "no other replica has more" : `${rank} other replica${rank === 1 ? " has" : "s have"} more`}.`);
+      say(`${n.id} waits ${delay} ms before it asks for votes. It has ${plural(n.data.length, "change")}, and ${rank === 0 ? "no other replica has more" : `${rank} other replica${rank === 1 ? " has" : "s have"} more`}.`);
       continue;
     }
     if (now < plan.at) continue;

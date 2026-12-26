@@ -9,10 +9,8 @@ objectives:
 - Choose between a lock, an early renewal and the old value
 concepts:
 - Cache stampede
-- Cache-aside
 - TTL
 - Lock
-- Hit rate
 ---
 ## problem: 14:00:10
 

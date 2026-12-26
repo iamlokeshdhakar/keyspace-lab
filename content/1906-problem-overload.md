@@ -9,10 +9,7 @@ objectives:
 - Know what to look at first
 concepts:
 - Lua script
-- Main thread
-- Bandwidth
 - Fragmentation
-- Active defragmentation
 - Slow log
 ---
 ## problem: The script that only wanted to clean up

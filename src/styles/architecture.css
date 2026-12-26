@@ -73,7 +73,7 @@
 
 /* On a laptop the picture should start high on the screen, so what stands above it is smaller there. */
 @media (min-width: 1000px) and (hover: hover) and (pointer: fine) {
-  .arch-top.band { padding-top: 88px; padding-bottom: 0; }
+  .arch-top.band { padding-top: 88px; padding-bottom: 8px; }
   .arch-top > .label { margin-bottom: 6px; }
   .arch-head h1 { font-size: 32px; }
   .arch-head p { font-size: 14px; line-height: 1.5; }
@@ -158,14 +158,14 @@
 .arch-spots li { display: grid; gap: 4px; margin: 0; }
 .arch-spots q { max-width: 90ch; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
 
-@media (hover: none) and (pointer: coarse) {
+@media (hover: none) and (pointer: coarse), (max-width: 767px) {
   .arch-tools .fine { display: none; }
   .arch-tools .coarse { display: inline; }
 }
 @media (max-width: 899px) {
   .arch-stage { grid-template-columns: minmax(0, 1fr); }
   .arch-panel { contain: none; }
-  .arch.open .arch-panel { position: fixed; z-index: 35; inset: auto 0 0; height: min(52dvh, 480px); border-radius: 22px 22px 0 0; border-width: 1px 0 0; box-shadow: 0 -12px 40px rgb(34 34 31 / 0.24); overscroll-behavior: contain; }
+  .arch.open .arch-panel { position: fixed; z-index: 35; inset: auto 0 0; max-height: min(44dvh, 440px); border-radius: 22px 22px 0 0; border-width: 1px 0 0; box-shadow: 0 -12px 40px rgb(34 34 31 / 0.24); overscroll-behavior: contain; }
   .arch.open .arch-panel-top { position: sticky; top: 0; z-index: 1; margin: -20px -22px 0; padding: 14px 22px 8px; background: var(--raised); }
   .arch-step { min-height: 0; }
   .arch.large.open .arch-left { padding-bottom: min(46dvh, 440px); }

@@ -11,7 +11,6 @@ concepts:
 - Hash slot
 - Hot key
 - Hash tag
-- Shard
 - Cluster
 ---
 ## problem: One of five is red
@@ -48,7 +47,7 @@ CLUSTER SLOT-STATS ORDERBY CPU-USEC LIMIT 5
 
 **Which key?** `HOTKEYS` counts it on a running server. [This lesson](/learn/perf-hotkeys) shows how.
 
-We didn't run these two commands on a server, because our test server is older. They follow the official docs and the source code.
+These two commands need Redis 8.2 or newer. They are described in the official docs and in the source code.
 
 ## visual: Try to solve it with money
 

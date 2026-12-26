@@ -156,9 +156,16 @@ export interface FlowState {
   at: number;
   answer: string;
   trips: number;
+  /** What each store had before this request. */
+  was: { pg: number | null; redis: number | null };
+}
+/** What a store has at the current step. A change counts from the step on that brings it. */
+export function priceAt(s: FlowState, p: "pg" | "redis"): number | null {
+  const change = s.legs.findIndex((l) => l.to === p && /^(SET|DEL|UPDATE)/.test(l.payload));
+  return change > s.at ? s.was[p] : s[p];
 }
 export type FlowAction = { type: "mode"; mode: ArchMode } | { type: "read" } | { type: "write" } | { type: "expire" } | { type: "outside" } | { type: "next" };
-export const flowStart = (mode: ArchMode): FlowState => ({ mode, pg: mode === "primary" ? null : 20, redis: mode === "primary" ? 20 : null, request: "", legs: [], at: -1, answer: "", trips: 0 });
+export const flowStart = (mode: ArchMode): FlowState => ({ mode, pg: mode === "primary" ? null : 20, redis: mode === "primary" ? 20 : null, request: "", legs: [], at: -1, answer: "", trips: 0, was: { pg: null, redis: null } });
 const leg = (from: Place, to: Place, payload: string, text: string): Leg => ({ from, to, payload, text });
 
 export function flowReducer(s: FlowState, a: FlowAction): FlowState {
@@ -166,7 +173,7 @@ export function flowReducer(s: FlowState, a: FlowAction): FlowState {
   if (a.type === "next") return s.at < s.legs.length - 1 ? { ...s, at: s.at + 1 } : s;
   if (s.at < s.legs.length - 1) return s;
   if (a.type === "expire") return { ...s, redis: s.mode === "cache" ? null : s.redis, legs: [], at: -1, request: "Time passes", answer: "The copy in Redis reached the end of its time and is gone." };
-  if (a.type === "outside") return s.pg === null ? s : { ...s, pg: s.pg + 1, legs: [], at: -1, request: "Another program", answer: `It changed the price to ${s.pg + 1} in PostgreSQL and did not touch Redis.${s.redis !== null ? " The copy in Redis is now wrong." : ""}` };
+  if (a.type === "outside") return s.pg === null ? s : { ...s, pg: s.pg + 1, legs: [], at: -1, request: "nothing to do", answer: `It changed the price to ${s.pg + 1} in PostgreSQL and did not touch Redis.${s.redis !== null ? " The copy in Redis is now wrong." : ""}` };
   const legs: Leg[] = [];
   let { pg, redis } = s;
   let answer: string;
@@ -205,5 +212,5 @@ export function flowReducer(s: FlowState, a: FlowAction): FlowState {
       answer = `The price is ${price}. ${s.mode === "cache" ? "Two trips." : "One trip."}`;
     }
   }
-  return { ...s, pg, redis, legs, at: 0, request: a.type === "read" ? "A read" : "A write", answer, trips: legs.length / 2 };
+  return { ...s, pg, redis, legs, at: 0, request: a.type === "read" ? "A read" : "A write", answer, trips: legs.length / 2, was: { pg: s.pg, redis: s.redis } };
 }

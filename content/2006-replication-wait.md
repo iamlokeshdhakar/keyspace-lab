@@ -8,7 +8,6 @@ objectives:
 - Say which changes survive a failover
 - Decide when waiting is worth it
 concepts:
-- Confirmed change
 - Replica
 - Offset
 - Append-only file
@@ -127,7 +126,7 @@ This part is for people who like to read code. You don't need it for the questio
 - `replicationSendAck()` on the replica answers with its offset. If its log is on, it also sends how far the log is on the disk. That part is called `FACK`.
 - `processClientsWaitingReplicas()` wakes up all clients whose offset is now covered.
 
-We could try `WAIT` on real servers. `WAITAOF` needs Redis 7.2, so what you read about it comes from the documentation and the source code.
+`WAITAOF` needs Redis 7.2 or newer. What you read about it comes from the documentation and the source code.
 
 ## check: Check yourself
 

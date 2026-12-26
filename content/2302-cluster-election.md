@@ -11,7 +11,6 @@ concepts:
 - Cluster
 - Replica
 - Failover
-- Offset
 - Epoch
 - Majority
 ---

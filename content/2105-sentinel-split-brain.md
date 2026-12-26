@@ -11,8 +11,6 @@ concepts:
 - Split brain
 - Primary
 - Failover
-- Confirmed change
-- Replication lag
 ---
 ## problem: The primary that heard nothing
 

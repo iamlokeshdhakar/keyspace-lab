@@ -12,7 +12,6 @@ concepts:
 - Event loop
 - Operating system
 - Median
-- Percentile
 ---
 ## problem: Ten thousand clients and one thread
 

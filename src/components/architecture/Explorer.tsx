@@ -170,7 +170,7 @@ export default function Explorer() {
       if (!rects.length) return;
       const top = Math.min(...rects.map((r) => r.top));
       const bottom = Math.max(...rects.map((r) => r.bottom));
-      const [from, to] = [92, innerHeight - Math.min(innerHeight * 0.52, 480) - 8];
+      const [from, to] = [92, (panel.current?.getBoundingClientRect().top || innerHeight - Math.min(innerHeight * 0.44, 440)) - 8];
       if (top >= from && bottom <= to) return;
       // If they don't all fit, the place that shows most of them counts, and at least the last one: that is where the step leads.
       const last = rects.at(-1)!;
@@ -431,7 +431,7 @@ export default function Explorer() {
               </svg>
               {/* The names of the groups lie over the lines, so that no line runs through a word. */}
               {view.frames.map((f) => (
-                <span key={f.name} className={`arch-group l-${f.layer}`} style={{ left: f[shape][0] + 8, top: f[shape][1] + 3 }}>
+                <span key={f.name} className={`arch-group l-${f.layer}`} style={f.right && shape === "wide" ? { left: f.wide[0] + f.wide[2] - 8, top: f.wide[1] + 3, transform: "translateX(-100%)" } : { left: f[shape][0] + 8, top: f[shape][1] + 3 }}>
                   {f.name}
                 </span>
               ))}

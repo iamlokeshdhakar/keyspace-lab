@@ -2,7 +2,7 @@
 title: Restarting from a snapshot
 minutes: 11
 summary: When Redis starts, it fills its memory from the files on the disk. If the append-only file is turned on, Redis reads that file and ignores the snapshot. When Redis stops normally, it writes a new snapshot over the old one. If you know these two rules, you can bring back a backup safely.
-versions: Everything in this lesson was tried on Redis 7.0 and is the same in the source code of 8.12.
+versions: The messages in this lesson are from Redis 7.0. The rules are the same in the source code of 8.12.
 objectives:
 - Say what Redis does with dump.rdb when it stops and when it starts
 - Bring back a backup without overwriting it

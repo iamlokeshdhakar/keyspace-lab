@@ -131,7 +131,7 @@ Before Redis 7.0 the two settings were called `hash-max-ziplist-entries` and `ha
 - [x] The whole hash becomes a hash table
 - [ ] Only the long value moves to another place
 > There are two limits, and one is enough. 65 bytes is more than 64.
-? You delete the long value from this hash and also most of the other fields. Three short fields are left. Which form does the hash have?
+? One long value has turned a hash into a hash table. You delete this value and also most of the other fields. Three short fields are left. Which form does the hash have?
 - [ ] listpack
 - [x] hashtable
 - [ ] That depends on the client

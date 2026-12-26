@@ -9,7 +9,6 @@ objectives:
 - Choose between a command, MULTI, WATCH and a script
 concepts:
 - Script
-- Atomic
 - Transaction
 - Race condition
 - Main thread
@@ -73,7 +72,7 @@ Both are right. But with `WATCH`, each change needed about twelve tries, and wit
 
 ## concept: Nothing is taken back here either
 
-A script isn't a safety net. If it fails in the middle, **the first half stays.** We tried it: a script takes 5 from Alice and then wants to add them to a key that is a list.
+A script isn't a safety net. If it fails in the middle, **the first half stays.** An example: a script takes 5 from Alice and then wants to add them to a key that is a list.
 
 ```text
 > EVAL "redis.call('DECRBY','alice',5) redis.call('INCRBY','bob',5)" 2 alice bob

@@ -73,7 +73,7 @@ describe("lesson: a replica takes over", () => {
     expect(card("A2")).toContain("3 changes");
     press("Stop A");
     press("10 seconds later");
-    const delay = (id: string) => Number(text().match(new RegExp(`${id} waits (\\d+) ms`))![1]);
+    const delay = (id: string) => Number(text().match(new RegExp(`${id} waits ([\\d,]+) ms`))![1].replace(",", ""));
     expect(delay("A1") - delay("A2")).toBe(1000);
     expect(text()).toContain("A2 wins round 4 with 2 of 3 votes. It takes the slots of A.");
     press("Start A");

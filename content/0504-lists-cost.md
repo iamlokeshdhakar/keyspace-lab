@@ -8,11 +8,8 @@ objectives:
 - Explain how Redis finds a position in the middle
 - Choose the size of a node, and know when to leave it alone
 concepts:
-- Quicklist node
 - Listpack
 - O(1)
-- Pointer
-- Block of memory
 - Microsecond
 ---
 ## problem: The same command, six times slower

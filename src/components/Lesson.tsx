@@ -109,7 +109,7 @@ export function LessonScreen({ lesson, baseline }: { lesson: Lesson; baseline: s
     const key = (e: KeyboardEvent) => {
       if (all || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
       if (document.querySelector("dialog[open], .menu-card.open")) return;
-      if ((e.target as Element).closest?.("input, select, textarea, button, a, pre, svg, summary, .scroll, .lab, .chal")) return;
+      if ((e.target as Element).closest?.("input, select, textarea, button:not(.opt), a, pre, svg, summary, .scroll, .lab, .chal")) return;
       go(at + (e.key === "ArrowRight" ? 1 : -1));
     };
     window.addEventListener("keydown", key);
@@ -252,7 +252,7 @@ export function LessonScreen({ lesson, baseline }: { lesson: Lesson; baseline: s
 function Sources({ lesson, baseline }: { lesson: Lesson; baseline: string }) {
   return (
     <>
-      <p>This lesson was checked against Redis {baseline}.</p>
+      <p>This lesson is about Redis {baseline}. It is based on these pages of the official docs and these places in the source code.</p>
       {lesson.versions && (
         <p>
           <Inline text={lesson.versions} />
@@ -447,7 +447,7 @@ function Start({ baseline }: { baseline: string }) {
           {steps.length} steps, about {lesson.minutes} minutes
         </span>
         <span>
-          Checked against Redis {baseline}.{" "}
+          Redis {baseline}.{" "}
           <button type="button" className="textlink" onClick={openSources}>
             See the sources
           </button>
@@ -539,10 +539,13 @@ function Check({ step }: { step: Step }) {
 
 function Finish({ step }: { step: Step }) {
   const { lesson, steps, questions, picks, again, go } = usePlay();
-  const done = !!useProgress().done[lesson.id];
+  const progress = useProgress();
+  const done = !!progress.done[lesson.id];
   const ctx = lessonContext(lesson.id)!;
   const right = questions.filter((q, i) => correct(q) === picks[i]).length;
-  const open = questions.findIndex((_, i) => !(i in picks));
+  /** The result of an earlier visit, as long as nothing is answered in this one. */
+  const before = Object.keys(picks).length ? undefined : progress.quiz[lesson.id];
+  const open = before?.total === questions.length ? -1 : questions.findIndex((_, i) => !(i in picks));
   return (
     <div className="ending">
       <LabelRow left="The end of this lesson" />
@@ -568,7 +571,7 @@ function Finish({ step }: { step: Step }) {
         <div>
           <h3 className="label">Your answers</h3>
           <p className="score">
-            {right} of {questions.length} right{open >= 0 ? " so far" : ""}.
+            {before ? `${before.right} of ${before.total} right, last time` : `${right} of ${questions.length} right${open >= 0 ? " so far" : ""}`}.
           </p>
           <div className="row">
             {open >= 0 ? <Btn onClick={() => go(steps.findIndex((s) => s.questions.includes(open)))}>Go to the open question</Btn> : <Btn onClick={again}>Answer again</Btn>}

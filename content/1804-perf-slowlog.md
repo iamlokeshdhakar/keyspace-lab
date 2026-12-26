@@ -9,10 +9,8 @@ objectives:
 - Find out which kind of command uses the most time
 concepts:
 - Slow log
-- CPU time
 - Main thread
-- Latency
-- Blocking command
+- Microsecond
 ---
 ## problem: A GET that takes 31 ms?
 

@@ -144,7 +144,7 @@ Think of the memory too. Every user who comes gets a key. With a TTL, the keys d
 - [ ] Send INCR. If the answer is 1, send EXPIRE
 - [x] Send INCR and EXPIRE with NX between MULTI and EXEC
 - [ ] Send EXPIRE first, then INCR
-> With MULTI, Redis runs both commands or neither. In the first way, a crash after INCR leaves a counter without a TTL. In the third way, EXPIRE does nothing, because the key doesn't exist yet.
+> With MULTI, Redis runs both commands or neither. If you send INCR first and EXPIRE later, a crash between them leaves a counter without a TTL. If you send EXPIRE first, it does nothing, because the key doesn't exist yet.
 ? Why do we write NX at the end of EXPIRE visits:ana 300 NX?
 - [ ] So that Redis creates the key if it doesn't exist
 - [x] So that later visits don't start the 300 seconds again
@@ -163,7 +163,7 @@ Think of the memory too. Every user who comes gets a key. With a TTL, the keys d
 
 ## next: Many values under one key
 
-You know strings from the outside and the inside, and you can count without gaps. So far, each key had one value. The next lesson is about lists, which hold many values under one key. It shows how Redis packs a small list into very little memory.
+You know strings from the outside and the inside, and you can count without gaps. So far, each key had one value. The next lesson is about lists, which hold many values under one key. You add them at both ends and read them in order.
 
 ## refs
 - src: t_string.c incrDecrCommand | INCR

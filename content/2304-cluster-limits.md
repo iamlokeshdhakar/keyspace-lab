@@ -10,9 +10,7 @@ objectives:
 concepts:
 - Cluster
 - Sentinel
-- Confirmed change
 - Hash tag
-- Failover
 ---
 ## problem: "We have a cluster, so nothing can happen"
 

@@ -5,6 +5,7 @@ import { evictionScore, POLICIES, type Policy } from "@/engine/evict";
 import { usePlay } from "@/lib/usePlay";
 import { hitRates, perfectLru, replay, SHOP, skewedReads, type Access, type Workload } from "@/sims/evictlab";
 import { expiriesPerSecond, expiryReducer, initExpiry, messageDelay, type TtlMode } from "@/sims/expiry";
+import { plural } from "@/lib/words";
 
 /* --------------------------------------------------------------- eviction */
 
@@ -84,7 +85,7 @@ function ArenaLab() {
       </div>
       <p style={{ margin: 0 }} aria-live="polite" className={/refused/.test(r.last) ? "verdict no" : ""}>
         {r.last}
-        {lastWasNow && !policy.endsWith("random") ? ` It checked ${[...last.sampled].sort().join(", ")}. By the rule, ${last.key} was ${last.trueRank === 1 ? "the best choice" : `only choice number ${last.trueRank}`} of ${last.eligible} keys.` : ""}
+        {lastWasNow && !policy.endsWith("random") ? ` It checked ${[...last.sampled].sort().join(", ")}. By the rule, ${last.key} was ${last.trueRank === 1 ? "the best choice" : `only choice number ${last.trueRank}`} of ${plural(last.eligible, "key")}.` : ""}
       </p>
       {r.refused > 0 && refusedWhy && <p style={{ margin: 0 }}>{refusedWhy}</p>}
       <Stats items={[["Keys in memory (the limit is 12)", cells.length, cells.length > CAP ? "bad" : undefined], ["Keys deleted to make room", r.evictions.length], ["New keys refused", r.refused, r.refused ? "bad" : undefined], ["Reads that found the key", r.hits]]} />

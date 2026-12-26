@@ -7,11 +7,9 @@ objectives:
 - Go from questions to keys and commands in six steps
 - Find mistakes on paper, before you write code
 concepts:
-- Data structure
 - Source of truth
 - Sorted set
 - Hash
-- TTL
 ---
 ## problem: "Show who is watching"
 

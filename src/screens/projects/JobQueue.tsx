@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Code } from "@/components/Code";
 import { Btn, Range, Stats } from "@/components/ui";
-import { Amounts, Before, big, Check, Choice, cost, Guess, MEMORY, num, P, Project, Screen, Stage, Task, Timeline, useCli, word, type Verdict } from "./kit";
+import { Amounts, Before, big, Check, Choice, cost, Guess, MEMORY, num, P, Project, Screen, Stage, Task, Timeline, useCli, word, type Verdict, plural } from "./kit";
 
 type Way = "pop" | "move" | "stream";
 const SETUP: Record<Way, string[]> = { pop: [], move: [], stream: ["XGROUP CREATE jobs workers 0 MKSTREAM"] };
@@ -41,7 +41,7 @@ export function JobQueueScreen() {
     ["A crash doesn't lose a job", way !== "pop", way === "pop" ? "With `RPOP`, the job is gone from Redis before the work is done. Choose another way in step 3." : way === "move" ? "The job stays in a second list until the work is done. A program of yours has to look for jobs that stay there too long." : "Redis remembers who has which job, until this worker says that it is done."],
     ["A job that runs twice does no harm", harm === "low" || twice === "id", harm === "" ? "You haven't said what happens then. Go to step 1." : harm === "low" ? "In step 1 you said that this is only wasted time." : twice === "id" ? "The other side knows the ID of the job, so it does the work once." : twice === "before" ? "If the worker crashes just after the mark, nobody does the job at all. Go back to step 4." : "A worker that is too slow loses its job to another one, and both do it. Go back to step 4."],
     ["A bad job can't stop everything", stop === "five", stop === "" ? "You haven't chosen what to do with it. Go to step 5." : stop === "five" ? "After five tries, the job goes to a list for people to look at." : "The bad job comes back forever. Go back to step 5."],
-    ["There are enough workers", wait === 0, wait === 0 ? `${workers} workers are enough for ${rate} jobs a second.` : `After an hour, ${num(wait)} jobs are waiting. You need at least ${need} workers. Go back to step 6.`],
+    ["There are enough workers", wait === 0, wait === 0 ? `${plural(workers, "worker")} ${workers === 1 ? "is" : "are"} enough for ${plural(rate, "job")} a second.` : `After an hour, ${num(wait)} jobs are waiting. You need at least ${plural(need, "worker")}. Go back to step 6.`],
     ["Finished jobs don't fill the memory", way !== "stream" || (trim !== "" && trim !== "none"), way !== "stream" ? "A list has only jobs that are not finished." : trim === "" || trim === "none" ? "`XACK` doesn't delete the message, so the stream grows every day. Go to step 7." : trim === "len" ? "The stream keeps only the newest messages. Make it long enough, or jobs that nobody has read yet are deleted too." : "Redis deletes a job as soon as it is finished."],
   ];
   return (
@@ -144,7 +144,7 @@ export function JobQueueScreen() {
       </Stage>
 
       <Stage n={8} title="Check your design">
-        <Check verdicts={verdicts} done="Your design works. Go back to step 1 and say that a second run does harm. Is everything still good?" next={["Some jobs should run later, for example a reminder. Put them into a sorted set with the time as the score. Once a second, a program moves the ones whose time has come into the queue.", "Use a queue of its own for urgent jobs, so that they don't wait behind 10,000 videos.", "Let a worker finish its job before you stop it for an update."]} />
+        <Check verdicts={verdicts} done={harm === "high" ? "Your design works, also for jobs that must not do harm when they run twice. Now make each job slower in step 6, and see how many workers you need." : "Your design works. Go back to step 1 and say that a second run does harm. Is everything still good?"} next={["Some jobs should run later, for example a reminder. Put them into a sorted set with the time as the score. Once a second, a program moves the ones whose time has come into the queue.", "Use a queue of its own for urgent jobs, so that they don't wait behind 10,000 videos.", "Let a worker finish its job before you stop it for an update."]} />
       </Stage>
     </Project>
   );

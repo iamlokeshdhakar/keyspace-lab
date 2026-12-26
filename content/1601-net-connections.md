@@ -11,8 +11,6 @@ concepts:
 - Connection
 - Connection pool
 - Multiplexing
-- Latency
-- Round trip
 ---
 ## problem: 200 connections, and one is busy
 

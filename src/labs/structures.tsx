@@ -17,6 +17,7 @@ import { InnerTtlLab } from "./compact/inner-ttl";
 import { TemplateLab } from "./compact/template";
 import { useBench } from "./useBench";
 import { Ran } from "./shared";
+import { plural } from "@/lib/words";
 
 /* ---------------------------------------------------------------- strings */
 
@@ -480,7 +481,6 @@ function SetAlgebra() {
 
 /* ------------------------------------------------------------ sorted sets */
 
-const plural = (n: number, one: string) => `${n.toLocaleString("en")} ${one}${n === 1 ? "" : "s"}`;
 const PLAYERS: [number, string, number][] = [[120, "ana", 1], [150, "bo", 2], [180, "chen", 1], [210, "dev", 3], [260, "eli", 1], [300, "fay", 1], [340, "gus", 2], [410, "hana", 1]];
 const EXTRA = ["ivy", "jo", "kai", "lena", "max", "nia", "otto", "pia", "quin", "rio", "sam", "tara", "uma", "vik"];
 const MAX_MEMBERS = 22;
@@ -548,7 +548,7 @@ function Lanes({ variant }: { variant: string }) {
   const change = (d: number) => {
     if (!sel) return;
     const how = s.zsl.updateScore(sel, sel.score + d);
-    upd({ found: sel.ele, text: how === "in-place" ? `${sel.ele} now has ${sel.score} points and still stands between the same two neighbours. Redis only changed the number.` : `${sel.ele} now has ${sel.score} points and has passed a neighbour. Redis took it out of the list and put it back in at its new place, with the same number of levels.` });
+    upd({ found: sel.ele, text: how === "in-place" ? `${sel.ele} now has ${plural(sel.score, "point")} and still stands between the same two neighbours. Redis only changed the number.` : `${sel.ele} now has ${plural(sel.score, "point")} and has passed a neighbour. Redis took it out of the list and put it back in at its new place, with the same number of levels.` });
   };
   const remove = () => {
     if (!sel || nodes.length < 2) return;
@@ -632,8 +632,15 @@ interface DualRun {
   trace: TraceHop[];
   found?: string;
 }
+/** The levels are random in Redis. Here they are the ones of the other skip list lab, so that the jumps have something to skip. */
+function chosenLevels(r: MiniRedis) {
+  const v = r.lookup("board", "peek")?.value;
+  if (v?.type !== "zset" || v.enc !== "skiplist") return;
+  v.zsl = new SkipList(5);
+  for (const [s, e, l] of PLAYERS) v.dict.set(e, v.zsl.insert(s, e, l));
+}
 function DualLab() {
-  const h = useBench([`ZADD board ${PLAYERS.map(([s, e]) => `${s} ${e}`).join(" ")}`], { config: { "zset-max-listpack-entries": "4" }, skiplist: true });
+  const h = useBench([`ZADD board ${PLAYERS.map(([s, e]) => `${s} ${e}`).join(" ")}`], { config: { "zset-max-listpack-entries": "4" }, skiplist: true }, chosenLevels);
   const [who, setWho] = useState("dev");
   const [ran, setRan] = useState<DualRun | null>(null);
   const v = h.redis.lookup("board", "peek")?.value;
@@ -753,7 +760,7 @@ function LedgerLab() {
       </div>
       <Stats
         items={[
-          ["Your data (names and values)", `${payload} B`],
+          ["Your data (names and values)", `${payload.toLocaleString("en-US")} B`],
           ["Memory in total", `${total} B`],
           ["Blocks of memory", allocs],
           ["Bytes in these blocks", `${got} B`],
@@ -761,7 +768,7 @@ function LedgerLab() {
         ]}
       />
       <p style={{ margin: 0 }}>
-        {keys.length ? `Only ${payload} of ${total} bytes are your data. The other ${total - payload} bytes are overhead: what Redis needs to describe and to find the data.` : "There are no keys now. Save one to see what it costs."}
+        {keys.length ? `Only ${payload.toLocaleString("en-US")} of ${bytesOf(total)} are your data. The other ${bytesOf(total - payload)} are overhead: what Redis needs to describe and to find the data.` : "There are no keys now. Save one to see what it costs."}
       </p>
       {keys.length > 0 && (
         <>

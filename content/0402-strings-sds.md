@@ -67,7 +67,7 @@ Before Redis adds the new bytes, it looks at the free room:
 
 1. The new length is 60 + 10 = 70 bytes.
 2. Redis asks for double: room for 140 bytes.
-3. Memory is given out in blocks of fixed sizes. Your text and its header need 105 bytes or more, and the next larger size leaves room for 156 bytes of text. Redis writes 156 into the header, so it can use all of the block.
+3. Memory is given out in blocks of fixed sizes. The 140 bytes, 3 for the header and 1 for the end of the text make 144 bytes. The next larger size is 160, and it leaves room for 156 bytes of text. Redis writes 156 into the header, so it can use all of the block.
 4. Now 156 - 70 = 86 bytes are free. When you add 5 more bytes, they fit, and Redis needs no new block.
 
 Doubling stops at 1 MB. If the new length is 1 MB or more, Redis asks for only 1 MB extra.

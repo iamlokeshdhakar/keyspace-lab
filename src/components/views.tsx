@@ -7,6 +7,7 @@ import { fmtDouble, fromBytes } from "@/engine/util";
 import { size, type Inner, type Leaf, type ZNode, type ZTree } from "@/engine/zbtree";
 import { Fragment, type ReactNode } from "react";
 import { StreamNodes } from "./StreamNodes";
+import { plural } from "@/lib/words";
 
 /** One printable character per byte, or two hex digits. */
 const face = (c: string) => {
@@ -26,7 +27,6 @@ function How({ children }: { children: ReactNode }) {
     </p>
   );
 }
-const plural = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString("en")} ${n === 1 ? one : many}`;
 
 /** `n` bytes of one kind. `at` draws byte number i, so a long value costs nothing until it is shown. */
 type Seg = { cls: string; n: number; at: (i: number) => string; name: string };

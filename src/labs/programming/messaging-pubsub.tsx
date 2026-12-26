@@ -3,6 +3,7 @@ import { useReducer, useState } from "react";
 import { Btn, Field, LabFrame, Log, Pick, Range, Seg, Stats } from "@/components/ui";
 import { keySlot } from "@/sims/cluster";
 import { busCopies, HARD, initPubsub, pubsubReducer, shardedReply, shardOfChannel, SOFT } from "@/sims/pubsub";
+import { plural } from "@/lib/words";
 
 const size = (kb: number) => (kb >= 1024 ? `${(kb / 1024).toFixed(kb % 1024 ? 1 : 0)} MB` : `${kb} KB`);
 const last = (xs: string[], n = 8) => (xs.length > n ? `… ${xs.slice(-n).join(" ")}` : xs.join(" ") || "nothing yet");
@@ -112,7 +113,7 @@ export function ShardedBench() {
           ["Where a listener connects", sharded ? `server-${owner + 1}` : "any server"],
         ]}
       />
-      <div className="grid-keys" role="img" aria-label={`${copies} other servers get the message`}>
+      <div className="grid-keys" role="img" aria-label={`${plural(copies, "other server")} ${copies === 1 ? "gets" : "get"} the message`}>
         {Array.from({ length: shape.shards }, (_, sh) =>
           Array.from({ length: shape.replicas + 1 }, (_, r) => {
             const source = sh === node && r === 0;

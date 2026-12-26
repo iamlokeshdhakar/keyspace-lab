@@ -117,7 +117,7 @@ export function LocksScreen() {
           rows={rows}
           end={end}
           unit="s"
-          legend={[["good", "works"], ["bad", n.both ? "two servers work at once" : "crash"]]}
+          legend={[["calm", "server 1 has the lock"], ["wait", "server 2 has the lock"], ["good", "works"], ...(n.both ? [["bad", "two servers work at once"] as ["bad", string]] : []), ...(crash === "yes" ? [["bad", "crash", "mark"] as ["bad", string, "mark"]] : [])]}
         />
         <p aria-live="polite" className={`verdict ${n.both ? "no" : "ok"}`}>
           {n.both ? `The lock ends after ${n.held} s, but server 1 works on until ${n.worked} s. For ${n.both} seconds, both work.` : crash === "yes" ? `Server 1 is gone after ${n.worked} s. Server 2 waits until the lock ends, ${n.held - n.worked} seconds more.` : "The servers never work at the same time."}

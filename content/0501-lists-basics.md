@@ -2,7 +2,7 @@
 title: "What a Redis list is, and what you can do with it"
 minutes: 12
 summary: A list holds many values under one key, in the order in which you added them. You can add and take values at both ends. That makes a list good for a line of jobs, for a stack, or for "the latest ten things". Redis creates a list with the first value and deletes it after the last one.
-versions: The replies were tried on a Redis 7.0.15 server. The commands are the same in Redis 8.12.
+versions: The commands and their replies are the same in Redis 7.0 and 8.12.
 objectives:
 - Add, take and read values at both ends of a list
 - Build a queue, a stack and a list of the latest news

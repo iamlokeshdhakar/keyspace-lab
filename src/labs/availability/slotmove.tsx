@@ -3,6 +3,7 @@ import { useReducer } from "react";
 import { Btn, LabFrame, Log, Range, Stats } from "@/components/ui";
 import { usePlay } from "@/lib/usePlay";
 import { initMove, KEYS, moveReducer, type AtomicLane, type KeyLane, type MoveState } from "@/sims/slotmove";
+import { plural } from "@/lib/words";
 
 const ATOMIC_STEPS: [AtomicLane["phase"], string][] = [["snapshot", "Snapshot"], ["incremental", "New changes"], ["handoff", "Short pause"], ["done", "B has the slot"]];
 const KEY_STEPS: [KeyLane["phase"], string][] = [["open", "Moving keys one by one"], ["done", "B has the slot"]];
@@ -106,7 +107,7 @@ export function SlotMigrationLab({ variant = "compare" }: { variant?: string }) 
           <Store
             title="Server B"
             held={m.phase !== "done"}
-            note={m.phase === "done" ? "Owner of the slot." : m.phase === "failed" ? "It has thrown its keys away. It will try again by itself." : m.phase === "idle" ? "Knows nothing yet." : `Clients can't see these keys. Still to come: ${m.snapshot.length} keys, ${m.stream.length} newer changes.`}
+            note={m.phase === "done" ? "Owner of the slot." : m.phase === "failed" ? "It has thrown its keys away. It will try again by itself." : m.phase === "idle" ? "Knows nothing yet." : `Clients can't see these keys. Still to come: ${plural(m.snapshot.length, "key")}, ${plural(m.stream.length, "newer change")}.`}
             data={m.b}
           />
           <Tally lane={m} />

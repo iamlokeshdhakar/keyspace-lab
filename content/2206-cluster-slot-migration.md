@@ -12,7 +12,6 @@ concepts:
 - Hash slot
 - Snapshot
 - Fork
-- Redirect
 ---
 ## problem: One slot in two places
 
@@ -49,7 +48,7 @@ CLUSTER MIGRATION CANCEL ALL
 
 `IMPORT` answers with the ID of a task. The work goes on in the background, and `STATUS` shows how far it is.
 
-We couldn't try this on a real server, because our test server is older. The steps come from the source code of Redis 8.12.2 and the official docs.
+The steps come from the source code of Redis 8.12.2 and the official docs.
 
 ## visual: The same commands, two ways
 

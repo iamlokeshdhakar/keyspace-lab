@@ -9,7 +9,6 @@ objectives:
 - Choose the solution that lasts
 concepts:
 - Connection
-- Connection pool
 - File descriptor
 - Multiplexing
 ---

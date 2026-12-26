@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { Btn, LabParts, Range, Seg, Stats } from "@/components/ui";
 import { makeRng } from "@/engine/util";
 import { cmsIncr, cmsNew, cmsQuery, topkAdd, topkList, topkNew, trueCounts, zipfStream } from "@/sims/sketch";
+import { plural } from "@/lib/words";
 
 /** One seeded stream of up to 20,000 events over 500 items, the first few far more frequent. */
 const STREAM = zipfStream(20000, 500, makeRng(2026));
@@ -46,7 +47,7 @@ export function CmsPanel() {
         ]}
       />
       <div className="scroll" tabIndex={0} aria-label="The counters. A stronger colour means a larger number">
-        <svg className="plot" viewBox={`0 0 ${width * cell} ${depth * 14}`} role="img" aria-label={`${depth} rows of ${width} counters`} style={{ maxWidth: 600 }}>
+        <svg className="plot" viewBox={`0 0 ${width * cell} ${depth * 14}`} role="img" aria-label={`${plural(depth, "row")} of ${width} counters`} style={{ maxWidth: 600 }}>
           {Array.from(r.c.cells).map((v, i) => (
             <rect key={i} x={(i % width) * cell} y={Math.floor(i / width) * 14} width={cell - 1} height={12} fill="var(--memory)" opacity={v ? 0.15 + (0.85 * Math.log(1 + v)) / Math.log(1 + r.max) : 0.05} />
           ))}
@@ -127,7 +128,7 @@ export function TopKPanel() {
           <ol className="notes">
             {r.list.map((x) => (
               <li key={x.item}>
-                <span className="mono">{x.item}</span> {x.count} (really {r.truth.get(x.item) ?? 0})
+                <span className="mono">{x.item}</span> {x.count.toLocaleString("en-US")} (really {(r.truth.get(x.item) ?? 0).toLocaleString("en-US")})
               </li>
             ))}
           </ol>

@@ -101,7 +101,7 @@ This part is for people who like to read code. You don't need it for the questio
 
 - `serverCron()` compares two numbers for each rule: `server.dirty` with the changes, and the time since `server.lastsave` with the seconds.
 - `server.lastsave` is set at the end of a good save. `dirty_before_bgsave` holds the number of changes when the save began.
-- Only one child process runs at a time. If the append-only file is being written new, a save has to wait.
+- Only one child process runs at a time. While Redis rewrites the append-only file, a save has to wait.
 
 ## check: Check yourself
 

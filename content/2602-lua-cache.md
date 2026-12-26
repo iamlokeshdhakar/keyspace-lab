@@ -9,7 +9,6 @@ objectives:
 - Avoid filling the memory with copies of one script
 concepts:
 - Script
-- Bandwidth
 - Pipelining
 - Replica
 ---

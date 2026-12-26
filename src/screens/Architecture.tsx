@@ -56,7 +56,7 @@ export function ArchitectureScreen() {
         </dl>
       </Section>
 
-      <Section id="open" left="Left open" right={`${GAPS.length} topics`} title="Not in the documentation" light="So we read the code" intro={`We searched ${CHECKED.pages} pages of the official documentation for these topics. It names some of them, but doesn't explain how they work today. Each one leads to the component and to the lesson that follow the source code.`}>
+      <Section id="open" left="Left open" right={`${GAPS.length} topics`} title="Not in the documentation" light="But in the source code" intro={`The official documentation names some of these topics, but doesn't explain how they work today. Each one leads to the component and to the lesson that follow the source code.`}>
         <ul className="arch-gaps">
           {GAPS.map((g) => (
             <li key={g.id}>
@@ -80,7 +80,7 @@ export function ArchitectureScreen() {
           </div>
           <div>
             <h3>All sources</h3>
-            <p>Every page and file behind the statements, with the words that we rely on.</p>
+            <p>Every page and file behind the statements, with the words that support them.</p>
             <ArrowLink href="/architecture/sources">See the sources</ArrowLink>
           </div>
           <div>
@@ -213,7 +213,7 @@ export function ArchitectureSourcesScreen() {
   return (
     <div className="wrap page arch-page">
       <PageHead label="Architecture" right={`${quotes} quoted places`} title="Sources of the architecture">
-        A script checks that each page, each file and all of these words exist: in the documentation as it stood on {CHECKED.date}, and in the source code of Redis {BASELINE}. The links to the documentation lead to the live pages, which can change.
+        The architecture section is based on the <a href="https://redis.io/docs/latest/" target="_blank" rel="noreferrer">official Redis documentation</a>, as it was on {CHECKED.date}, and on the <a href="https://github.com/redis/redis/tree/8.12.2" target="_blank" rel="noreferrer">source code of Redis {BASELINE}</a>. The links to the documentation lead to the live pages, which can change.
       </PageHead>
       <Back />
       <section className="arch-text">

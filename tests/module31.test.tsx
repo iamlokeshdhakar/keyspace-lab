@@ -99,7 +99,7 @@ describe("lesson: Redlock", () => {
   it("does what the steps say", () => {
     render(<LockLab variant="redlock" />);
     click("A: take the lock");
-    expect(text()).toContain("10000 - 5 - 102 = 9893 ms");
+    expect(text()).toContain("10,000 - 5 - 102 = 9,893 ms");
     click("Reset");
     three();
     expect(text()).toContain("3 of 5 servers said OK");

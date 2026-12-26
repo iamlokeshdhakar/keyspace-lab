@@ -10,7 +10,6 @@ objectives:
 concepts:
 - Redlock
 - Lock
-- Lease
 - Majority
 - Fencing token
 ---

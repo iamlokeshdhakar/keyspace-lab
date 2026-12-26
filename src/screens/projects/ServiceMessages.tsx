@@ -22,7 +22,7 @@ export const missed = (perSec: number, hours: number, keep: number) => Math.max(
 
 type Sent = "db" | "redis" | "outbox";
 type Lane = "one" | "many" | "parts";
-const JOBS: [string, number][] = [["created", 3], ["paid", 6], ["cancelled", 2]];
+const JOBS: [string, number][] = [["created", 3], ["paid", 7], ["cancelled", 4]];
 /** Three messages about order 17 and one about order 18, for two workers. */
 export function lanes(lane: Lane): { rows: Row[]; order: string[]; end: number } {
   const a: Row = { name: "Worker 1", bars: [] };
@@ -43,7 +43,7 @@ export function lanes(lane: Lane): { rows: Row[]; order: string[]; end: number }
     for (let i = 0; i < 3; i++) t = put(a, t, i);
     if (lane === "parts") b.bars!.push({ from: 0, to: 9, tone: "calm", text: "order 18" });
   }
-  return { rows: lane === "one" ? [a] : [a, b], order: done.sort((x, y) => x[1] - y[1]).map((x) => x[0]), end: 12 };
+  return { rows: lane === "one" ? [a] : [a, b], order: done.sort((x, y) => x[1] - y[1]).map((x) => x[0]), end: 14 };
 }
 
 export function ServiceMessagesScreen() {
@@ -79,7 +79,7 @@ export function ServiceMessagesScreen() {
     ["No order gets lost before it is in the stream", sent === "outbox", sent === "" ? "You haven't chosen how an order gets into the stream. Go to step 4." : sent === "outbox" ? "The order and its message are saved together in the database." : sent === "db" ? "After a crash in between, the order exists, but no program hears about it. Go back to step 4." : "After a crash in between, the programs work on an order that doesn't exist. Go back to step 4."],
     ["A message that comes twice does no harm", twice === "id", twice === "" ? "You haven't chosen. Go to step 5." : twice === "id" ? "Each program remembers the numbers of the messages that it has handled." : "The stock goes down twice for one order. Go back to step 5."],
     ["Messages about one order stay in order", lane === "one" || lane === "parts", lane === "" ? "You haven't chosen how many workers there are. Go to step 6." : lane === "many" ? "Two workers can finish the messages in the wrong order. Go back to step 6." : lane === "one" ? "One worker does one thing after another. Check that it is quick enough." : "All messages about one order go to the same part of the stream."],
-    ["A program can be away for some hours", trim !== "" && gone === 0, trim === "" ? "You haven't chosen how the stream gets shorter. Go to step 7." : gone ? `After ${hours} hours, ${num(gone)} messages would be gone before the mail program reads them. Go back to step 7.` : trim === "acked" ? "Redis keeps each message until all programs are done with it. Watch the memory if one is away for days." : `Everything that comes in ${hours} hours is still there.`],
+    ["A program can be away for some hours", trim !== "" && gone === 0, trim === "" ? "You haven't chosen how the stream gets shorter. Go to step 7." : gone ? `After ${hours === 1 ? "one hour" : `${hours} hours`}, ${num(gone)} messages would be gone before the mail program reads them. Go back to step 7.` : trim === "acked" ? "Redis keeps each message until all programs are done with it. Watch the memory if one is away for days." : `Everything that comes in ${hours === 1 ? "one hour" : `${hours} hours`} is still there.`],
   ];
   return (
     <Project id="service-messages" steps={9}>
@@ -196,7 +196,7 @@ export function ServiceMessagesScreen() {
         <P text="The mail program breaks in the evening, and somebody repairs it in the morning. In the meantime, the stream grows. You can't keep all messages forever, so something deletes old ones. Is it quicker than the repair?" />
         <div className="row">
           <Range label="Messages each second" value={rate} min={1} max={500} onChange={setRate} />
-          <Range label="The program is away for" value={hours} min={1} max={72} unit=" hours" onChange={setHours} />
+          <Range label="The program is away for" value={hours} min={1} max={72} unit={hours === 1 ? " hour" : " hours"} onChange={setHours} />
           <Range label="Length of the stream" value={keep} min={10} max={5000} step={10} unit=" thousand" onChange={setKeep} />
         </div>
         <Choice

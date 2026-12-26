@@ -9,7 +9,6 @@ objectives:
 - Avoid losing entries that a group still needs
 concepts:
 - Stream
-- Consumer group
 - Pending entry
 - Lag
 ---

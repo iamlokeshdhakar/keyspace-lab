@@ -70,7 +70,7 @@ export function SessionsScreen() {
   const one = cost(`HSET session:${"a".repeat(32)} user 100482 ${Array.from({ length: fields }, (_, i) => `field${i} ${"v".repeat(12)}`).join(" ")}`, `EXPIRE session:${"a".repeat(32)} 1800`);
   const verdicts: Verdict[] = [
     ["Every server knows who is logged in", place === "redis", place === "redis" ? "All servers ask the same Redis, and a restart of one server doesn't matter." : "Only one server knows the user. Choose Redis in step 2."],
-    ["Every login ends some day", rule === "both" || rule === "fixed", rule === "" ? "You haven't chosen when a login ends. Go to step 4." : rule === "idle" ? "Somebody who opens a page often enough is never logged out. This is also true for a thief with a stolen session. Go back to step 4." : rule === "fixed" ? `After ${max} hours, everybody has to log in again. But a computer in a library stays logged in until then.` : "A login ends after a pause, and at the latest after the longest time."],
+    ["Every login ends some day", rule === "both" || rule === "fixed", rule === "" ? "You haven't chosen when a login ends. Go to step 4." : rule === "idle" ? "Somebody who opens a page often enough is never logged out. This is also true for a thief with a stolen session. Go back to step 4." : rule === "fixed" ? `After ${max === 1 ? "one hour" : `${max} hours`}, everybody has to log in again. But a computer in a library stays logged in until then.` : "A login ends after a pause, and at the latest after the longest time."],
     ["A user can log out on all devices", all === "set" || all === "number", all === "" ? "You haven't chosen a way. Go to step 5." : all === "scan" ? "To find the logins of one user, Redis has to look at all keys. Go back to step 5." : "You reach all logins of one user without a search."],
     ["Nobody can guess an ID", id === "random" && bits >= 128, id === "" ? "You haven't chosen how to make the ID. Go to step 6." : id === "counter" ? "The next number is easy to guess. Go back to step 6." : bits < 128 ? `With ${bits} random bits, a program could find a login. Use 128 bits in step 6.` : "The ID has 128 random bits."],
     ["Logins don't disappear when memory is full", policy === "apart", policy === "" ? "You haven't tried it yet. Go to step 7." : policy === "apart" ? "Logins have a Redis of their own, so copies of pages can't push them out." : policy === "noeviction" ? "The logins stayed, but Redis refused new data. New users can't log in then. Go back to step 7." : `Only ${full?.logins ?? 0} of 40 logins were left. Go back to step 7.`],
@@ -88,7 +88,7 @@ export function SessionsScreen() {
         <p>Two times matter: how long may somebody do nothing, and how long may a login last in total?</p>
         <div className="row">
           <Range label="Longest pause" value={idle} min={5} max={120} step={5} unit=" minutes" onChange={setIdle} />
-          <Range label="Longest login" value={max} min={1} max={20} unit=" hours" onChange={setMax} />
+          <Range label="Longest login" value={max} min={1} max={20} unit={max === 1 ? " hour" : " hours"} onChange={setMax} />
         </div>
         <p style={{ marginTop: 14 }}>A bank uses a few minutes and less than an hour. A shop uses days or weeks, and asks for the password again before somebody pays.</p>
       </Stage>
@@ -106,6 +106,7 @@ export function SessionsScreen() {
         <p aria-live="polite" className={`verdict ${known ? "ok" : "no"}`}>
           {known ? `Server ${server} answers: Hello Mia.` : `Server ${server} answers: Please log in. ${server === 2 ? "It never heard of you, because you logged in on server 1." : "Its memory is empty after the restart."}`}
         </p>
+        <P live muted text={restarted ? `Server 1 was restarted ${restarted === 1 ? "once" : `${restarted} times`}. Its own memory is empty now.` : "No server was restarted yet."} />
         <P text="You could always send a user to the same server. But then every restart still logs people out, and one server can get many more users than the other." />
       </Stage>
 
@@ -126,7 +127,7 @@ export function SessionsScreen() {
       </Stage>
 
       <Stage n={4} title="Decide when a login ends">
-        <P text="Now look at a whole day. A user logs in and opens a page regularly for 14 hours. Or it isn't the user, but a thief who has stolen the session ID." />
+        <P text="Now look at a whole day. A user logs in and opens a page regularly for 14 hours. Or it isn't the user, but a thief who has stolen the session ID. Red is the time after the longest login that you chose in step 1." />
         <Range label="Opens a page every" value={every} min={5} max={120} step={5} unit=" minutes" onChange={setEvery} />
         <Timeline
           label={`One day. ${rows.map((x) => `${{ idle: "After a pause", fixed: "After a fixed time", both: "Both" }[x.r]}: logged in for ${(x.end / 60).toFixed(1)} hours`).join(". ")}.`}

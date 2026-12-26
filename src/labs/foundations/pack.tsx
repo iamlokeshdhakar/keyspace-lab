@@ -22,9 +22,9 @@ export function PackLab() {
   const at = good ? place(id, per) : null;
   return (
     <LabFrame id="pack" onReset={() => (setTotal("1000000"), setPer(1), setLimit("512"), setRaw("1234"))}>
-      <Seg label="Products, each with one counter" value={total} onChange={setTotal} options={TOTALS} />
-      <Seg label="How to store the counters" value={String(per)} onChange={(v) => setPer(Number(v) as Group)} options={GROUPS.map((g) => [String(g), NAMES[g]] as const)} />
-      <Seg label="Limit of a small hash (hash-max-listpack-entries)" value={limit} onChange={setLimit} options={[["512", "512 (normal)"], ["1000", "1,000"]]} />
+      <Seg named label="Products, each with one counter" value={total} onChange={setTotal} options={TOTALS} />
+      <Seg named label="How to store the counters" value={String(per)} onChange={(v) => setPer(Number(v) as Group)} options={GROUPS.map((g) => [String(g), NAMES[g]] as const)} />
+      <Seg named label="Limit of a small hash (hash-max-listpack-entries)" value={limit} onChange={setLimit} options={[["512", "512 (normal)"], ["1000", "1,000"]]} />
       <ul className="packs" aria-label="Memory for each way">
         {rows.map(({ g, p }) => (
           <li key={g} className={g === per ? "on" : ""}>

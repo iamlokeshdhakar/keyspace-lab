@@ -1,3 +1,4 @@
+import { plural } from "@/lib/words";
 /** One "recent visits" list that two application servers keep up to date, in three designs. */
 export type Design = "opaque" | "checked" | "list";
 export type Who = "A" | "B";
@@ -57,7 +58,7 @@ function step(s: VisitsState, w: Who): VisitsState {
       who: { ...s.who, [w]: { copy: s.stored, token: s.version } },
       trips: s.trips + 1,
       bytes: s.bytes + s.stored.length * VISIT_BYTES,
-      log: [...s.log, { text: `${w} read the list (${s.stored.length} visits).`, kind: "info" }],
+      log: [...s.log, { text: `${w} read the list (${plural(s.stored.length, "visit")}).`, kind: "info" }],
     };
   const done = { ...s.who, [w]: { copy: null, token: 0 } };
   const v = s.next;

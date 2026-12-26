@@ -13,6 +13,7 @@ import used from "@/data/reference/uses.generated.json";
 import { COMMANDS } from "@/engine/commands";
 import { BASELINE } from "@/engine/redis";
 import { matches } from "@/lib/search";
+import { plural } from "@/lib/words";
 
 interface Command {
   n: string;
@@ -147,7 +148,7 @@ export function ReferenceScreen() {
             </div>
           )}
           <h2 className="sr">{q ? "Matching commands" : group}</h2>
-          <LabelRow left={q ? "Results" : group} right={`${cmds.length} commands`} />
+          <LabelRow left={q ? "Results" : group} right={plural(cmds.length, "command")} />
           <div>
             {cmds.slice(0, 120).map((c) => (
               <CommandRow key={c.n} c={c} />

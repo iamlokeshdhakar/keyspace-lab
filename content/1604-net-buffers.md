@@ -11,8 +11,6 @@ concepts:
 - Query buffer
 - Output buffer
 - Backpressure
-- Pub/Sub
-- Eviction
 - Replica
 ---
 ## problem: Where did the memory go?
@@ -72,7 +70,7 @@ The setting is `client-output-buffer-limit`. It has three numbers for each kind 
 :::
 
 :::note simulation
-A real connection has buffers in the operating system too. We tried it with Redis 7.0.15 and a listener that never read. It was closed after 37 messages of 1 MB, not after 32.
+A real connection has buffers in the operating system too. Here is an example with Redis 7.0.15 and a listener that never read. It was closed after 37 messages of 1 MB, not after 32.
 :::
 
 ## concept: One limit for all clients together

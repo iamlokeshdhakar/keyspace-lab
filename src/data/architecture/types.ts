@@ -71,6 +71,8 @@ export interface Frame {
   layer: Layer;
   wide: Rect;
   tall: Rect;
+  /** The name stands at the right end in the wide picture, because an arrow comes in at the left. */
+  right?: true;
 }
 export interface Arrow {
   from: string;

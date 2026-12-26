@@ -101,7 +101,7 @@ export function GlobalLimiterScreen() {
           {{ normal: "60 requests in a minute, all from Virginia.", travel: "120 requests in a minute. After 20 seconds they come from the next place, as with a program that runs in several places.", attack: "900 requests in a minute, 300 from each place, all spread evenly." }[visits]}
         </p>
         <Table label="five designs with the same requests" head={["Design", "Allowed", "Refused too early", "Added time, on average"]} rows={rows} pick={design === "" ? undefined : DESIGNS.findIndex((x) => x[0] === design)} />
-        <P muted text={`The limit is ${limit}. "Refused too early" counts requests that were refused although the user was still below the limit. In the last design, the places tell each other their numbers every ${sync} seconds.`} />
+        <P muted text={`The limit is ${limit}. "Refused too early" counts requests that were refused although the user was still below the limit. In the last design, the places tell each other their numbers every ${sync === 1 ? "second" : `${sync} seconds`}.`} />
         <Choice<Design>
           label="Your design"
           value={design}
@@ -120,7 +120,7 @@ export function GlobalLimiterScreen() {
         <P text="In the last design, a small program in each place sends the new requests of each user to the other places. There it adds them with `INCRBY`. Between two messages, no place knows what the others allow." />
         <Range label="The places tell each other every" value={sync} min={1} max={30} unit=" s" onChange={setSync} />
         <Amounts label="Requests that get through during an attack" items={gaps.map((g) => ({ name: `every ${g.s} s`, n: g.n, text: String(g.n), bad: g.n > accepted }))} />
-        <P text={`An attack sends 15 requests a second, 5 in each place. With your ${sync} seconds, ${minute("share", "attack", limit, sync).allowed} get through. The limit is ${limit}.`} />
+        <P text={`An attack sends 15 requests a second, 5 in each place. With your ${sync === 1 ? "one second" : `${sync} seconds`}, ${minute("share", "attack", limit, sync).allowed} get through. The limit is ${limit}.`} />
         <Code lang="redis" text={"INCR rl:{user:42}:29333333:here\nGET rl:{user:42}:29333333:others"} />
         <P muted text="Two keys for each user and minute: one for this place, and one that the program fills with the numbers of the others. In a script, both are read and changed in one step." />
         <P text="There are also ready-made databases for this. Redis Software and Redis Cloud, two products that cost money, have Active-Active databases. Each place writes to its own copy, and the counters add up what all places have counted. This is not part of the open-source Redis that this course is about. Here too, a number from far away arrives a little later." />

@@ -54,7 +54,7 @@ Four primaries are no safer than three. They only have more room.
 
 And ten replicas don't help here, because replicas don't vote.
 
-We tried it with six real servers. When a primary **and** its replica were gone, every key got `CLUSTERDOWN`. After we set `cluster-require-full-coverage no` on the servers, two of our three test keys worked again.
+Here is an example with six servers. When a primary **and** its replica were gone, every key got `CLUSTERDOWN`. After we set `cluster-require-full-coverage no` on the servers, two of our three test keys worked again.
 
 ## visual: Three rooms
 

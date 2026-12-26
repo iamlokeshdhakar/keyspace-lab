@@ -10,8 +10,6 @@ objectives:
 concepts:
 - Snapshot
 - Append-only file
-- appendfsync
-- AOF rewrite
 - Fork
 ---
 ## problem: Two wishes on one page

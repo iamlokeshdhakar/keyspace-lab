@@ -9,7 +9,6 @@ objectives:
 - Shorten a stream with MAXLEN and ~
 concepts:
 - Stream
-- Entry ID
 - Listpack
 - Block of memory
 - Trim

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Btn, LabFrame, Log, Range, Seg, Stats } from "@/components/ui";
 import { FULLSYNC, fullSync, neededLimit, type FullSyncParams } from "@/sims/fullsync";
 
-const span = (s: number) => (s < 1 ? "under 1 s" : s < 120 ? `${Math.round(s)} s` : `${Math.round(s / 60)} minutes`);
+const span = (s: number) => (s < 1 ? "under 1 s" : s < 120 ? `${Math.round(s)} s` : s < 7200 ? `${Math.round(s / 60)} minutes` : s < 172800 ? `${Math.round(s / 3600)} hours` : `${Math.round(s / 86400)} days`);
 const mbText = (m: number) => (m >= 1000 ? `${(m / 1000).toFixed(1)} GB` : `${Math.round(m)} MB`);
 
 /** The time a full sync takes, and whether the waiting changes break it. */

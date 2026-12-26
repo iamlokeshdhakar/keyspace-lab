@@ -2,13 +2,12 @@
 title: "Length and room: how much memory a text gets"
 minutes: 13
 summary: Memory comes in blocks of fixed sizes, so a text often gets a little more than it needs. A text that grows with APPEND gets a lot more, because Redis keeps room for the next time. Saving the value again with SET gives the extra room back. MEMORY USAGE shows you the difference.
-versions: The block sizes for texts of 61 bytes and more, and the growth, were checked on a Redis 7.0.15 server. The answers of MEMORY USAGE come from the simulated Redis 8.12 on this site. A real server can answer with slightly different numbers.
+versions: The block sizes for texts of 61 bytes and more, and the growth, are from Redis 7.0.15. The answers of MEMORY USAGE come from the simulated Redis 8.12 on this site. A real server can answer with slightly different numbers.
 objectives:
 - Calculate the block that a text needs
 - Explain why the same text can need different amounts of memory
 - Get unused room back
 concepts:
-- Block of memory
 - Allocator
 - Header
 - Free room

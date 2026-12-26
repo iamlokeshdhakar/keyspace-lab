@@ -10,9 +10,7 @@ objectives:
 concepts:
 - Cache stampede
 - Lock
-- Cache penetration
 - Jitter
-- Hit rate
 ---
 ## problem: Each protection has a price
 

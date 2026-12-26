@@ -2,7 +2,7 @@
 title: How Redis receives and reads a command
 minutes: 13
 summary: A command arrives as bytes over a TCP connection. The bytes can come in pieces, or several commands can come at once. Redis collects them in a query buffer and takes the parts out as soon as they are complete. This is called parsing.
-versions: The behaviour was tried on a Redis 7.0.15 server and compared with the source code of 8.12.2. Newer versions read several commands of one client in advance.
+versions: This is how Redis 7.0.15 behaves, and the source code of 8.12.2 says the same. Newer versions read several commands of one client in advance.
 objectives:
 - Explain why a command can arrive in pieces
 - Say what waits in the query buffer, and when Redis runs the command

@@ -9,8 +9,6 @@ objectives:
 - Decide between one big key and many small ones
 concepts:
 - Key
-- Data structure
-- Lost update
 - TTL
 - Hash slot
 ---

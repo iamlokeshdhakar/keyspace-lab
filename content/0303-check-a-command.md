@@ -2,7 +2,7 @@
 title: "Look up and check: may this command run?"
 minutes: 14
 summary: Before a command runs, Redis looks up its name and then asks a list of questions. Is the number of parts right? Has the client logged in? Is there enough memory? The first "no" ends the command with an error. If you know the order of the questions, the error tells you exactly how far you came.
-versions: The order of the checks was read in the source code of 8.12.2 and tried on a Redis 7.0.15 server. The text of the NOPERM error is a little different in 7.0.
+versions: The order of the checks comes from the source code of 8.12.2. The text of the NOPERM error is a little different in 7.0.
 objectives:
 - Read an entry of the command table
 - Put the most important checks in order
@@ -13,7 +13,6 @@ concepts:
 - ACL
 - maxmemory
 - Replica
-- Protected mode
 ---
 ## problem: The same command, five different answers
 

@@ -215,6 +215,6 @@ describe("the upgrade", () => {
     expect(text()).toContain("All three run 8.12, and your users noticed nothing.");
     click("Put 8.8 back on node-b");
     expect(Number(stat("Orders lost"))).toBeGreaterThan(0);
-    expect(stat("Orders")).toBe("1100");
+    expect(stat("Orders")).toBe("1,100");
   });
 });

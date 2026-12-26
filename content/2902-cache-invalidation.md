@@ -10,8 +10,6 @@ objectives:
 concepts:
 - Invalidation
 - Race condition
-- Cache-aside
-- Stale read
 - TTL
 ---
 ## problem: The old address

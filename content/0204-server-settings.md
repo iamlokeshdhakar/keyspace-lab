@@ -2,7 +2,7 @@
 title: Change the settings of a server
 minutes: 14
 summary: Redis works without any settings, because each one has a normal value. You can change them in a text file before the start, or with the command CONFIG SET while the server runs. A change with CONFIG SET is gone after a restart, unless you also write it to the file. Some settings decide who can reach your data, so this lesson shows how to keep strangers out.
-versions: The answers in this lesson were recorded on a Redis 7.0.15 server. The messages and the normal values were compared with the source code of 8.12.2.
+versions: The answers in this lesson are from Redis 7.0.15. The messages and the normal values are the same in the source code of 8.12.2.
 objectives:
 - Read a setting, change it, and keep the change after a restart
 - Say which value wins when a setting stands in several places
@@ -83,6 +83,8 @@ With Docker it looks like this:
 ```bash
 docker run -d --name redis -p 127.0.0.1:6379:6379 redis:8.12 redis-server --maxmemory 100mb
 ```
+
+Do you still have the container `redis` from the lesson about starting a server? Then its name is taken, and Docker says so. Delete the old one first with `docker stop redis` and `docker rm redis`. The data in it is gone then.
 
 If you don't know which file a running server uses, type `INFO server` and look for the line `config_file`. If nothing stands behind it, the server started without a file.
 

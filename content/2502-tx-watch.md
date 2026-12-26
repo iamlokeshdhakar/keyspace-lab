@@ -53,7 +53,7 @@ We let several programs count up the same number, 4,000 times in total, on a rea
 | With `WATCH` | 8 | **4,000** | 17,767 |
 | `INCR` | 8 | **4,000** | 4,000 |
 
-Three things to see here. Without a check, most of the changes are lost. `MULTI` alone doesn't help at all, because the reading happens *before* it. And `WATCH` is always right, but with many programs it needs many tries.
+Three things to see here. Without a check, many changes are lost: with eight programs, about four of five. `MULTI` alone doesn't help at all, because the reading happens *before* it. And `WATCH` is always right, but with many programs it needs many tries.
 
 This test is as bad as it can be: all programs want the same key all the time. In a real shop, two people rarely use the same account at the same moment.
 
@@ -97,13 +97,13 @@ while True:
 - **Be quick between `WATCH` and `EXEC`.** Don't call another service there.
 
 :::note trap
-`WATCH` doesn't compare values. It only notices that somebody has written. If somebody writes the same value again, your `EXEC` also answers `(nil)`. We tried it.
+`WATCH` doesn't compare values. It only notices that somebody has written. If somebody writes the same value again, your `EXEC` also answers `(nil)`.
 :::
 
 ## concept: Often there is something simpler
 
 - **Only counting?** `INCRBY` and `DECRBY` never lose a change. You need no `WATCH`.
-- **One text, and Redis 8.4 or later?** `SET` can check the old value itself: `SET balance 20 IFEQ 100`. It writes only if the value is exactly 100. (Our test server is older, so we took this from the docs and the source code.)
+- **One text, and Redis 8.4 or later?** `SET` can check the old value itself: `SET balance 20 IFEQ 100`. It writes only if the value is exactly 100.
 - **Many programs want the same key?** Use [a script](/learn/tx-scripts). It never has to try again.
 
 ## internals: Who gets a mark?

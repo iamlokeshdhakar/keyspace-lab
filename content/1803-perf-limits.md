@@ -9,11 +9,8 @@ objectives:
 - Choose the solution that fits
 concepts:
 - Main thread
-- Bandwidth
-- Round trip
 - Processor cache
 - Swap
-- O(n)
 ---
 ## problem: The new server didn't help
 

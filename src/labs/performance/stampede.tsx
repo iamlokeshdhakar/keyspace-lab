@@ -63,18 +63,19 @@ export function StampedeLab({ variant = "" }: { variant?: string }) {
           ["Reads that gave up after 5 s", r.gaveUp, r.gaveUp ? "bad" : undefined],
         ]}
       />
-      <div className="wave" role="img" aria-label={`Database queries in each quarter of a second. The most were ${peak}.`}>
+      <div className="wave" role="img" aria-label={`Database queries in each quarter of a second, from the moment when all keys are saved. The most were ${peak.toLocaleString("en-US")}.`}>
         {r.timeline.map((n, i) => (
           <i key={i} className={(n * 1000) / BUCKET_MS > capacity ? "bad" : ""} style={{ height: `${n ? Math.max(1.5, (n / peak) * 100) : 0}%` }} />
         ))}
       </div>
-      <div className="alloc-h" style={{ margin: 0 }}>
-        <span>0 s, all keys just saved</span>
-        <span>time to live: {p.ttlS} s</span>
+      <div className="alloc-h" style={{ margin: 0, position: "relative" }}>
+        <span>0 s: saved</span>
+        {/* Below the moment at which the keys end. */}
+        <span style={{ position: "absolute", left: `${(p.ttlS * 100000) / r.durationMs}%`, transform: "translateX(-50%)", whiteSpace: "nowrap" }}>{p.ttlS} s: they end</span>
         <span>{r.durationMs / 1000} s</span>
       </div>
       <p aria-live="polite" style={{ margin: 0 }}>
-        The database can do {Math.round(capacity)} queries in a second. {r.dbQueries > 0 ? `It got ${r.dbQueries.toLocaleString("en-US")}${r.dbMissing ? `, and ${r.dbMissing.toLocaleString("en-US")} of them for things that don't exist` : ""}.` : "Nobody asked it."} {r.waited ? `${r.waited.toLocaleString("en-US")} reads waited more than 10 ms.` : "No read waited more than 10 ms."}
+        The database can do {Math.round(capacity).toLocaleString("en-US")} queries in a second. {r.dbQueries > 0 ? `It got ${r.dbQueries.toLocaleString("en-US")}${r.dbMissing ? `, and ${r.dbMissing.toLocaleString("en-US")} of them for things that don't exist` : ""}.` : "Nobody asked it."} {r.waited ? `${r.waited.toLocaleString("en-US")} reads waited more than 10 ms.` : "No read waited more than 10 ms."}
       </p>
       <Btn onClick={() => set("seed")(p.seed + 1)}>Roll the dice again</Btn>
     </LabFrame>

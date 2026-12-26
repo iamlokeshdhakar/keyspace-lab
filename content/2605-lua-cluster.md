@@ -66,7 +66,7 @@ With three servers, it goes well for about one third of the users. That's why yo
 1. `{u7}:cart` is in slot 12568, and that's on server C.
 2. No. `CROSSSLOT`: Redis has seen before the start that the two keys don't fit together.
 3. The cart has already been changed, and then came the error: `non local key`. So half of the work is done.
-4. With this first line, Redis is stricter. It refuses the key even if it's on the same server, because you didn't name it.
+4. With this first line, Redis is stricter. It refuses the key even if it's on the same server, because the key is in another slot than the one that you named.
 :::
 
 ## application: Rules that save you trouble
@@ -84,7 +84,7 @@ A script without a first line may use a key that you didn't name, as long as it'
 
 ## performance: Loading scripts in a cluster
 
-Every server has its own memory for scripts. So after a move to another server, `EVALSHA` can answer `NOSCRIPT`. A good library then sends the whole text. Functions must be loaded on every primary:
+Every server has its own memory for scripts. So after a move to another server, `EVALSHA` can answer `NOSCRIPT`. A good library then sends the whole text. Functions must be loaded on every primary. This line asks all of them which functions they have:
 
 ```bash
 redis-cli --cluster-only-masters --cluster call 10.0.0.1:6379 FUNCTION LIST

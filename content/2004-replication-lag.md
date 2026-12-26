@@ -10,9 +10,7 @@ objectives:
 concepts:
 - Replication lag
 - Replica
-- Asynchronous
 - Offset
-- Round trip
 ---
 ## problem: "My new name is gone!"
 
@@ -100,7 +98,7 @@ If the connection breaks, a replica normally still answers with its old data. Th
 
 If old data is dangerous, set it to `no`. Then the replica answers with an error, and your program notices the problem.
 
-And one more thing: a replica can also refuse work that would disturb the others. Give it more memory and the same settings as the primary, because one day it may take over.
+And one more thing: one day the replica may take over. So give it at least as much memory as the primary, and the same settings.
 
 ## performance: Do replicas make reading faster?
 

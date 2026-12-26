@@ -1,7 +1,7 @@
 ---
 title: A bigger server, or more servers?
 minutes: 10
-summary: There are four steps when Redis gets too small. First use less. Then take a bigger server. Then let replicas answer reads. Only then share the keys between several primaries. Each step costs more work than the one before, so don't jump to the last one.
+summary: There are four steps when Redis gets too small. First use less. Then take a bigger server. Then let replicas answer reads. Only then share the keys between several primaries. The last step costs by far the most work, so don't begin with it.
 versions: The same in every version.
 objectives:
 - Tell scaling up from scaling out

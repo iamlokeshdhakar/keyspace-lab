@@ -1,4 +1,5 @@
 "use client";
+import { grouped } from "@/lib/words";
 import { useReducer, useState } from "react";
 import { Btn, LabFrame, Log, Seg, Stats } from "@/components/ui";
 import { idText, initStreams, lagOf, NEVER, pendingOf, streamsReducer, type Group, type StreamAction, type StreamState } from "@/sims/streams";
@@ -26,7 +27,7 @@ function Worker({ s, g, name, mode, go }: { s: StreamState; g: Group; name: stri
       </header>
       <p className="small" style={{ margin: "0 0 8px" }}>
         Works on:{" "}
-        {held.length ? held.map((p) => `${idText(p.id)}, given out ${times(p.count)}, ${(s.now - p.at) / 1000} s ago`).join("; ") : "nothing"}
+        {held.length ? grouped(held.map((p) => `${idText(p.id)}, given out ${times(p.count)}, ${(s.now - p.at) / 1000} s ago`).join("; ")) : "nothing"}
       </p>
       <div className="row">
         {act("Read one", { type: "read", ...at })}

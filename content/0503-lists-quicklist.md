@@ -12,7 +12,6 @@ concepts:
 - Listpack
 - Linked list
 - Quicklist
-- Quicklist node
 - Queue
 ---
 ## problem: One big block is slow, many tiny blocks are wasteful

@@ -13,7 +13,6 @@ concepts:
 - Base file
 - Incremental file
 - Manifest
-- Checksum
 ---
 ## problem: 200 backups, and none of them works
 
@@ -147,9 +146,9 @@ This part is for people who like to read code. You don't need it for the questio
 
 :::challenge backup-order
 
-## next: Back to the main thread
+## next: Back to the connection
 
-Your data is safe on the disk now, and also in another place. The next lesson goes back to the main thread. It shows what happens to all other clients while one slow command is running.
+Your data is safe on the disk now, and also in another place. The next module is about the network between your program and Redis. It begins with the question how many connections a program needs.
 
 ## refs
 - src: aof.c backupStartCommand | Starts a backup

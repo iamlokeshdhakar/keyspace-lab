@@ -167,7 +167,7 @@ export function Screen({ cli, empty = "Press a button. The commands and the answ
     if (box.current) box.current.scrollTop = box.current.scrollHeight;
   }, [cli.lines]);
   return (
-    <div className="term screen">
+    <div className="term p-screen">
       <div className="term-out" ref={box} role="log" aria-label="Commands and answers" tabIndex={0}>
         {!cli.lines.length && <div className="dim">{empty}</div>}
         {cli.lines.map((l, i) =>
@@ -196,13 +196,13 @@ export interface Row {
   marks?: { at: number; tone: Tone }[];
 }
 /** Time from left to right. Every row is one server, person or key. The text for screen readers says what the picture shows. */
-export function Timeline({ rows, end, unit, label, legend = [], lines = [] }: { rows: Row[]; end: number; unit: string; label: string; legend?: [Tone, string][]; lines?: number[] }) {
+export function Timeline({ rows, end, unit, label, legend = [], lines = [] }: { rows: Row[]; end: number; unit: string; label: string; legend?: [tone: Tone, text: string, mark?: "mark"][]; lines?: number[] }) {
   const pos = (x: number) => `${Math.min(100, Math.max(0, (x / end) * 100))}%`;
   return (
-    <figure className="time">
+    <figure className="p-time">
       <div role="img" aria-label={label}>
         {rows.map((r) => (
-          <div key={r.name} className="time-row">
+          <div key={r.name} className="p-row">
             <span>{r.name}</span>
             <div>
               {lines.map((x) => (
@@ -219,7 +219,7 @@ export function Timeline({ rows, end, unit, label, legend = [], lines = [] }: { 
             </div>
           </div>
         ))}
-        <div className="time-row scale">
+        <div className="p-row scale">
           <span />
           <div>
             <small>0</small>
@@ -231,9 +231,9 @@ export function Timeline({ rows, end, unit, label, legend = [], lines = [] }: { 
       </div>
       {legend.length > 0 && (
         <figcaption>
-          {legend.map(([tone, text]) => (
+          {legend.map(([tone, text, mark]) => (
             <span key={text}>
-              <i className={tone} /> {text}
+              {mark ? <b className={tone} /> : <i className={tone} />} {text}
             </span>
           ))}
         </figcaption>
@@ -242,8 +242,8 @@ export function Timeline({ rows, end, unit, label, legend = [], lines = [] }: { 
   );
 }
 /** Amounts beside each other. A red bar is one that is too much. */
-export function Amounts({ items, label }: { items: { name: string; n: number; text: string; bad?: boolean }[]; label: string }) {
-  const max = Math.max(1, ...items.map((x) => x.n));
+export function Amounts({ items, label, full = 1 }: { items: { name: string; n: number; text: string; bad?: boolean }[]; label: string; /** The amount that fills the whole bar, if it is more than the largest one. */ full?: number }) {
+  const max = Math.max(full, ...items.map((x) => x.n));
   return (
     <div className="bars amounts" role="group" aria-label={label}>
       {items.map((x) => (
@@ -317,5 +317,6 @@ export function cost(...cmds: string[]): number {
 }
 /** Bytes in units of 1,000, so that the reader can check them in their head. */
 export const big = (n: number) => (n >= 1e12 ? `${(n / 1e12).toFixed(1)} TB` : n >= 1e9 ? `${(n / 1e9).toFixed(1)} GB` : n >= 1e6 ? `${(n / 1e6).toFixed(1)} MB` : n >= 1e3 ? `${(n / 1e3).toFixed(1)} KB` : `${Math.round(n)} B`);
-export const num = (n: number) => Math.round(n).toLocaleString("en-US");
+export const num = (n: number) => (Math.round(n) || 0).toLocaleString("en-US");
+export { plural } from "@/lib/words";
 export const MEMORY = "These numbers are calculated from the sizes in the Redis source code. A real server needs a little more, for example for the tables in which it finds the keys.";

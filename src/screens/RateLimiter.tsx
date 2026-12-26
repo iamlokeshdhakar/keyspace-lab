@@ -375,7 +375,7 @@ export function RateLimiterScreen() {
                 <P text="Since Redis 8.8 there is one command that does the same as this script:" />
                 <Code lang="redis" text={`INCREX rl:{user:42}:29333333 UBOUND ${limit} EX ${win} ENX`} />
                 <P text="`UBOUND` is the highest number allowed. `EX` is the time to live in seconds, and `ENX` sets it only if the key doesn't have one yet. The answer has two numbers: the count, and how much was added. If 0 was added, the request is refused." />
-                <P muted text="We read this in the source code of Redis 8.12.2 (`t_string.c`). The simulated Redis on this site can't run this command." />
+                <P muted text="This comes from the source code of Redis 8.12.2 (`t_string.c`). The simulated Redis on this site can't run this command." />
               </>
             )}
           </>

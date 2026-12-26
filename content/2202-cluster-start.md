@@ -13,7 +13,6 @@ concepts:
 - Primary
 - Replica
 - Hash slot
-- Failover
 ---
 ## problem: How many servers do I need?
 

@@ -10,10 +10,9 @@ objectives:
 concepts:
 - Replica
 - Primary
-- Replication lag
-- Main thread
+- Replication
 ---
-## problem: Three replicas that watch
+## problem: Two replicas that only watch
 
 The primary is at its limit. Next to it stand two replicas with all the data, and they are bored.
 

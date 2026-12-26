@@ -2,7 +2,7 @@
 title: A queue that loses no job
 minutes: 13
 summary: A list can be a line of jobs. One program adds jobs at the back, and others take them from the front. If a program takes a job with LPOP and then crashes, the job is lost. LMOVE takes the job and writes it into a second list in the same step, so it can be found again.
-versions: The replies were tried on a Redis 7.0.15 server. LMOVE exists since Redis 6.2. Older programs use RPOPLPUSH, which does nearly the same. Redis 8.10 added LMOVEM, which can move several values at once.
+versions: LMOVE exists since Redis 6.2. Older programs use RPOPLPUSH, which does nearly the same. Redis 8.10 added LMOVEM, which can move several values at once.
 objectives:
 - Build a queue with RPUSH and LPOP, and say where it can lose a job
 - Use LMOVE and LREM so that no job gets lost
@@ -12,7 +12,6 @@ concepts:
 - Worker
 - List
 - Atomic
-- Process
 ---
 ## problem: The email that nobody sent
 

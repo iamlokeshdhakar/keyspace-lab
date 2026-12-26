@@ -93,7 +93,7 @@ export function InnerTtlLab({ kind }: { kind: "hash" | "set" }) {
       <div className="row">
         <Btn onClick={() => skip(5)}>5 seconds pass</Btn>
         <Btn onClick={() => skip(20)}>20 seconds pass</Btn>
-        <Seg label="Background cleaning" value={cleaner} onChange={setCleaner} options={[["off", "Off"], ["on", "On"]]} />
+        <Seg named label="Background cleaning" value={cleaner} onChange={setCleaner} options={[["off", "Off"], ["on", "On"]]} />
       </div>
       <Ran last={h.last} />
       <Stats

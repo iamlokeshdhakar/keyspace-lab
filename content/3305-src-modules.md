@@ -62,7 +62,7 @@ Look at two small things:
 - **The `!` in `"!s"`** means: pass this change on to the log and to every [[replica]]. If you forget it, only this one server changes, and there is no warning.
 - **The numbers `1, 1, 1`** say that the first argument is a key. The ACL rules and the cluster need to know this.
 
-We built this module with the header file of 8.12.2 and loaded it into a real server, version 7.0.15:
+This is the module, built with the header file of 8.12.2 and loaded into Redis 7.0.15:
 
 ```text
 > HITS.COUNT a
@@ -83,7 +83,7 @@ We built this module with the header file of 8.12.2 and loaded it into a real se
 
 :::reveal What you should see
 1. `RedisModule_OnLoad`. If the name is missing, Redis closes the file again.
-2. If the file may be executed. We tried it with a file without this right, and Redis refused to start: `It does not have execute permissions`.
+2. If the file may be executed. With a file without this right, Redis refuses to start: `It does not have execute permissions`.
 3. From step 2, `dlopen()`. The code is then a part of the program.
 :::
 

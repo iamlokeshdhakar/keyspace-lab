@@ -10,8 +10,6 @@ concepts:
 - Stream
 - Entry ID
 - Field
-- Timestamp
-- Blocking command
 ---
 ## problem: Three programs, one door
 

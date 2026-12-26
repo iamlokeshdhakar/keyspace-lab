@@ -10,9 +10,7 @@ concepts:
 - PostgreSQL
 - Memcached
 - Cache
-- Durability
 - Write-ahead log
-- Race condition
 ---
 ## problem: "Redis is faster, let's use it for everything"
 

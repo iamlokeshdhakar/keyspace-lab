@@ -10,7 +10,6 @@ objectives:
 concepts:
 - Append-only file
 - RESP
-- TTL
 - Timestamp
 - Transaction
 ---

@@ -12,8 +12,6 @@ concepts:
 - Throughput
 - Median
 - Percentile
-- Head-of-line blocking
-- Queue
 ---
 ## problem: 0.3 ms, and the customers complain
 

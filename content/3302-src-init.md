@@ -10,8 +10,6 @@ concepts:
 - Function
 - Port
 - Configuration file
-- Append-only file
-- Keyspace
 ---
 ## problem: It is running, but it doesn't work
 

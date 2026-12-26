@@ -8,7 +8,6 @@ objectives:
 - Say what ZRANK and ZREVRANK count
 - Show a player together with the neighbours
 concepts:
-- Sorted set
 - Skip list
 - Rank
 - Span

@@ -11,7 +11,6 @@ concepts:
 - Cluster
 - Gossip
 - Primary
-- Majority
 - PFAIL
 - FAIL
 ---

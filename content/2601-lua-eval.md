@@ -10,8 +10,8 @@ objectives:
 concepts:
 - Script
 - Atomic
-- Main thread
-- Race condition
+- Replica
+- Transaction
 ---
 ## problem: The last three
 

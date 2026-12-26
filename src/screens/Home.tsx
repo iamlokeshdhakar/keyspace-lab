@@ -1,11 +1,12 @@
 "use client";
+import { resumeAt, started } from "@/lib/resume";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { ArrowLink, Go, LabelRow, Title, two } from "@/components/brand";
 import { LabTile } from "@/components/Tiles";
 import { ValueView } from "@/components/views";
 import { CHALLENGES } from "@/data/challenges";
-import { isReady, lessonContext, LEVELS, READY_LESSONS } from "@/data/curriculum";
+import { isReady, LEVELS, READY_LESSONS } from "@/data/curriculum";
 import { LABS } from "@/data/labs";
 import { PROJECTS } from "@/data/projects";
 import { formatReply } from "@/engine/reply";
@@ -106,7 +107,7 @@ function TryIt() {
 /** The map comes from the server, so that the browser doesn't load all texts of the architecture for a picture. */
 export function HomeScreen({ map, components }: { map: ReactNode; components: number }) {
   const p = useProgress();
-  const resume = p.last ? lessonContext(p.last) : null;
+  const resume = started(p) ? resumeAt(p) : null;
   const first = READY_LESSONS[0];
   const start = resume ? <Go href={`/learn/${resume.id}`}>Continue: {resume.title}</Go> : <Go href={`/learn/${first.id}`}>Start lesson 1</Go>;
   return (
@@ -199,7 +200,7 @@ export function HomeScreen({ map, components }: { map: ReactNode; components: nu
             <Title text="New to Redis?" light="Begin at the top" />
           </h2>
           <p>
-            The first three modules need no Redis knowledge. A module is a small group of lessons on one topic. If you already use Redis at work, you can start with <Link href="/learn/strings-sds">module 4</Link>, which shows how Redis stores your data.
+            The first three modules need no Redis knowledge. A module is a small group of lessons on one topic. If you already use Redis at work, you can start with <Link href="/learn/strings-basics">module 4</Link>, which shows how Redis stores your data.
           </p>
         </div>
         <div className="after">

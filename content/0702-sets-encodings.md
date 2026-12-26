@@ -118,7 +118,7 @@ This part is for people who like to read code. You don't need it for the questio
 - [x] hashtable
 - [ ] intset, and x is stored somewhere else
 > A word can't be in an intset. A listpack may have at most 128 members, and this set has 301. So only the hash table is left.
-? You remove x again. The set holds 300 whole numbers, as before. Which form does it have?
+? A set of 300 whole numbers also held the word x for a moment, and so it became a hash table. You have removed x. Which form does the set have now?
 - [ ] intset, because it fits again
 - [x] hashtable
 - [ ] listpack

@@ -2,7 +2,7 @@
 title: "Field expiration: a TTL inside a hash"
 minutes: 13
 summary: Since Redis 7.4 a single field of a hash can have its own time limit. When the time is over, no reader gets this field any more, and the other fields stay. Take care when you save a new value with HSET, because that removes the time limit.
-versions: Field expiration came with Redis 7.4, and HSETEX, HGETEX and HGETDEL with 8.0. On 7.2 and older, only a whole key can expire. This lesson follows the source code and the docs. It was not tried on a real server.
+versions: Field expiration came with Redis 7.4, and HSETEX, HGETEX and HGETDEL with 8.0. On 7.2 and older, only a whole key can expire. This lesson follows the source code of 8.12.2 and the docs.
 objectives:
 - Give single fields a time limit, and read the answers
 - Say which command removes the time limit of a field
@@ -12,8 +12,6 @@ concepts:
 - Expire
 - Field
 - Session
-- Lazy expiration
-- Active expiration
 ---
 ## problem: A code that lives for five minutes
 
@@ -156,7 +154,7 @@ This part is for people who like to read code. You don't need it for the questio
 
 ## next: Names without values
 
-You know hashes from outside and inside. Take the values away, and only the names are left. That is a set. The next lesson shows the three forms in which Redis stores one.
+You know hashes from outside and inside. Take the values away, and only the names are left. That is a set. The next lesson shows what you can do with one.
 
 ## refs
 - src: t_hash.c hexpireGenericCommand | HEXPIRE and its relatives

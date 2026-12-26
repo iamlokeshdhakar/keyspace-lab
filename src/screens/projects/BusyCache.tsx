@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Btn, Range, Seg, Stats } from "@/components/ui";
 import { keySlot, SLOTS } from "@/sims/cluster";
-import { Amounts, Before, big, Check, Choice, Guess, num, P, Project, Stage, Task, type Verdict } from "./kit";
+import { Amounts, Before, big, Check, Choice, Guess, num, P, Project, Stage, Task, type Verdict, plural } from "./kit";
 
 type Way = "none" | "local" | "copies" | "replicas";
 export const HOT = "concert:7";
@@ -53,6 +53,8 @@ export function BusyCacheScreen() {
 
   const WEB = 50;
   const { busiest, local } = loads({ total, hot, servers, way, copies, replicas, web: WEB });
+  // Step 2 is the first version, so it shows the work without the choice of step 3.
+  const plain = loads({ total, hot, servers, way: "none", copies, replicas, web: WEB }).busiest;
   const top = Math.max(...busiest);
   const fits = top <= can;
   const missing = total / servers;
@@ -69,7 +71,7 @@ export function BusyCacheScreen() {
     ["The database survives when a server breaks", down !== "" && reaches <= db, down === "" ? "You haven't chosen a plan. Go to step 4." : down === "copy" ? "A copy takes over, and it has almost all keys." : down === "limit" ? "Only as many questions get through as the database can answer." : `${num(missing)} thousand questions a second go to a database that can answer ${num(db)}. Go back to step 4.`],
     ["Keys don't end all at once", jitter >= 10, jitter >= 10 ? `The busiest moment has ${num(peak)} new questions a second for the database.` : "Many keys end in the same moment. Add some chance to their time to live in step 5."],
     ["The network is wide enough", sent / servers <= 8, sent / servers <= 8 ? `Each server sends about ${(sent / servers).toFixed(1)} Gbit a second.` : `Each server would have to send ${(sent / servers).toFixed(1)} Gbit a second. Many computers have 10, and it shouldn't be full. Go to step 6.`],
-    ["All data have a place", servers >= byData, servers >= byData ? `${servers} servers with ${room} GB each are enough for ${data} GB.` : `You need at least ${byData} servers for ${data} GB. Go to step 8.`],
+    ["All data have a place", servers >= byData, servers >= byData ? `${plural(servers, "server")} with ${room} GB ${servers === 1 ? "is" : "each are"} enough for ${num(data)} GB.` : `You need at least ${plural(byData, "server")} for ${num(data)} GB. Go to step 8.`],
     ["Too many visitors don't break everything", full === "old" || full === "error", full === "" ? "You haven't chosen what happens then. Go to step 7." : full === "wait" ? "All visitors wait, and new ones make it worse. Go back to step 7." : "Most people still get an answer quickly."],
   ];
   return (
@@ -83,17 +85,18 @@ export function BusyCacheScreen() {
         <P text="A ticket shop sells concerts. On most days it has few visitors. Today the tickets for a famous band are sold." />
         <Range label="Requests each second, for all servers" value={total} min={50} max={3000} step={50} unit=" thousand" onChange={setTotal} />
         <Range label="What one server can do" value={can} min={20} max={300} step={10} unit=" thousand a second" onChange={setCan} />
-        <P text={`Without anything special, that is at least ${Math.ceil(total / can)} servers: ${num(total)} divided by ${num(can)}.`} />
+        <P text={`Without anything special, that is at least ${Math.ceil(total / can)} ${Math.ceil(total / can) === 1 ? "server" : "servers"}: ${num(total)} divided by ${num(can)}.`} />
         <P muted text="What one server can do depends on the computer, the commands and the size of the values. Measure it with `redis-benchmark`, and use commands like your own." />
       </Stage>
 
       <Stage n={2} title="First version: add servers">
-        <Task text={`Add servers. All bars get shorter, but one stays red. This server has the concert, and ${hot}% of all requests want this one key.`} />
+        <Task text={`Add servers and watch the bars. The server that has the concert gets ${hot}% of all requests for this one key.`} />
         <div className="row">
           <Range label="Redis servers" value={servers} min={1} max={16} onChange={setServers} />
           <Range label="Requests for the famous concert" value={hot} min={0} max={90} step={5} unit=" %" onChange={setHot} />
         </div>
-        <Bars busiest={busiest} can={can} />
+        <Bars busiest={plain} can={can} />
+        <P live text={Math.max(...plain) > can ? "The server with the concert is red. It stays red, however many servers you add, if this one key alone is too much for it." : "No bar is red now."} />
         <Guess q="You have twice as many servers now. What happens to the requests for the concert?" options={[["They are shared by all servers", false], ["They all stay on one server", true]]} why="The key `concert:7` has one slot, and this slot is on one server. New servers take over other keys, but this one is still alone with the concert." />
         <P text="A key like this is called a **hot key**. You find it with `redis-cli --hotkeys` if your eviction policy is an LFU one. Since Redis 8.6 there is also the command `HOTKEYS`. [The lesson about hot keys](/learn/perf-hotkeys) shows both." />
       </Stage>
@@ -119,7 +122,7 @@ export function BusyCacheScreen() {
       </Stage>
 
       <Stage n={4} title="What if a server breaks?">
-        <P text={`One of ${servers} servers stops, and with it 1/${servers} of all keys. Every request for these keys now finds nothing and asks the database.`} />
+        <P text={`${servers === 1 ? "Your only server stops, and with it all keys" : `One of ${servers} servers stops, and with it 1/${servers} of all keys`}. Every request for these keys now finds nothing and asks the database.`} />
         <Range label="What the database can answer" value={db} min={5} max={200} step={5} unit=" thousand a second" onChange={setDb} />
         <Amounts label="Questions to the database in the first second" items={[{ name: "The database can answer", n: db, text: `${num(db)} thousand` }, { name: "Questions with your choice", n: reaches, text: `${num(reaches)} thousand`, bad: reaches > db }]} />
         <Choice<Down>
@@ -138,7 +141,7 @@ export function BusyCacheScreen() {
         <P text="At ten o'clock a program saves 6,000 pages into Redis, each with a time to live of 600 seconds. What happens at ten past ten?" />
         <Task text="Move the slider and watch how the wave gets flat." />
         <Range label="Add or take away by chance" value={jitter} min={0} max={30} step={5} unit=" %" onChange={setJitter} />
-        <div className="ending" role="img" aria-label={`Keys that end in each half minute. The highest number is ${num(Math.max(...wave))}.`}>
+        <div className="p-bars" role="img" aria-label={`Keys that end in each half minute. The highest number is ${num(Math.max(...wave))}.`}>
           {wave.map((n, i) => (
             <i key={i} style={{ height: `${Math.max(1, (n / 6000) * 100)}%` }} className={n / 30 > 60 ? "bad" : ""} />
           ))}

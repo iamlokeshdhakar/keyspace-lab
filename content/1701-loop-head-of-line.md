@@ -8,12 +8,9 @@ objectives:
 - Explain why the average hides slow requests
 - Say which clients wait, and which don't
 concepts:
-- Event loop
 - Main thread
-- Latency
 - Head-of-line blocking
 - Median
-- Percentile
 - Slow log
 ---
 ## problem: A GET that took half a second

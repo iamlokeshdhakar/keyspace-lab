@@ -134,7 +134,7 @@ export function runQueue(p: QueueParams): QueueResult {
           c = i;
         }
       }
-      if (best > horizon) break;
+      if (best > horizon - 1e-6) break;
       const reply = serve(best + half);
       recorded.push(reply - best);
       intended.push(reply - due[c]);
@@ -275,7 +275,7 @@ export function slowReducer(s: SlowState, a: SlowAction): SlowState {
       const offCpu = measured && s.stealUs >= OFFCPU_FLOOR_US;
       const entry: SlowEntry = { id: s.nextId, time: clock, duration, args: trimArgs(c.argv), client: "10.0.4.7:52114", name: "web", argc: c.argv.length, cpu };
       let text = `${c.argv.slice(0, 4).join(" ")}${c.argv.length > 4 ? " …" : ""} took ${duration.toLocaleString("en-US")} µs. `;
-      text += logged ? `Redis writes it down as number ${s.nextId}.` : s.threshold < 0 ? "The slow log is off." : `That is less than ${s.threshold.toLocaleString("en-US")} µs, so Redis doesn't write it down.`;
+      text += logged ? `Redis writes it down as number ${s.nextId}.` : s.threshold < 0 || !s.maxLen ? "The slow log is off." : `That is less than ${s.threshold.toLocaleString("en-US")} µs, so Redis doesn't write it down.`;
       if (c.blockedMs) text += ` Before that it waited ${c.blockedMs / 1000} s for a job. This doesn't count.`;
       if (offCpu) text += ` The processor worked for other programs in between. Redis also writes a warning into its log file.`;
       return {

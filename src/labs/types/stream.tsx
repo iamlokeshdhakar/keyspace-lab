@@ -43,7 +43,7 @@ export function StreamLab({ variant = "nodes" }: { variant?: string }) {
         <Btn disabled={full} onClick={() => add(5, reading)}>Add five</Btn>
       </div>
       <div className="row end">
-        <Pick label="Entry" value={target} options={alive} onChange={setPick} />
+        <Pick label="Entry" size="grow" value={target} options={alive} onChange={setPick} />
         <Btn disabled={!target} onClick={() => h.run(`XDEL temps ${target}`)}>Delete it (XDEL)</Btn>
         <Pick label="Entries in one block, at most" size="w-s" value={limit} options={["3", "4", "6", "100"]} onChange={(v) => (setLimit(v), h.run(`CONFIG SET stream-node-max-entries ${v}`))} />
       </div>
@@ -59,13 +59,13 @@ export function StreamLab({ variant = "nodes" }: { variant?: string }) {
           ["Blocks of memory", f.nodes],
           ["Bytes in the blocks", fmtBytes(f.bytes)],
           ["Deleted, but still in memory", f.dead],
-          ["Bytes that they need", `${f.wasted} B`],
+          ["Bytes of the deleted entries", `${f.wasted} B`],
           ["Memory for the whole key, about", kv ? fmtBytes(h.redis.keyMemory(kv)) : "0 B"],
         ]}
       />
       {s && <p className="small muted" style={{ margin: 0 }}>In the lab, a block is full after {limit} entries. In Redis the normal limit is 100 entries or 4,096 bytes.</p>}
       {s ? <StreamNodes s={s} /> : <p className="muted">The key is gone.</p>}
-      <Notes items={h.last?.notes ?? []} empty="The last command only changed a setting." />
+      <Notes items={h.last?.notes ?? []} empty={h.last ? "The last command only changed a setting." : "Press a button. Then you read here what Redis does."} />
     </LabFrame>
   );
 }

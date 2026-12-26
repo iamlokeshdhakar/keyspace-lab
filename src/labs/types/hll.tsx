@@ -7,6 +7,7 @@ import { toBytes } from "@/engine/util";
 import { q, useRedis } from "@/lib/useRedis";
 import { estimateOf, hashBits, hllReducer, initHll, inspect, trueCount, type HllState } from "@/sims/hlllab";
 import { Ran } from "../shared";
+import { plural } from "@/lib/words";
 
 const n = (x: number) => x.toLocaleString("en-US");
 const off = (est: number, real: number) => (real ? ((est - real) / real) * 100 : 0);
@@ -19,7 +20,7 @@ function ErrorPlot({ points }: { points: HllState["points"] }) {
   const y = (e: number) => H / 2 - (Math.max(-3, Math.min(3, e)) / 3) * (H / 2 - 14);
   const x = (v: number) => 44 + ((Math.log10(Math.max(1, v)) - 0) / 6) * (W - 56);
   return (
-    <svg className="plot" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Difference after each step: ${points.map((p) => `${n(p.n)} users ${pct(off(p.estimate, p.n))}`).join(", ") || "nothing added yet"}`}>
+    <svg className="plot" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Difference after each step: ${points.map((p) => `${plural(p.n, "user")} ${pct(off(p.estimate, p.n))}`).join(", ") || "nothing added yet"}`}>
       <rect x={44} width={W - 56} y={y(0.81)} height={y(-0.81) - y(0.81)} fill="var(--persist-soft)" opacity={0.5} />
       <line x1={44} x2={W - 12} y1={y(0)} y2={y(0)} stroke="var(--line-strong)" />
       {[2, 0, -2].map((e) => <text key={e} x={4} y={y(e) + 4}>{pct(e)}</text>)}

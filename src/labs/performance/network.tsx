@@ -38,7 +38,7 @@ function PipelineLab() {
       <Seg named label="Commands in one trip" value={depth} options={DEPTHS.map((x) => [x, Number(x).toLocaleString("en-US")] as const)} onChange={setDepth} />
       <Seg named label="Where is the server?" value={where} options={WHERE.map(([k, t]) => [k, t] as const)} onChange={setWhere} />
       <Range label="Commands in total" value={n} min={1000} max={100000} step={1000} onChange={setN} />
-      <div className="rt" role="img" aria-label={`The first ${shown} trips. ${Math.round(r.netShare * 100)}% of the time is waiting for the network.`}>
+      <div className="rt" role="img" aria-label={`${shown === 1 ? "The only trip" : `The first ${shown} trips`}. ${Math.round(r.netShare * 100)}% of the time is waiting for the network.`}>
         {Array.from({ length: shown }, (_, i) => (
           <div key={i} className="rt-row">
             <span className="muted">trip {i + 1}</span>
@@ -89,7 +89,7 @@ function PoolLab() {
       ? "There are not enough connections. The commands wait inside the program, and the line gets longer and longer."
       : r.refused
         ? `Redis allows 10,000 connections. The others get the error "max number of clients reached". Most of the open ones do nothing.`
-        : `On average, ${r.busy < 1 ? "less than one" : r.busy.toFixed(1)} of the ${pool} connections of a program ${r.busy < 1.05 ? "is" : "are"} busy.`,
+        : `On average, ${pool === 1 ? `the only connection of a program is busy ${Math.round(r.busy * 100)}% of the time.` : `${r.busy < 1 ? "less than one" : r.busy.toFixed(1)} of the ${pool} connections of a program ${r.busy < 1.05 ? "is" : "are"} busy.`}`,
   }[way];
   return (
     <LabFrame id="network" title="How many connections?" onReset={() => (setWay("pool"), setPool(50), setApps(100), setRps(2000))}>

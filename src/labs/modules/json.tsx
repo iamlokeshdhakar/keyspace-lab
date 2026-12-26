@@ -67,7 +67,7 @@ export function JsonLab({ variant = "" }: { variant?: string }) {
               </li>
             )).reverse()}
           </ol>
-          {!log.length && <p className="muted small">Choose a command above, or type your own.</p>}
+          {!log.length && <p className="muted small">Choose one of the commands, or type your own.</p>}
         </div>
       </div>
       {costs && json && hash ? (

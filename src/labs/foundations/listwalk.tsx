@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Field, LabFrame, Seg, Stats } from "@/components/ui";
 import { fmtBytes } from "@/engine/sizes";
 import { memory, walk, type Limit } from "@/sims/listwalk";
+import { plural } from "@/lib/words";
 
 const f = (n: number) => n.toLocaleString("en");
 const LENGTHS = [["1000", "1,000 values"], ["100000", "100,000 values"], ["1000000", "1,000,000 values"]] as const;
@@ -61,7 +62,7 @@ export function ListWalkLab() {
       )}
       <div className="chain">
         <span>front</span>
-        <div className="chain-t" role="img" aria-label={`Redis starts at the ${w.from} and goes past ${f(w.passed)} of ${f(w.nodes)} nodes`}>
+        <div className="chain-t" role="img" aria-label={`Redis starts at the ${w.from} and goes past ${f(w.passed)} of ${plural(w.nodes, "node")}`}>
           <i style={{ [back ? "right" : "left"]: 0, width: `${share}%` }} />
           <b style={{ left: `${((w.node + 0.5) / w.nodes) * 100}%` }} />
         </div>

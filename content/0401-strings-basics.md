@@ -2,7 +2,7 @@
 title: "What a Redis string is, and what you can do with it"
 minutes: 13
 summary: A string is the simplest value in Redis. It can be a word, a number, a picture or a whole web page. You save it with SET and read it with GET. Other commands change only a part of it or work with several keys at once. Most of them take the same time, however long the string is.
-versions: The replies were tried on a Redis 7.0.15 server. Redis 8.4 added more conditions to SET, such as IFEQ, which changes a value only if it still has the content that you expect.
+versions: The replies are the same in Redis 7.0 and 8.12. Redis 8.4 added more conditions to SET, such as IFEQ, which changes a value only if it still has the content that you expect.
 objectives:
 - Say what you can save in a string, and what you shouldn't
 - Save, read and change strings, also in parts

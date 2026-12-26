@@ -9,7 +9,6 @@ objectives:
 - Prove that the repair worked
 concepts:
 - Slow log
-- Percentile
 - Latency
 - Big key
 - Hot key

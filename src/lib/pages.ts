@@ -104,7 +104,7 @@ function build(): PageInfo[] {
     page("/glossary", "Word list", ["Redis words", "In plain English"], "lilac", "letters", "The technical words of Redis, each explained in one or two plain sentences with an example."),
     page("/internals", "Source code map", ["The code of Redis", "Which file does what?"], "coral", "code", `A map of the source code of Redis ${BASELINE}: the important files, what each one does, and where to start reading.`),
     page("/progress", "My progress", ["My progress", "Saved only in this browser"], "mustard", "growth", "Your finished lessons and exercises. They are saved only in this browser.", [], true),
-    page("/about", "About this site", ["About Keyspace Lab", "How the facts were checked"], "peach", "watch", "What Keyspace Lab is, how its facts about Redis were checked, what the labs leave out, and what the site knows about you."),
+    page("/about", "About this site", ["About Keyspace Lab", "Where the facts come from"], "peach", "watch", "What Keyspace Lab is, where its facts about Redis come from, what the labs leave out, and what the site knows about you."),
     ...ready.flatMap((m): PageInfo[] => {
       const look = moduleLook(m.n);
       const audience = levelOf(m).audience;

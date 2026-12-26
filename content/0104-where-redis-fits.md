@@ -7,7 +7,6 @@ objectives:
 - Estimate how much memory your data needs
 - Say why Redis is the wrong choice for some data
 concepts:
-- Overhead
 - Snapshot
 - Append-only file
 - Secondary index

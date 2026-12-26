@@ -38,7 +38,7 @@ export function bytesPerItem(value: number): number {
   return sizeClass(base) + sizeClass(value + (value < 256 ? 4 : value < 65536 ? 6 : 10)) + slot;
 }
 export const memoryGb = (w: Workload, share = 1) => (w.items * 1e6 * share * bytesPerItem(w.bytes)) / GB;
-const gb = (n: number) => (n >= 100 ? `${Math.round(n)} GB` : n >= 1 ? `${n.toFixed(1)} GB` : `${Math.max(1, Math.round(n * 1000))} MB`);
+const gb = (n: number) => (n >= 100 ? `${Math.round(n).toLocaleString("en-US")} GB` : n >= 1 ? `${n.toFixed(1)} GB` : `${Math.max(1, Math.round(n * 1000))} MB`);
 
 export function judge(w: Workload): Verdict[] {
   const all = memoryGb(w);

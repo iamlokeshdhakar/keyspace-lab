@@ -4,6 +4,7 @@ import { Btn, LabFrame, Log, Pick, Range, Seg, Stats } from "@/components/ui";
 import { usePlay } from "@/lib/usePlay";
 import { findReducer, initFind } from "@/sims/findprimary";
 import { DEFAULTS, initSentinel, isCut, lostWrites, majority, sentinelReducer, votesFor, votesNeeded, type Redis, type Sentinel, type SentinelState } from "@/sims/sentinel";
+import { plural } from "@/lib/words";
 
 const sec = (t: number) => `${(t / 1000).toFixed(1)}s`;
 const START: Record<string, SentinelState["p"]> = {
@@ -20,7 +21,7 @@ function Server({ r, go }: { r: Redis; go: (a: Parameters<typeof sentinelReducer
       </header>
       <dl>
         <dt>has</dt>
-        <dd>{r.data.length} changes</dd>
+        <dd>{plural(r.data.length, "change")}</dd>
         <dt>copies</dt>
         <dd>{r.of ?? "nobody"}</dd>
       </dl>

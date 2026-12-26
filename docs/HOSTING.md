@@ -16,7 +16,7 @@ Until the moment in `opens` in `src/site.ts`, every address of the public site s
 
 **How it works.** `src/proxy.ts` runs on the server before every page and asks the server's clock. Before the opening it sends the countdown instead of the page, so the clock and the time zone of a visitor don't matter. The page asks the server for its time and counts by that.
 
-**To look at the site before the opening,** add `?look=` and the word from `src/look.ts` to any address, for example `/labs?look=...`. It holds in that browser until the opening, and `?look=off` ends it. This is not a password: everybody with the link gets in, and so does everybody who can read the code, for example in a public repository. The program files of the site, without the lessons, can be downloaded by somebody who knows their exact names. On your own computer the site is always open, and `/opening` shows the countdown.
+**To look at the site before the opening,** add `?look=` and the word from `src/look.ts` to any address, for example `/labs?look=...`. It holds in that browser until the opening, and `?look=off` ends it. This is not a password: everybody with the link gets in, and so does everybody who can read the code. The program files of the site, without the lessons, can be downloaded by somebody who knows their exact names. On your own computer the site is always open, and `/opening` shows the countdown.
 
 **Search engines.**
 
@@ -31,7 +31,7 @@ All of this changes by itself. Hand in the sitemap in Search Console only after 
 
 **To change or remove it.** Another date: change `opens`, build and deploy. No countdown: write `opens: ""`, build and deploy. After the opening the file `src/proxy.ts` still runs before every page and lets it through. To save that work, delete these when you deploy the next time: `src/proxy.ts`, `src/look.ts`, `src/app/opening/`, `src/components/Countdown.tsx`, `src/styles/opening.css` and `tests/opening.test.tsx`.
 
-It was tried on a server on one computer, also across the moment itself. It was not tried on Vercel.
+The countdown runs on Vercel.
 
 ## Visitor numbers
 

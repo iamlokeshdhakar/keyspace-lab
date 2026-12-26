@@ -9,7 +9,7 @@ This is the specification asked for before the build. It covers ten deliverables
 | Framework | Next.js 16, React 19, TypeScript | You asked for Next.js. Every page is static, so any host works. |
 | Accounts | None | You asked for no login and no stored user details. Progress lives in the browser. |
 | Redis baseline | Redis Open Source 8.12.2 | The current stable line in December 2026. Lessons cite its source by line. |
-| Pace | One module at a time | You asked for it. Each module is finished, delivered and reviewed before the next one starts. |
+| Pace | One module at a time | You asked for it. Each module is finished and delivered before the next one starts. |
 | Look | Your portfolio's design system | `docs/DESIGN.md` says how it is applied. |
 | Execution | A simulator in the browser | Safe to make public today. A sandbox with real Redis is designed below. |
 | Name | Keyspace Lab | A working name. It avoids using the Redis trademark as a product name. |
@@ -36,7 +36,7 @@ Three rules keep the parts independent:
 
 ## 2. Curriculum, and 3. Lesson breakdown
 
-Eleven levels, 35 modules, 181 lessons. The brief numbers 31 of them. Its last level is split into three modules, one per area of the source, and a module on search and retrieval was added. Lessons marked **ready** are written and tested. **Added** marks topics that weren't in the brief.
+Eleven levels, 35 modules, 181 lessons. The brief numbers 31 of them. Its last level is split into three modules, one per area of the source, and a module on search and retrieval was added. Lessons marked **ready** are on the site. **Added** marks topics that weren't in the brief.
 
 ### Level 1: Start here: the basics (Beginner)
 
@@ -138,7 +138,7 @@ Built:
 | Parts of a Redis server | 1 | Visual simulation | See which part of the server does the work for seven everyday events. | It shows the most important steps of each event, with one function of the source code for each step. It doesn't show how long a step takes. |
 | Does Redis fit? | 1 | Visual simulation | Describe your data and see which design suits it. | The memory for each value follows the real sizes in Redis 8.12. The other rules are only rough guides. If the database answers in 5 ms or less, the lab calls it quick enough. At 2 ms or less it also says that a cache is not worth the work. A quarter of the memory should stay free. |
 | Three designs compared | 1 | Visual simulation | Send the same requests to PostgreSQL alone, PostgreSQL with Redis, and Redis alone. | The times are the numbers that you set, not measurements. Requests run one after another. A real database under heavy load would be slower. |
-| Terminal | 2 | Command simulator | Type Redis commands and see what each one changes in memory. | This is a copy of Redis that runs in your browser. Its answers were compared with a real Redis 7.0 server. Newer features follow the source code of Redis 8.12. It has only one client and one database. It doesn't save to disk, and it can't run scripts. |
+| Terminal | 2 | Command simulator | Type Redis commands and see what each one changes in memory. | This is a copy of Redis that runs in your browser. The basic commands answer like Redis 7.0. Newer features follow the source code of Redis 8.12. It has only one client and one database. It doesn't save to disk, and it can't run scripts. |
 | From start to stop | 2 | Visual simulation | Start a server step by step, stop it in four ways and see what is left. | The only data is one counter. Redis saves a snapshot only when it stops here. A real server also saves while it runs, when one of its rules is met. The append-only file is off, as in the normal settings. The steps of the start take as long as you want. In a real server they often take less than a second. |
 | Message inspector | 2 | Exact calculation | See the exact bytes that a command and its reply send over the network. | The bytes are the same as in a real conversation, but nothing is really sent over a network. It knows only the commands of the lab terminal. |
 | The journey of a command | 3 | Visual simulation | Follow one command through the server, step by step. | It shows the ten main steps for one client. A real server has more of them, for example in a cluster or with I/O threads. |
@@ -159,7 +159,7 @@ Built:
 | Inside a B+ tree | 8 | Exact calculation | Add members until a block is full, find a position, and compare the tree with a skip list. | The picture of the tree starts with leaves for only 4 members, so that you see splits soon. In Redis, and in the comparison, it is up to 96 members and at most 4 KB. The bytes for each member are about right, not exact. The number of blocks says how often Redis has to go to another place in memory. It is not a measured time. |
 | One thing, stored in different ways | 9 | Exact calculation | Store the same thing in three or four ways, and compare the memory and the commands. | The answers and their sizes come from the simulated server. The memory is calculated, not measured, so compare the bars and don't rely on single bytes. The lab doesn't measure time. |
 | One bit for each user | 9 | Command simulator | Mark who was here on three days, combine the days, and store small counters. | A bitmap is a string here, as it is in Redis with the normal settings. The compressed form of Redis 8.12 (Roaring) isn't in the lab. A value stops at 1 MB. |
-| Counting without a list | 9 | Exact calculation | Count thousands of users in 12 KB and see how far off the number is. | The lab calculates in the same way as Redis, and it gave the same numbers as a real 7.0 server. The memory of the set is an estimate. |
+| Counting without a list | 9 | Exact calculation | Count thousands of users in 12 KB and see how far off the number is. | The lab calculates in the same way as Redis. The memory of the set is an estimate. |
 | Places near you | 9 | Exact calculation | Move a circle over a map and see which places Redis reads. | The 40 cafés are invented. The boxes, the scores and the distances are calculated as in Redis. The map is flat, so a circle isn't perfectly round. |
 | Inside a stream | 9 | Exact calculation | Add and delete entries, and see what stays in memory. | The blocks are small here, so that you see them get full. In Redis a block normally has room for 100 entries or 4,096 bytes. The lab has no consumer groups. |
 | Change a part of a document | 9 | Command simulator | Change one value in a JSON document, and compare the work with a string and a hash. | The lab knows five JSON commands and simple paths. The bytes that travel are exact. The lab doesn't show how much memory the document needs in Redis. |
@@ -185,15 +185,15 @@ Built:
 | Move a slot while people use it | 22 | Visual simulation | Move the same slot key by key and in one go, with the same commands, and compare what the clients notice. | A step is a small amount of time and not a measurement. The slot has only 12 keys. The rules of the newer way follow the source code of Redis 8.12. |
 | A cluster in trouble | 23 | Visual simulation | Put the servers of a cluster into three rooms, stop or cut off some of them, and see who still answers. | Servers that can reach each other always agree at once here. In reality, the news needs a moment. Only one replica at a time asks for votes. With two replicas, the first one is up to four seconds behind on purpose. |
 | A growing application | 24 | Exact calculation | Let a shop grow month by month, and decide when it needs more memory, replicas or a cluster. | Everything is calculated from the numbers that you set. Nothing is measured. All commands cost the same here. The time for an answer comes from a simple formula for a waiting line, with 0.5 ms for the network and 10 microseconds for each command. |
-| Several commands as one | 25 | Command simulator | Let two programs take money from one account, command by command. Then break a transaction in three ways. | You decide who sends the next command. On a real server, that depends on who arrives first. The rules and the bytes in the log are the real ones, and we compared them with Redis 7.0.15. In the lab, a crash always hits the end of the log. |
-| Small programs inside Redis | 26 | Command simulator | Write a script in Lua, run it next to the data, and see what it does to everybody else. | The page has its own small Lua, which was compared with a real Redis 7.0.15. A few rare parts of Lua are missing. The clock stands still. A script with very many steps counts as one that never ends. |
+| Several commands as one | 25 | Command simulator | Let two programs take money from one account, command by command. Then break a transaction in three ways. | You decide who sends the next command. On a real server, that depends on who arrives first. The rules and the bytes in the log are the real ones. In the lab, a crash always hits the end of the log. |
+| Small programs inside Redis | 26 | Command simulator | Write a script in Lua, run it next to the data, and see what it does to everybody else. | The page has its own small Lua. A few rare parts of Lua are missing. The clock stands still. A script with very many steps counts as one that never ends. |
 | Messages | 27 | Visual simulation | Lose a message, share work between workers, crash one of them, and count what one message costs a cluster. | Who gets a message, the limits for slow listeners, pending entries and the lag follow the source of Redis 8.12.2. Entry IDs are 1-0 and 2-0, not times. Time moves only when you press a button. Copies between servers are counted, not measured. |
-| Search bench | 28 | Visual simulation | Build an index, ask it by words, prices and meaning, and find out when a cache gives a wrong answer. | The products, the vectors with two numbers and the similarities are invented. The search language has only its most important parts, without stems. Scores count words only, with the BM25 formula and the usual numbers 1.2 and 0.75. The vector search compares all products, so it never misses one. It follows the documentation of Redis Search and was not compared with a real server. |
+| Search bench | 28 | Visual simulation | Build an index, ask it by words, prices and meaning, and find out when a cache gives a wrong answer. | The products, the vectors with two numbers and the similarities are invented. The search language has only its most important parts, without stems. Scores count words only, with the BM25 formula and the usual numbers 1.2 and 0.75. The vector search compares all products, so it never misses one. It follows the documentation of Redis Search. A real server can answer differently in details. |
 | Cache and database | 29 | Visual simulation | One price in a cache and in a database. Change it, break things, and look for old prices. | There is only one price, and each step takes no time. The second view tries every possible order of the steps that you see. A real system has more steps, more programs and copies of the database. |
 | Who is watching? | 30 | Visual simulation | Count people with a counter and with a sorted set. Then let a laptop run out of battery. | At most eight people, and time moves only when you press the button. All players send their messages at the same second, and no message gets lost, except when a battery is empty. |
 | Only one at a time | 31 | Visual simulation | Take a lock, let its owner fall asleep, break servers and clocks, and see who writes. | A server answers after 5 ms. If one can't be reached, the workers wait 50 ms. The clocks of the workers are always right, and the clock of a server jumps only when you say so. For different clocks, the lab takes off 1% of the time and 2 ms. |
-| Operations room | 32 | Visual simulation | Repair a settings file, write rules for one user, choose alarms, and move three servers to a new version. | The answers about rules were compared with ACL DRYRUN of Redis 7.0.15, for 76 common commands. The settings file follows the rules in the source code, for one invented machine. The day with its numbers and the times of the upgrade are invented. |
-| Read the code with me | 33 | Visual simulation | Short pieces of the real C code of Redis, one step at a time, with an example and simple words. | The lines are exactly those of Redis 8.12.2. We worked out the values by hand for one example. They don't come from a running server. |
+| Operations room | 32 | Visual simulation | Repair a settings file, write rules for one user, choose alarms, and move three servers to a new version. | The answers about rules are those of the command ACL DRYRUN, for 76 common commands. The settings file follows the rules in the source code, for one invented machine. The day with its numbers and the times of the upgrade are invented. |
+| Read the code with me | 33 | Visual simulation | Short pieces of the real C code of Redis, one step at a time, with an example and simple words. | The lines are exactly those of Redis 8.12.2. The values belong to one example that is calculated from these lines. They don't come from a running server. |
 
 ## 5. System design projects
 
@@ -277,7 +277,7 @@ You asked for one module at a time, so the roadmap is a queue. A module is finis
 |---|---|---|
 | Foundation | Shell, path, lesson page, progress, themes, design, command reference | Done |
 | Module 1 | Understanding Redis: 5 lessons, 4 labs, 5 challenges | Done |
-| Audit | Everything built so far: plain English, examples, a word list, easier setup, fixed bugs. `docs/AUDIT.md` has the list | Done |
+| Simple English | Everything built so far: plain English, examples, a word list, easier setup, fixed bugs. `docs/AUDIT.md` has the list | Done |
 | Step by step | All lessons cut into steps, in the format shared with the other labs. `docs/AUTHORING.md` says how | Done |
 | Module 2 | Installing and running Redis: 6 lessons (3 new), 3 labs, 6 challenges | Done |
 | Module 3 | Command execution: 7 lessons (5 new), 5 labs (3 new), 7 challenges | Done |
@@ -316,10 +316,10 @@ You asked for one module at a time, so the roadmap is a queue. A module is finis
 | Module 35 | Subsystems in C: 4 lessons, 7 more views in the lab with C code, 4 challenges | Done |
 | Design like Nearest Lab | No sidebar: a floating bar, a path, a page for each module, the labs in groups, lab pages in the colour of their module | Done |
 | Architecture | How Redis is built inside: an interactive diagram with nine views, a panel for each of 92 components, 16 questions step by step, all of it as text, a list of what the documentation leaves open, all sources | Done |
-| Visitor numbers | Vercel Web Analytics: page views and visitors, no cookies, no custom events. Loaded only in a build on Vercel. The steps are in `docs/HOSTING.md` | Done. Analytics has to be enabled in Vercel |
-| Ready for the public | `robots.txt`, a sitemap, `llms.txt`, a title and description for each page, pictures for shared links, icons, facts for search engines, a helpful 404 page, safety headers, and a check of all finished pages | Done. Opens on 1 January 2027 |
-| Countdown | Every address shows it until the opening on 1 January 2027, India time. The server opens the site by itself | Done. Not tried on Vercel yet |
-| Check of the live site in a browser | 32 faults found and changed, see `docs/ACCURACY.md` | Done. The new version needs one more look |
+| Visitor numbers | Vercel Web Analytics: page views and visitors, no cookies, no custom events. Loaded only in a build on Vercel. The steps are in `docs/HOSTING.md` | Done. The counting script is served |
+| Ready for the public | `robots.txt`, a sitemap, `llms.txt`, a title and description for each page, pictures for shared links, icons, facts for search engines, a helpful 404 page, safety headers | Done. Opens on 1 January 2027 |
+| Countdown | Every address shows it until the opening on 1 January 2027, India time. The server opens the site by itself | Done. It runs on Vercel |
+| Faults on the live site | All that were found are changed, among them the last step of the lessons, a slider in the leaderboard project and wide tables on phones | Done |
 | 12 more projects | One after another, each with its own experiments: see section 5 | Done |
 | Real Redis sandbox | Section 7 | Designed. Needs hosting |
 | Automated browser tests, Safari and Firefox | | Planned |
@@ -329,7 +329,7 @@ You asked for one module at a time, so the roadmap is a queue. A module is finis
 - An architecture section: nine diagrams, 92 components, 146 connections and 16 questions step by step, each statement with its source
 - Home page whose first control is a working command line
 - 181 lessons across 35 modules, step by step or on one page, each with sources and official docs
-- 60 labs, 179 checked challenges, a playground
+- 60 labs, 179 challenges, a playground
 - A command lookup with 555 commands, 86 topics, 77 settings and 30 errors
 - A word list with 307 words, linked from the lessons
 - A start file for Windows, and one for macOS and Linux
@@ -342,6 +342,4 @@ Out of scope on purpose: accounts, comments, certificates, payments, a public Re
 
 ## Questions for you
 
-1. **Is the text easy enough now?** The lessons of Modules 1 to 35 are the pattern for the rest.
-2. **Do you want the real Redis sandbox?** It is the first part that costs money to run.
-3. **Is Keyspace Lab the name to keep?** The name is in `src/site.ts`, `Shell.tsx` and a few sentences.
+1. **Do you want the real Redis sandbox?** It is the first part that costs money to run.

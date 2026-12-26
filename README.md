@@ -1,8 +1,10 @@
 # Keyspace Lab
 
+This code is private. The course is for everybody on the public site. This file is for the owner: it says how to start, change and publish the site.
+
 A free course about Redis, a very fast database that keeps its data in memory. You read short lessons, press buttons in small experiments and solve exercises. Everything runs in your browser. There is no sign-up, and you don't have to install Redis.
 
-What is inside: 181 lessons, 60 labs, 179 checked exercises, 13 projects, a list of all 555 Redis commands and a word list in plain English.
+What is inside: 181 lessons, 60 labs, 179 exercises, 13 projects, a list of all 555 Redis commands and a word list in plain English.
 
 ## Start it on your computer
 
@@ -55,7 +57,7 @@ npm run build
 npm start
 ```
 
-Any host for Next.js can run it. If you make it public, read the trademark rules of Redis Ltd. first.
+Any host for Next.js can run it. The trademark rules of Redis Ltd. say how the name Redis may be used.
 
 Its public address stands in `src/site.ts`, in the line `url`. Change it there if the site moves, and build again. The sitemap, the pictures of shared links and `llms.txt` are made from it.
 
@@ -98,8 +100,8 @@ Next.js, the tool that builds the site, sends anonymous numbers about the build 
 | `docs/AUTHORING.md` | How to add a lesson, a lab or an exercise |
 | `docs/HOSTING.md` | How to put the site online, and what to do after that |
 | `docs/DESIGN.md` | Colours, type and building blocks |
-| `docs/ACCURACY.md` | How the facts were checked, and what was not checked |
-| `docs/AUDIT.md` | The audit of 22 December 2026: what was wrong and what changed |
+| `docs/ACCURACY.md` | The sources of each module, and what the labs leave out |
+| `docs/AUDIT.md` | What changed in the rewrite in simple English |
 | `docs/PLAN.md` | The plan for the whole course |
 
 All 35 modules are ready. The 13 projects are ready too.

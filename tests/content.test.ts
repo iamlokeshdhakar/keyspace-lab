@@ -22,9 +22,9 @@ describe("curriculum", () => {
     const all = MODULES.reduce((n, m) => n + m.lessons.length, 0);
     expect(plan).toContain(`${MODULES.length} modules, ${all} lessons`);
     expect(plan).toContain(`- ${READY_LESSONS.length} lessons across`);
-    expect(plan).toContain(`- ${LABS.length} labs, ${CHALLENGES.length} checked challenges`);
+    expect(plan).toContain(`- ${LABS.length} labs, ${CHALLENGES.length} challenges`);
     expect(plan).toContain(`${glossary.length} words`);
-    expect(readFileSync("README.md", "utf8")).toContain(`${READY_LESSONS.length} lessons, ${LABS.length} labs, ${CHALLENGES.length} checked exercises`);
+    expect(readFileSync("README.md", "utf8")).toContain(`${READY_LESSONS.length} lessons, ${LABS.length} labs, ${CHALLENGES.length} exercises`);
   });
   it("has a file for every finished lesson, with the same title, and nothing left over", () => {
     expect(content.lessons.map((l) => l.id).sort()).toEqual(READY_LESSONS.map((l) => l.id).sort());

@@ -48,9 +48,9 @@ INFO replication              # how is it going?
 REPLICAOF NO ONE              # stop copying, and be a primary yourself
 ```
 
-We tried it with three servers. The new replica had an old key of its own. After `REPLICAOF`, this key was gone. So be careful: **a replica throws away its own data first.**
+Here is an example with three servers. The new replica had an old key of its own. After `REPLICAOF`, this key was gone. So be careful: **a replica throws away its own data first.**
 
-And then we tried to change something on the replica:
+And this is what a replica answers if you try to change something there:
 
 ```text
 > SET x 1

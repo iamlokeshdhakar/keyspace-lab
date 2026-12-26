@@ -1,48 +1,56 @@
-/* The practice projects: a small terminal, pictures of time, and choices. */
+/*
+ * The practice projects: a small terminal, pictures of time, and choices.
+ * Every rule starts with .project or with a name that begins with "p-" or "project-", so that nothing here reaches another page. A test looks after that.
+ */
 .wrap.project { max-width: 940px; }
 .project-end { padding-top: 0; }
-.project .stage > .row { margin: 14px 0; }
-.project .stage > .stats { margin: 16px 0; }
+.project .stage > .row { margin: 14px 0 18px; }
 .project .stage > .range { margin: 14px 0; }
 .project .choice { margin: 20px 0; }
 .project .choice > p { margin: 14px 0 0; }
 .project .choice > .row { margin-top: 12px; }
 .project .choice > p + .row { margin-top: 14px; }
 .project .scroll { margin: 16px 0 20px; }
+.project .stage > .codebox, .project .stats { margin: 16px 0 20px; }
+.project .stage > .seg { margin: 14px 0; }
+.project .verdict { margin: 14px 0 18px; }
 .project tr.picked td { background: var(--panel); }
 .project tr.picked td:first-child { box-shadow: inset 4px 0 0 var(--accent); padding-left: 14px; }
 .project .amounts { margin: 18px 0 12px; }
 .project .amounts .bar { grid-template-columns: minmax(110px, 210px) minmax(0, 1fr) minmax(74px, auto); }
-.term.screen { height: auto; min-height: 0; margin: 14px 0; }
-.term.screen .term-out { max-height: 260px; padding-bottom: 14px; }
-.time { margin: 20px 0; }
-.time-row { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; align-items: center; margin-bottom: 6px; font-size: 14px; }
-.time-row > div { position: relative; height: 32px; background: var(--panel); }
-.time-row i, .time-row b { position: absolute; top: 4px; bottom: 4px; }
-.time-row i { min-width: 2px; padding: 0 6px; overflow: hidden; font: 600 13px/24px var(--font-text); white-space: nowrap; text-overflow: ellipsis; color: var(--on-fill); }
-.time-row b { width: 6px; margin-left: -3px; }
-.time-row em { position: absolute; z-index: 1; top: 0; bottom: 0; border-left: 2px dashed var(--ink); }
-.time :is(i, b).good { background: var(--persist-soft); }
-.time :is(i, b).bad { background: var(--fail-soft); }
-.time :is(i, b).calm { background: var(--server-soft); }
-.time :is(i, b).wait { background: var(--memory-soft); }
-.time-row b.good { background: var(--persist); }
-.time-row b.bad { background: var(--fail); }
-.time-row b.wait { background: var(--memory); }
+.term.p-screen { height: auto; min-height: 0; margin: 14px 0 20px; }
+.term.p-screen .term-out { flex: none; max-height: 260px; padding-bottom: 14px; }
+.p-time { margin: 20px 0; }
+.p-row { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; align-items: center; margin-bottom: 6px; font-size: 14px; }
+.p-row > div { position: relative; height: 32px; background: var(--panel); }
+.p-row i, .p-row b { position: absolute; top: 4px; bottom: 4px; }
+.p-row i { min-width: 2px; padding: 0 6px; overflow: hidden; font: 600 13px/24px var(--font-text); white-space: nowrap; text-overflow: ellipsis; color: var(--on-fill); }
+.p-row b { width: 6px; margin-left: -3px; }
+/* A thin gap keeps two pieces of work apart. */
+.p-row i { border-right: 2px solid var(--panel); }
+.p-row em { position: absolute; z-index: 1; top: 0; bottom: 0; border-left: 2px dashed var(--ink); }
+.p-time :is(i, b).good { background: var(--persist-soft); }
+.p-time :is(i, b).bad { background: var(--fail-soft); }
+.p-time :is(i, b).calm { background: var(--server-soft); }
+.p-time :is(i, b).wait { background: var(--memory-soft); }
+.p-time b.good { background: var(--persist); }
+.p-time b.bad { background: var(--fail); }
+.p-time b.wait { background: var(--memory); }
 /* The bad ones also have stripes, so that they differ without their color. */
-.time i.bad { background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgb(0 0 0 / 0.14) 6px 8px); }
-.time-row.scale > div { display: flex; justify-content: space-between; height: auto; background: none; color: var(--ink-2); }
-.time figcaption { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font-size: 14px; color: var(--ink-2); }
-.time figcaption span { display: inline-flex; align-items: center; gap: 7px; }
-.time figcaption i { flex: none; width: 14px; height: 14px; }
-.ending { display: flex; align-items: flex-end; gap: 2px; height: 130px; margin: 18px 0 8px; padding: 6px; background: var(--panel); }
-.ending i { flex: 1; background: var(--server); }
-.ending i.bad { background: var(--fail); }
+.p-time i.bad { background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgb(0 0 0 / 0.14) 6px 8px); }
+.p-row.scale > div { display: flex; justify-content: space-between; height: auto; background: none; color: var(--ink-2); }
+.p-time figcaption { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font-size: 14px; color: var(--ink-2); }
+.p-time figcaption span { display: inline-flex; align-items: center; gap: 7px; }
+.p-time figcaption i { flex: none; width: 14px; height: 14px; }
+.p-time figcaption b { flex: none; width: 6px; height: 16px; }
+.p-bars { display: flex; align-items: flex-end; gap: 2px; height: 130px; margin: 18px 0 8px; padding: 6px; background: var(--panel); }
+.p-bars i { flex: 1; background: var(--server); }
+.p-bars i.bad { background: var(--fail); }
 .project-more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 18px 32px; margin: 26px 0; }
 .project-more h3 { margin-bottom: 8px; }
 .project-more ul { margin: 0; padding-left: 18px; }
 @media (max-width: 560px) {
-  .time-row { grid-template-columns: 78px minmax(0, 1fr); gap: 8px; font-size: 13px; }
+  .p-row { grid-template-columns: 78px minmax(0, 1fr); gap: 8px; font-size: 13px; }
   .project .amounts .bar { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; }
   .project .amounts .bar .t { grid-column: 1 / 3; grid-row: 2; }
 }

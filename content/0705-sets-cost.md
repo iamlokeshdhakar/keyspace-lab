@@ -9,7 +9,6 @@ objectives:
 - Keep big calculations with sets from slowing down other clients
 concepts:
 - Set
-- Intersection
 - Union
 - Difference
 - O(1)
@@ -23,7 +22,7 @@ A website shows which friends two people share. Ana has 200 friends. Ben is famo
 SINTER friends:ana friends:ben
 ```
 
-Is this command quick, or will it stop the server for a while? We tried it on our test server. It took 0.3 ms. That is very quick.
+Is this command quick, or will it stop the server for a while? Here are the times of one test server. It took 0.3 ms. That is very quick.
 
 Then we put together two sets with a million members each, with `SUNION`. That took 1,186 ms, more than a second. No other client got an answer in that time. Both commands look almost the same. Why is one of them 4,000 times slower?
 

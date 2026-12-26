@@ -12,7 +12,6 @@ concepts:
 - Slice
 - List
 - Hash
-- Pointer
 ---
 ## problem: What was the temperature at second 1,000,000?
 

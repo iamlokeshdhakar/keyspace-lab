@@ -8,6 +8,7 @@ import { usePlay } from "@/lib/usePlay";
 import { clusterHealth, clusterReducer, crc16, hashedPart, initCluster, keySlot, ownerOf, primaries, route, SLOTS, slotsOf, type Hop } from "@/sims/cluster";
 import { runLoop, type LoopParams } from "@/sims/eventloop";
 import { CMD_BYTES, initRepl, replReducer } from "@/sims/replication";
+import { plural } from "@/lib/words";
 
 /* ------------------------------------------------------------- event loop */
 
@@ -59,7 +60,7 @@ function LoopLab({ variant = "simple" }: { variant?: string }) {
         1 ms (millisecond) is 1,000 µs (microseconds).{" "}
         {(variant === "threads" || p.ioThreads > 1) && (p.ioThreads === 1 ? "With 1 thread, the main thread does everything." : `With ${p.ioThreads} threads, the main thread runs the commands and ${p.ioThreads === 2 ? "1 helper reads and sends" : `${p.ioThreads - 1} helpers read and send`}.`)}
       </p>
-      <div className="tl" role="img" aria-label={`Timeline of ${r.requests.length} requests from ${p.clients} clients in ${ms(end)}. Half of the requests took at most ${ms(r.p50)}, and the slowest took ${ms(r.max)}.`}>
+      <div className="tl" role="img" aria-label={`Timeline of ${plural(r.requests.length, "request")} from ${plural(p.clients, "client")} in ${ms(end)}. Half of the requests took at most ${ms(r.p50)}, and the slowest took ${ms(r.max)}.`}>
         <div className="tl-row main-row">
           <span>main thread</span>
           <div className="lane">
@@ -135,7 +136,6 @@ function LoopLab({ variant = "simple" }: { variant?: string }) {
 
 /* ------------------------------------------------------------ replication */
 
-const some = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 export function ReplicationLab({ variant = "" }: { variant?: string }) {
   if (variant === "fullsync") return <FullSyncLab />;
@@ -170,7 +170,7 @@ function PsyncLab({ variant }: { variant: string }) {
         {play ? "The clock is running." : 'The clock stands still. Changes only travel when you press "Next step (0.1 s)" or "Let the clock run".'}
         {heir ? "" : " You can't crash the primary now, because no replica is connected with a complete copy. None could take over."}
       </p>
-      <Range label={`Size of the backlog, room for ${some(Math.floor(p.backlogSize / CMD_BYTES), "change")}`} value={p.backlogSize} min={60} max={900} step={30} unit=" bytes" onChange={(size) => go({ type: "backlog", size })} />
+      <Range label={`Size of the backlog, room for ${plural(Math.floor(p.backlogSize / CMD_BYTES), "change")}`} value={p.backlogSize} min={60} max={900} step={30} unit=" bytes" onChange={(size) => go({ type: "backlog", size })} />
       <div className="node">
         <header>
           <b>{p.id}</b>
@@ -208,12 +208,12 @@ function PsyncLab({ variant }: { variant: string }) {
                 <dd>{kv(r.data)}</dd>
                 <dt>offset (last byte)</dt>
                 <dd>
-                  {r.offset} {r.replid === p.replid && p.offset > r.offset ? `(${some(p.offset - r.offset, "byte")} behind)` : ""}
+                  {r.offset} {r.replid === p.replid && p.offset > r.offset ? `(${plural(p.offset - r.offset, "byte")} behind)` : ""}
                 </dd>
                 <dt>replication ID</dt>
                 <dd>{known}</dd>
                 <dt>on the way</dt>
-                <dd>{r.transfer ? `all the data, ${some(r.transfer.left, "step")} left` : r.inflight.length ? some(r.inflight.length, "change") : "nothing"}</dd>
+                <dd>{r.transfer ? `all the data, ${plural(r.transfer.left, "step")} left` : r.inflight.length ? plural(r.inflight.length, "change") : "nothing"}</dd>
               </dl>
               <div className="stream" aria-hidden>
                 <i style={{ left: 0, width: `${(r.offset / max) * 100}%`, background: "var(--replica)" }} />
@@ -378,7 +378,7 @@ export function ClusterLab({ variant = "slots" }: { variant?: string }) {
           ) : (
             <>
               <span>
-                Slot {s.migrating.slot} is moving from {s.migrating.from} to {s.migrating.to}. {waiting ? `${some(waiting, "key")} still on ${s.migrating.from}: move ${waiting === 1 ? "it" : "them"} before you finish.` : `${s.migrating.from} has no more keys in this slot, so you can finish.`}
+                Slot {s.migrating.slot} is moving from {s.migrating.from} to {s.migrating.to}. {waiting ? `${plural(waiting, "key")} still on ${s.migrating.from}: move ${waiting === 1 ? "it" : "them"} before you finish.` : `${s.migrating.from} has no more keys in this slot, so you can finish.`}
               </span>
               <Btn onClick={() => go({ type: "moveKey" })} disabled={!waiting}>
                 Move one key
@@ -431,7 +431,7 @@ export function ClusterLab({ variant = "slots" }: { variant?: string }) {
                 {stop(n)}
               </header>
               <p className="small muted" style={{ margin: "0 0 6px" }}>
-                Primary{n.up ? "" : ", stopped"}. {some(slotsOf(s, n.id), "slot").replace(/^\d+/, (d) => Number(d).toLocaleString("en-US"))}, {some(mine.length, "key")}
+                Primary{n.up ? "" : ", stopped"}. {plural(slotsOf(s, n.id), "slot").replace(/^\d+/, (d) => Number(d).toLocaleString("en-US"))}, {plural(mine.length, "key")}
               </p>
               <div className="chips">
                 {mine.slice(0, 12).map((k) => (

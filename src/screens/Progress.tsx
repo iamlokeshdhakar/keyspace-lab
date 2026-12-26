@@ -1,11 +1,12 @@
 "use client";
+import { resumeAt } from "@/lib/resume";
 import Link from "next/link";
 import { useState } from "react";
 import { Go, LabelRow, PageHead, Star } from "@/components/brand";
 import { Btn, Stats } from "@/components/ui";
 import { BADGES } from "@/data/badges";
 import { CHALLENGES } from "@/data/challenges";
-import { lessonContext, levelOf, MODULES, READY_LESSONS } from "@/data/curriculum";
+import { levelOf, MODULES, READY_LESSONS } from "@/data/curriculum";
 import { LABS } from "@/data/labs";
 import { clearProgress, streak, useProgress, type Progress } from "@/lib/progress";
 
@@ -25,7 +26,7 @@ export function ProgressScreen() {
   const [sure, setSure] = useState(false);
   const done = READY_LESSONS.filter((l) => p.done[l.id]).length;
   const next = READY_LESSONS.find((l) => !p.done[l.id]) ?? null;
-  const resume = (p.last && !p.done[p.last] && lessonContext(p.last)) || next;
+  const resume = resumeAt(p);
   const level = next ? levelOf(next.module) : null;
   const weak = weakAreas(p);
   const started = MODULES.filter((m) => m.lessons.some((l) => l.id));

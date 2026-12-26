@@ -25,18 +25,18 @@ export function FitLab() {
         <Range label="Popular part of the data" value={w.hot} min={1} max={100} unit="%" onChange={set("hot")} />
       </div>
       <div>
-        <h4>What may a crash lose?</h4>
+        <h4 style={{ marginBottom: 10 }}>What may a crash lose?</h4>
         <Seg label="What may a crash lose?" value={w.loss} options={LOSS} onChange={set("loss")} />
       </div>
       <div>
-        <h4>How do people look for the data?</h4>
+        <h4 style={{ marginBottom: 10 }}>How do people look for the data?</h4>
         <Seg label="How do people look for the data?" value={w.ask} options={ASK} onChange={set("ask")} />
       </div>
       <label className="check">
         <input type="checkbox" checked={w.related} onChange={(e) => set("related")(e.target.checked)} /> Several records depend on each other and must change together
       </label>
       <p className="small muted" style={{ margin: 0 }}>
-        In Redis, one thing needs about {bytesPerItem(w.bytes)} bytes: the value, a name of 20 letters, and what Redis adds to manage it.
+        In Redis, one thing needs about {bytesPerItem(w.bytes).toLocaleString("en-US")} bytes: the value, a name of 20 letters, and what Redis adds to manage it.
       </p>
       <div className="cols3" aria-live="polite">
         {judge(w).map((v) => (

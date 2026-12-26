@@ -33,11 +33,11 @@ html.js .player:not(.all) > .lstep:not(.on) { display: none; }
 html:not(.js) .dock, html:not(.js) .bar-btn, html:not(.js) .segs, html:not(.js) .read-as, html:not(.js) .tasks-nav { display: none; }
 [data-head] { outline: none; }
 .lstep .label-row { margin-bottom: 16px; }
-.step-title { font-size: clamp(26px, 2.5vw, 36px); line-height: 1.1; letter-spacing: -0.05em; max-width: 26ch; }
+.step-title { word-spacing: 0.06em; font-size: clamp(26px, 2.5vw, 36px); line-height: 1.1; letter-spacing: -0.05em; max-width: 26ch; }
 .step-title.again { font-size: clamp(22px, 1.9vw, 27px); line-height: 1.16; letter-spacing: -0.04em; }
 
 /* The first step */
-.start h1 { font-size: clamp(32px, 3.9vw, 56px); line-height: 1.02; letter-spacing: -0.06em; max-width: 20ch; }
+.start h1 { word-spacing: 0.08em; font-size: clamp(32px, 3.9vw, 56px); line-height: 1.02; letter-spacing: -0.06em; max-width: 20ch; }
 .start-main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(140px, 19vw, 240px); gap: 16px clamp(24px, 4vw, 64px); align-items: center; }
 .start-main .art { width: 100%; height: auto; }
 .lstep .rings { position: absolute; margin: 0; max-width: none; }

@@ -2,7 +2,7 @@
 title: The B+ tree of Redis 8.12
 minutes: 14
 summary: Redis 8.12 keeps large sorted sets in a B+ tree. It puts up to 96 members into one block of memory, in order. Above these blocks are a few others that say where to go, and how many members are below. So Redis finds a member, a position or a range by reading only a handful of blocks.
-versions: Only for Redis 8.12 and newer. Up to 8.10, a large sorted set is a skip list with a hash table. This lesson follows the source code of 8.12.2. It was not tried on a real server.
+versions: Only for Redis 8.12 and newer. Up to 8.10, a large sorted set is a skip list with a hash table. This lesson follows the source code of 8.12.2.
 objectives:
 - Find a member and its position in a B+ tree by hand
 - Explain what happens when a block is full

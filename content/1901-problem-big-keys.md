@@ -9,16 +9,14 @@ objectives:
 - Read, split and delete them safely
 concepts:
 - Big key
-- O(n)
 - Hash
 - Background thread
-- Hash slot
 ---
 ## problem: One hash, and everybody waits
 
 A shop keeps all its products in one hash, `catalog:all`. In the beginning it had 500 fields. Now it has 1.2 million.
 
-For years nobody noticed. Then a new page calls `HGETALL catalog:all` twice in a second. Each time, all other clients wait for about 80 ms.
+For years nobody noticed. Then a new page calls `HGETALL catalog:all` twice in a second. Each time, all other clients wait for about 400 ms.
 
 Redis hasn't changed. The key has grown.
 
@@ -47,7 +45,7 @@ There is no fixed limit. These numbers were measured on Redis 7.0.15, on a compu
 
 | Command | Hash with 1,000 fields | A set or hash with 1,000,000 |
 |---|---|---|
-| Read everything | 0.09 ms | about 250 ms (`SMEMBERS`, without sending) |
+| Read everything | 0.09 ms | 250 to 350 ms |
 | `DEL` | far below 1 ms | 160 to 200 ms |
 
 A simple rule: if you ever read or delete a key as a whole, keep it below 10,000 elements and below 100 KB.

@@ -1,3 +1,4 @@
+import { plural } from "@/lib/words";
 /**
  * Three servers move from Redis 8.8 to 8.12. The rules: a server reads files of its own RDB version and of all
  * older ones (rdb.c), and a full sync sends such a file. After FAILOVER the old primary follows the
@@ -96,7 +97,7 @@ export function upgradeReducer(s: UpState, a: UpAction): UpState {
       if (s.backup === null) return say(s, `8.8 can't read the file of ${a.id}: "Can't handle RDB format version 17". And you have no backup. You can't go back.`, "bad");
       const lost = s.orders - s.backup;
       const t = { ...s, orders: s.backup, lost: s.lost + lost, down: s.down + 120 };
-      return say({ ...t, nodes: fullSync({ ...s.nodes, [a.id]: { ...n, v: "8.8", ok: true } }, s, a.id) }, `8.8 can't read the new file, so you load the backup. ${lost} orders are lost, and nobody can write for 2 minutes.`, "bad");
+      return say({ ...t, nodes: fullSync({ ...s.nodes, [a.id]: { ...n, v: "8.8", ok: true } }, s, a.id) }, `8.8 can't read the new file, so you load the backup. ${plural(lost, "order")} ${lost === 1 ? "is" : "are"} lost, and nobody can write for 2 minutes.`, "bad");
     }
   }
 }

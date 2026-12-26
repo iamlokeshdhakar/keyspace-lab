@@ -9,7 +9,6 @@ objectives:
 - Keep old data small with a retention and a rule
 concepts:
 - Time series
-- Timestamp
 - Bit
 - Chunk
 - Retention
@@ -70,7 +69,7 @@ without compression: 3,600 × 16 bytes = 57,600 bytes
 
 So two things help: send values at regular times, and don't store more decimal places than you need.
 
-## concept: Delete old values by themselves
+## concept: Let old values disappear
 
 Redis packs the samples into [[chunks|chunk]]. A chunk is one block of memory, normally with 4 KB.
 

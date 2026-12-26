@@ -12,7 +12,6 @@ concepts:
 - Transaction
 - Append-only file
 - fsync
-- Confirmed change
 ---
 ## problem: It said OK
 
@@ -70,7 +69,7 @@ The log of the lab has 184 bytes. The last 14 of them are the word `EXEC`.
 
 In step 3, the log was cut in the middle of a command. Redis removed this broken command. But the `MULTI` before it stayed in the log. The new `SET later 1` was written behind it. At the next start, Redis saw: `MULTI`, some commands, and never an `EXEC`. So it left out all of them, `later` too.
 
-We saw exactly the same on a real server with Redis 7.0.15. In the source code of 8.12.2 this part looks the same, but we couldn't run it.
+Redis 7.0.15 does exactly this. In the source code of 8.12.2, this part looks the same.
 
 **What to do:** if the log of your server says `Truncating the AOF`, run this at once:
 

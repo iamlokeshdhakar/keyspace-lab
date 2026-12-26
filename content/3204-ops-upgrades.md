@@ -77,7 +77,7 @@ REDIS0017
 5. **Let the other replicas follow the new primary.** After `FAILOVER`, they still follow the old one. Type `REPLICAOF 10.0.0.6 6379` on each of them. Sentinel and a cluster do this for you.
 6. **Upgrade the old primary at once.** Now it is the only old server, and its next full sync would fail.
 
-`FAILOVER` stops writes for a moment, waits until the replica has everything, and then changes the roles. So no confirmed change is lost. We tried it with three real servers of version 7.0.15: after one command the roles had changed, and the third server still followed the old primary.
+`FAILOVER` stops writes for a moment, waits until the replica has everything, and then changes the roles. So no confirmed change is lost. In an example with three servers of version 7.0.15: after one command the roles had changed, and the third server still followed the old primary.
 
 :::note trap
 Always give a `TIMEOUT`. Without it, the primary refuses writes for as long as the replica needs, even for ever. And don't add `FORCE`, unless you accept that some changes may be lost.
