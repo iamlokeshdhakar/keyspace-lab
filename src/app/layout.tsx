@@ -20,6 +20,7 @@ import "@/styles/performance.css";
 import "@/styles/availability.css";
 import "@/styles/programming.css";
 import "@/styles/operations.css";
+import "@/styles/projects.css";
 
 /** Every page brings its own title, description and address, see src/lib/meta.ts. These are for the pages without one, such as "Page not found". */
 export const metadata: Metadata = {

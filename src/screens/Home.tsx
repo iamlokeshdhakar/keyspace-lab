@@ -108,7 +108,6 @@ export function HomeScreen({ map, components }: { map: ReactNode; components: nu
   const p = useProgress();
   const resume = p.last ? lessonContext(p.last) : null;
   const first = READY_LESSONS[0];
-  const ready = PROJECTS.filter((x) => x.href).length;
   const start = resume ? <Go href={`/learn/${resume.id}`}>Continue: {resume.title}</Go> : <Go href={`/learn/${first.id}`}>Start lesson 1</Go>;
   return (
     <>
@@ -181,7 +180,7 @@ export function HomeScreen({ map, components }: { map: ReactNode; components: nu
             ["Lessons", READY_LESSONS.length, "Short pages, from the basics to the inside of Redis", "/learn"],
             ["Labs", LABS.length, "Experiments: press a button and see what Redis would do", "/labs"],
             ["Challenges", CHALLENGES.length, "Small exercises that the page checks for you", "/challenges"],
-            [ready === 1 ? "Project" : "Projects", ready, "Build something real, a limit on requests, one decision at a time", "/system-design"],
+            ["Projects", PROJECTS.length, "Build something real, such as a leaderboard or a job queue, one decision at a time", "/system-design"],
           ].map(([a, b, c, href]) => (
             <div key={a}>
               <span className="meta-label">{a}</span>
@@ -263,14 +262,19 @@ export function HomeScreen({ map, components }: { map: ReactNode; components: nu
       </section>
 
       <section className="band stone">
-        <LabelRow left="07 / Project" right="You make the decisions" />
+        <LabelRow left="07 / Projects" right="You make the decisions" />
         <div className="poster">
           <div>
             <h2 className="pair" style={{ fontSize: "clamp(40px, 5.6vw, 84px)" }}>
               <Title text="Build a rate limiter" light="Test your choices" accent />
             </h2>
             <p style={{ margin: "26px 0", maxWidth: "46ch" }}>A rate limiter stops somebody from sending too many requests, for example more than 10 login attempts a minute. You choose how to count, send test traffic and see who gets through.</p>
-            <Go href="/system-design/rate-limiter">Open the project</Go>
+            <div className="row" style={{ gap: 16 }}>
+              <Go href="/system-design/rate-limiter">Open the project</Go>
+              <Link className="btn" href="/system-design">
+                See all {PROJECTS.length} projects
+              </Link>
+            </div>
           </div>
           <div className="tilt" aria-hidden>
             <span className="meta-label">Limit: 10 a minute</span>

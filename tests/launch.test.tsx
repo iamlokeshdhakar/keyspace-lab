@@ -46,7 +46,7 @@ describe("titles and descriptions", () => {
     expect(Object.keys(MODULE_TITLES)).toEqual(MODULES.map((m) => m.slug));
     expect(Object.keys(LAB_TITLES).sort()).toEqual(LABS.map((l) => l.id).sort());
     expect(Object.keys(LESSON_TITLES).filter((id) => !lessonById(id))).toEqual([]);
-    for (const f of globSync("src/app/**/page.tsx").filter((x) => !x.includes("opening"))) expect(readFileSync(f, "utf8"), f).toMatch(/meta\([\s\S]*<Facts path=/);
+    for (const f of globSync("src/app/**/page.tsx").filter((x) => !x.includes("opening"))) expect(readFileSync(f, "utf8"), f).toMatch(/meta\([\s\S]*<(Facts path|ProjectPage id)=/);
   });
   it("name Redis, are short enough, and appear only once", () => {
     for (const p of pages) {

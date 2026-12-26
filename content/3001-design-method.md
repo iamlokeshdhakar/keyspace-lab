@@ -153,7 +153,7 @@ One danger is left: a lesson that everybody opens at the same time. All its mess
 
 ## next: A whole system
 
-You can use the same six steps for everything that you build. On the page [Projects](/system-design), you find a complete system with all its mistakes and repairs. And the next module is about a question that comes up in many designs: how do you make sure that only one program does a job?
+You can use the same six steps for everything that you build. On the page [Projects](/system-design), you find 13 systems with their mistakes and repairs. And the next module is about a question that comes up in many designs: how do you make sure that only one program does a job?
 
 ## refs
 - src: t_zset.c zcountCommand | Counts a range without reading all members

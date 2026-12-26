@@ -2,7 +2,7 @@
 
 A free course about Redis, a very fast database that keeps its data in memory. You read short lessons, press buttons in small experiments and solve exercises. Everything runs in your browser. There is no sign-up, and you don't have to install Redis.
 
-What is inside: 181 lessons, 60 labs, 179 checked exercises, one project, a list of all 555 Redis commands and a word list in plain English.
+What is inside: 181 lessons, 60 labs, 179 checked exercises, 13 projects, a list of all 555 Redis commands and a word list in plain English.
 
 ## Start it on your computer
 
@@ -102,6 +102,6 @@ Next.js, the tool that builds the site, sends anonymous numbers about the build 
 | `docs/AUDIT.md` | The audit of 22 December 2026: what was wrong and what changed |
 | `docs/PLAN.md` | The plan for the whole course |
 
-All 35 modules are ready. Of the 13 projects, one is ready. The other 12 are marked "not ready yet" on the site.
+All 35 modules are ready. The 13 projects are ready too.
 
 This is an independent learning project. Redis Ltd. did not make it and does not support it. Redis is a trademark of Redis Ltd.

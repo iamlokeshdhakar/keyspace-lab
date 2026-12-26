@@ -3,6 +3,7 @@ import { CHALLENGES } from "@/data/challenges";
 import { isReady, levelOf, MODULES } from "@/data/curriculum";
 import { LABS } from "@/data/labs";
 import { labLook, moduleLook, type Hue } from "@/data/look";
+import { PROJECTS } from "@/data/projects";
 import { LAB_TITLES, LESSON_TITLES, MODULE_TITLES, PAGE_TITLES } from "@/data/titles";
 import { BASELINE } from "@/engine/redis";
 import { content, lessonById } from "@/lib/content";
@@ -66,6 +67,23 @@ const map = { name: "Architecture", path: "/architecture" };
 const projects = { name: "Projects", path: "/system-design" };
 const page = (to: string, name: string, heading: [string, string], hue: Hue, art: string, description: string, above: PageInfo["above"] = [], hidden = false): PageInfo => ({ path: to, kind: to === "/" ? "home" : "page", title: PAGE_TITLES[to]!, name, label: name, heading, hue, art, description, above, ...(hidden && { hidden }) });
 
+/** The second sentence, colour and drawing of the shared picture of each project, and its text for search engines. */
+const PROJECT_LOOK: Record<string, [string, Hue, string, string]> = {
+  "rate-limiter": ["Who may pass, and who waits?", "coral", "gate", "Stop a user from sending too many requests. Choose how Redis counts, send requests, and see what gets through and what happens when Redis is down."],
+  "short-links": ["Few letters, many visits", "mustard", "route", "Design a service for short links with Redis. Choose how to make the codes, keep popular links in memory, and see what wrong codes do to a database."],
+  leaderboard: ["Who is first, and where are you?", "peach", "ladder", "Design a leaderboard with a Redis sorted set. Decide what a score means, who wins with the same points, and what to do with millions of players."],
+  "login-sessions": ["Remember people, but not forever", "lilac", "clock", "Design login sessions with Redis. Decide when a login ends, how to log out on all devices, and what happens when the memory is full."],
+  "job-queue": ["Lose nothing, repeat nothing", "leaf", "queue", "Design a job queue with Redis. Crash a worker, and compare a simple list, a second list and a stream with a consumer group."],
+  locks: ["One server at a time", "coral", "lock", "Design a lock with Redis for several servers. See how a lock can fail when a server crashes, sleeps or is too slow, and what protects your data then."],
+  "visitor-counter": ["Count people, not only clicks", "mustard", "estimate", "Count visits and visitors with Redis. Compare a set, a bitmap and a HyperLogLog, and count a week, the last five minutes and a famous page."],
+  "who-is-online": ["Here now, or just gone?", "leaf", "pulse", "Show who is online with Redis. Choose how often an app sends a signal, when the green dot disappears, and how friends learn about it."],
+  notifications: ["Now, or when you come back", "peach", "radio", "Design notifications with Redis Pub/Sub and streams. Send messages to a user who comes and goes, and find the moment in which one gets lost."],
+  "correct-cache": ["When the price changes", "lilac", "cache", "Keep a Redis cache correct after a change in the database. Find every order of steps that brings an old price back, and choose what to do about it."],
+  "busy-cache": ["When everybody wants the same", "coral", "rush", "Design a Redis cache for very high traffic. Add servers, find out why one popular key stays a problem, and share it in three ways."],
+  "service-messages": ["Every program at its own speed", "mustard", "shared", "Connect several programs with a Redis stream. Stop one for hours, handle messages that come twice, and keep messages about one order in order."],
+  "global-limiter": ["Quick, or exact?", "leaf", "map", "Keep one rate limit for users in several countries with Redis. Compare five designs, from one central counter to places that tell each other their numbers."],
+};
+
 function build(): PageInfo[] {
   const ready = MODULES.filter(isReady);
   return [
@@ -75,8 +93,11 @@ function build(): PageInfo[] {
     page("/architecture", "Architecture", ["Inside Redis", "How the parts work together"], "peach", "parts", `Explore how Redis ${BASELINE} works inside: nine interactive views and ${PARTS.length} components, each statement with its source.`),
     page("/architecture/text", "As text", ["Inside Redis", "Every part, as plain text"], "lilac", "scroll", `All ${PARTS.length} components of Redis as plain text: what each one does, what it depends on, and where the docs and the source code say so.`, [map]),
     page("/architecture/sources", "Sources", ["Inside Redis", "Where each fact comes from"], "leaf", "search", "Every page of the Redis docs and every file of its source code behind the architecture section.", [map]),
-    page("/system-design", "Projects", ["Design with Redis", "Real problems, your decisions"], "leaf", "fork", "Design real systems with Redis and see what each decision costs. The rate limiter is ready to use, and twelve more projects are planned."),
-    page("/system-design/rate-limiter", "Rate limiter", ["Build a rate limiter", "Who may pass, and who waits?"], "coral", "gate", "Stop a user from sending too many requests. Choose how Redis counts, send requests, and see what gets through and what happens when Redis is down.", [projects]),
+    page("/system-design", "Projects", ["Design with Redis", "Real problems, your decisions"], "leaf", "fork", `${PROJECTS.length} small systems to design with Redis: short links, a leaderboard, sessions, a job queue, locks and more. Make the decisions and see what goes wrong.`),
+    ...Object.entries(PROJECT_LOOK).map(([id, [turn, hue, art, text]]) => {
+      const p = PROJECTS.find((x) => x.id === id)!;
+      return page(`/system-design/${id}`, p.title, [p.heading[0], turn], hue, art, text, [projects]);
+    }),
     page("/challenges", "Challenges", ["Redis exercises", "Try first, then look"], "peach", "estimate", `${CHALLENGES.length} small Redis exercises. Type the commands in your browser, and the page checks the result at once.`),
     page("/reference", "Look up a command", ["Redis commands", "What it does, what it costs"], "mustard", "search", "Look up all 555 Redis commands: what each one does, how long it takes, since which version it exists, and a link to its page in the official docs."),
     page("/playground", "Playground", ["Redis playground", "Type anything, break nothing"], "leaf", "prompt", "Type Redis commands in your browser and see what they change in memory. It is a simulated Redis, so there is nothing to install and nothing can break."),

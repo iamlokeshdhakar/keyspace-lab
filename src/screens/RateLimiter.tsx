@@ -1,6 +1,5 @@
 "use client";
-import { useState, type ReactNode } from "react";
-import { LabelRow, PageHead, Title } from "@/components/brand";
+import { useState } from "react";
 import { Code } from "@/components/Code";
 import { Inline } from "@/components/Markdown";
 import { Btn, Range, Seg, Stats } from "@/components/ui";
@@ -9,33 +8,12 @@ import { SCRIPTS } from "@/data/limiter-scripts";
 import { MiniRedis } from "@/engine/redis";
 import { fmtBytes } from "@/engine/sizes";
 import { useRedis } from "@/lib/useRedis";
+import { Check, Before, P, Project, Stage, Task, type Verdict } from "./projects/kit";
 import { runLimiter, runRace, traffic, type Algo, type Pattern } from "@/sims/ratelimit";
 
 const ALGOS: [Algo, string][] = [["fixed", "Fixed window"], ["log", "Sliding log"], ["counter", "Sliding counter"], ["bucket", "Token bucket"]];
 type Atomic = "getset" | "incr" | "lua";
 type Fail = "open" | "closed" | "local";
-
-const STEPS = 9;
-function Stage({ n, title, children }: { n: number; title: string; children: ReactNode }) {
-  return (
-    <section className="stage" aria-label={`Step ${n}: ${title}`}>
-      <LabelRow left={`Step ${n} of ${STEPS}`} />
-      <h2>
-        <Title text={title} />
-      </h2>
-      {children}
-    </section>
-  );
-}
-function P({ text, muted = false }: { text: string; muted?: boolean }) {
-  return (
-    <p className={muted ? "small muted" : undefined}>
-      <Inline text={text} />
-    </p>
-  );
-}
-/** What to press in a step, and what to look at. */
-const Task = ({ text }: { text: string }) => <P text={`**Do this:** ${text}`} />;
 
 /** The small example in step 3: a limit of 3 a minute, and six requests, in seconds after 12:00:00. */
 export const EXAMPLE = { limit: 3, windowMs: 60_000, times: [50, 55, 58, 62, 65, 85] };
@@ -116,7 +94,7 @@ export function RateLimiterScreen() {
   const bytes = stateBytes(algo, limit);
   const accepted = strict === "hard" ? limit : soft;
   const okWindow = cur.r.worstWindow <= accepted;
-  const verdicts: [string, boolean, string][] = [
+  const verdicts: Verdict[] = [
     [
       `Never more than ${accepted} requests in any ${win} seconds`,
       okWindow,
@@ -149,16 +127,8 @@ export function RateLimiterScreen() {
   const incrOnly = atomic === "incr" && algo !== "fixed";
   const secs = (ms: number) => Number((ms / 1000).toFixed(ms < 10_000 ? 1 : 0));
   return (
-    <div className="wrap page" style={{ maxWidth: 940 }}>
-      <PageHead label="Project 1 / Rate limiter" right="Nine steps" title="Build a rate limiter" light="Step by step">
-        A rate limiter is a rule that stops somebody from sending too many requests. For example: each user may send 10 requests a minute. On this page you choose how to count the requests, and you see what each choice lets through.
-      </PageHead>
-
-      <section className="stage" aria-label="What a rate limiter does">
-        <LabelRow left="Before you start" />
-        <h2>
-          <Title text="What a rate limiter does" />
-        </h2>
+    <Project id="rate-limiter" steps={9}>
+      <Before title="What a rate limiter does">
         <p>Imagine a shop with a login page. A program tries 1,000 passwords a minute for the same user. A rate limiter allows the first 10 tries and refuses all others until the minute is over.</p>
         <p>This is what happens with every request:</p>
         <ol>
@@ -171,7 +141,7 @@ export function RateLimiterScreen() {
         </ol>
         <P text="Why is the number in Redis? A busy website has several servers, and they all need the same number. Redis is quick, and all servers can use the same number there. Step 4 shows what can still go wrong." />
         <P text="One more word: the time that the rule is about is called the **window**. If the rule is 10 requests a minute, the window is one minute." />
-      </section>
+      </Before>
 
       <Stage n={1} title="Choose the limit">
         <P text="How many requests may one user send, and in how much time? All numbers on this page follow from these two." />
@@ -439,30 +409,12 @@ export function RateLimiterScreen() {
       </Stage>
 
       <Stage n={9} title="Check your design">
-        <p>A ✓ is good. A ✕ means that something is still missing, and the text says which step to go back to.</p>
-        <ul className="goals">
-          {verdicts.map(([name, ok, why]) => (
-            <li key={name}>
-              <span className={`g ${ok ? "ok" : ""}`} aria-hidden>
-                {ok ? "✓" : "✕"}
-              </span>
-              <span>
-                <strong>{name}.</strong>
-                <span className="sr">{ok ? " Good." : " Still missing."}</span> <Inline text={why} />
-              </span>
-            </li>
-          ))}
-        </ul>
-        <p>{verdicts.every((v) => v[1]) ? "Your design works for the requests that you tried. Go back to step 3, let the requests arrive in another way, and see whether it still works." : "Your design isn't ready yet. Go back to the steps with a ✕."}</p>
-        <p>Before real users depend on it, three more things help:</p>
-        <ul>
-          <li>
-            <Inline text="Tell the user how many requests are left, and when to try again. For the second there is a standard line in the answer of a web server: `Retry-After: 30` asks the user to wait 30 seconds." />
-          </li>
-          <li>Watch how many requests are refused. If the number suddenly goes up, somebody may be attacking you, or your limit is too low.</li>
-          <li>Give your own programs a limit of their own, so that they don&apos;t use up the limit of a user.</li>
-        </ul>
+        <Check
+          verdicts={verdicts}
+          done="Your design works for the requests that you tried. Go back to step 3, let the requests arrive in another way, and see whether it still works."
+          next={["Tell the user how many requests are left, and when to try again. For the second there is a standard line in the answer of a web server: `Retry-After: 30` asks the user to wait 30 seconds.", "Watch how many requests are refused. If the number suddenly goes up, somebody may be attacking you, or your limit is too low.", "Give your own programs a limit of their own, so that they don't use up the limit of a user."]}
+        />
       </Stage>
-    </div>
+    </Project>
   );
 }

@@ -2,12 +2,11 @@ import Link from "next/link";
 import { LabelRow, PageHead, Title } from "@/components/brand";
 import { CHALLENGES } from "@/data/challenges";
 import { LABS } from "@/data/labs";
-import { MODULES, READY_LESSONS } from "@/data/curriculum";
+import { READY_LESSONS } from "@/data/curriculum";
 import { PROJECTS } from "@/data/projects";
 import { BASELINE } from "@/engine/redis";
 
 export function AboutScreen() {
-  const planned = PROJECTS.filter((x) => !x.href);
   return (
     <div className="wrap page about">
       <PageHead label="About" right="Free, no sign-up" title="About this site">
@@ -81,12 +80,12 @@ export function AboutScreen() {
         </details>
       </section>
       <section className="section">
-        <LabelRow left="05 / Not ready yet" />
+        <LabelRow left="05 / Projects" />
         <h2>
-          <Title text="The projects are still planned" />
+          <Title text="Use it for something real" />
         </h2>
         <p>
-          All {MODULES.length} modules are ready. Of the {PROJECTS.length} <Link href="/system-design">projects</Link>, {PROJECTS.length - planned.length === 1 ? "one is" : `${PROJECTS.length - planned.length} are`} ready. These are still planned: {planned.map((x) => x.title).join(", ")}.
+          In {PROJECTS.length} <Link href="/system-design">projects</Link> you design small systems, for example a job queue or a leaderboard. Each one shows what goes wrong with a simple version, and what your choices cost. The course is complete without them.
         </p>
       </section>
       <section className="section" id="your-data">

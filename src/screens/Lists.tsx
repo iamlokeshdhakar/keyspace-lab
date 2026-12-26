@@ -8,7 +8,7 @@ import { CHALLENGES } from "@/data/challenges";
 import { isReady, lessonContext, MODULES, READY_LESSONS } from "@/data/curriculum";
 import { labLook, moduleLook } from "@/data/look";
 import { labById, LABS } from "@/data/labs";
-import { PROJECTS } from "@/data/projects";
+import { PROJECTS, projectPath } from "@/data/projects";
 import { Lab } from "@/labs/registry";
 import { TerminalLab } from "@/labs/basics";
 import { LabTile, UpNext } from "@/components/Tiles";
@@ -228,31 +228,19 @@ export function ChallengesScreen() {
 export function ProjectsScreen() {
   return (
     <div className="wrap page">
-      <PageHead label="Projects" right={`${PROJECTS.filter((x) => x.href).length} ready, ${PROJECTS.filter((x) => !x.href).length} planned`} title="Build real things with Redis" light="One decision at a time">
-        In a project you design a part of a real system. You choose between designs, send test requests through a simulation and see what goes wrong. You don&apos;t write code. It helps if you know the basic commands from module 2.
+      <PageHead label="Projects" right={`${PROJECTS.length} projects`} title="Build real things with Redis" light="One decision at a time">
+        In a project you design a part of a real system. You choose between designs, run small experiments and see what goes wrong. You don&apos;t write code. It helps if you know the basic commands from module 2. The projects don&apos;t depend on each other, so start with the one that you like.
       </PageHead>
       <ul className="items">
-        {PROJECTS.map((x, i) => {
-          const body = (
-            <>
+        {PROJECTS.map((x, i) => (
+          <li key={x.id}>
+            <Link className="item" href={projectPath(x.id)}>
               <span className="no">{two(i + 1)}</span>
               <b>{x.title}</b>
               <span>{x.decision}</span>
-              <span className={`tag ${x.href ? "ok" : ""}`}>{x.href ? "ready" : "not ready yet"}</span>
-            </>
-          );
-          return (
-            <li key={x.title}>
-              {x.href ? (
-                <Link className="item" href={x.href}>
-                  {body}
-                </Link>
-              ) : (
-                <div className="item">{body}</div>
-              )}
-            </li>
-          );
-        })}
+            </Link>
+          </li>
+        ))}
       </ul>
     </div>
   );

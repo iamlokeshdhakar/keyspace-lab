@@ -13,6 +13,7 @@ Statements about internals were read in that release's source. Differences from 
 - Against Redis 7.0.15: more than 150,000 commands, no differences. The simulator's `7.0` profile was used, which turns off later changes.
 - `node scripts/verify-ext.mjs` does the same for bitmaps, HyperLogLogs, geo and streams: up to 481,051 commands in one run, no differences. It isn't airtight. When eight faults were planted on purpose, it missed three of them in a shorter run.
 - The rate limiter project's four Lua scripts run on the same server and must let through the expected number of requests.
+- The commands and answers that the 12 other projects show were run on Redis 7.0.15, the version on the test machine. `DELEX`, `XACKDEL`, `XTRIM ... ACKED` and `HOTKEYS` are newer, so they were read in the source code and the docs of 8.12.2. Numbers of requests, workers and servers in the projects are calculated from what the reader sets, and not measured.
 
 ## The second read
 

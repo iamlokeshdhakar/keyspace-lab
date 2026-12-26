@@ -30,9 +30,9 @@ describe("the bar and the foot", () => {
 });
 
 describe("the page about this site", () => {
-  it("says what is still planned, and its links lead to pages of the menu", () => {
+  it("names the projects, and its links lead to pages of the menu", () => {
     render(<AboutScreen />);
-    expect(text()).toContain("All 35 modules are ready. Of the 13 projects, one is ready.");
+    expect(text()).toContain("In 13 projects you design small systems");
     const inside = [...document.querySelectorAll("a")].map((a) => a.getAttribute("href")!).filter((h) => h.startsWith("/") && !h.startsWith("/labs/"));
     expect(inside.filter((h) => !NAV.some(([to]) => to === h))).toEqual([]);
   });

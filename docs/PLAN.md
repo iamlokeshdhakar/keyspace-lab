@@ -197,21 +197,21 @@ Built:
 
 ## 5. System design projects
 
-The rate limiter is finished, and it covers both the single-server and the distributed version from the brief. The other projects follow the same shape: requirements, a first version, a visible weakness, a decision, a failure, a cost estimate and a review of the choices made.
+All 13 projects are ready. Each one starts with a simple version, shows what goes wrong with it, and ends with a check of all choices. The experiments differ, because the problems do. The shared parts are in `src/screens/projects/kit.tsx`, and the list with its lessons, labs and docs is in `src/data/projects.ts`.
 
-1. **Rate limiter** (ready): Stop a user from sending too many requests, for example more than 10 a minute. You choose how to count, and what happens when Redis is down.
-2. **Short links**: Turn long web addresses into short ones, and answer popular links from memory.
-3. **Leaderboard**: Show the best players of a game, and each player's own place.
-4. **Login sessions**: Remember who is logged in, and log people out after a while.
-5. **Job queue**: Put slow jobs in a line, and don't lose one when a worker crashes.
-6. **Locks between servers**: Make sure that only one server does a job at a time.
-7. **Live visitor counter**: Count visits and visitors while they happen.
-8. **Who is online**: Show which users are here now or were here a minute ago.
-9. **Notifications**: Send messages to people who are online, and keep them for people who aren't.
-10. **Keeping a cache correct**: Make sure that people don't see old data after a change.
-11. **A cache for very high traffic**: Share the work between many Redis servers, even when everybody wants the same key.
-12. **Messages between services**: Let several programs share a stream of messages, and handle each one.
-13. **Rate limiter for several countries**: Keep one limit for a user when your servers are far apart.
+1. **Rate limiter**: Stop a user from sending too many requests, for example more than 10 a minute. You choose how to count, and what happens when Redis is down. Experiments: four ways to count, a race between servers, memory.
+2. **Short links**: Turn long web addresses into short ones, and answer popular links from memory. Experiments: codes from a counter or by chance, a cache with a robot, wrong codes, 301 or 302.
+3. **Leaderboard**: Show the best players of a game, and each player's own place. Experiments: best round or sum, the same points, weeks, parts of a board.
+4. **Login sessions**: Remember who is logged in, and log people out after a while. Experiments: two servers, idle and fixed time, log out everywhere, a full memory.
+5. **Job queue**: Put slow jobs in a line, and don't lose one when a worker crashes. Experiments: three ways to take a job, a slow worker, a job that always fails, number of workers.
+6. **Locks between servers**: Make sure that only one server does a job at a time. Experiments: a crash, a lock that is too short, somebody else's lock, a sleeping server, a failover.
+7. **Live visitor counter**: Count visits and visitors while they happen. Experiments: set, bitmap or HyperLogLog, a week, the last five minutes, a famous page.
+8. **Who is online**: Show which users are here now or were here a minute ago. Experiments: lost signals, two devices, telling friends.
+9. **Notifications**: Send messages to people who are online, and keep them for people who aren't. Experiments: coming back without a gap, the number on the bell, a million followers.
+10. **Keeping a cache correct**: Make sure that people don't see old data after a change. Experiments: the order of steps, a slow copy of the database, one price on many pages.
+11. **A cache for very high traffic**: Share the work between many Redis servers, even when everybody wants the same key. Experiments: a key that everybody wants, a broken server, keys that end together.
+12. **Messages between services**: Let several programs share a stream of messages, and handle each one. Experiments: list, Pub/Sub or stream, an outbox, the order of messages, a program that is away.
+13. **Rate limiter for several countries**: Keep one limit for a user when your servers are far apart. Experiments: five designs with the same requests, how often the places talk, a broken line.
 
 ## 6. Frontend and backend
 
@@ -320,7 +320,7 @@ You asked for one module at a time, so the roadmap is a queue. A module is finis
 | Ready for the public | `robots.txt`, a sitemap, `llms.txt`, a title and description for each page, pictures for shared links, icons, facts for search engines, a helpful 404 page, safety headers, and a check of all finished pages | Done. Opens on 1 January 2027 |
 | Countdown | Every address shows it until the opening on 1 January 2027, India time. The server opens the site by itself | Done. Not tried on Vercel yet |
 | Check of the live site in a browser | 32 faults found and changed, see `docs/ACCURACY.md` | Done. The new version needs one more look |
-| 12 more projects | One by one, with the module they build on | Planned |
+| 12 more projects | One after another, each with its own experiments: see section 5 | Done |
 | Real Redis sandbox | Section 7 | Designed. Needs hosting |
 | Automated browser tests, Safari and Firefox | | Planned |
 
@@ -333,7 +333,7 @@ You asked for one module at a time, so the roadmap is a queue. A module is finis
 - A command lookup with 555 commands, 86 topics, 77 settings and 30 errors
 - A word list with 307 words, linked from the lessons
 - A start file for Windows, and one for macOS and Linux
-- One complete system design project
+- 13 system design projects, each with experiments and a check of the choices
 - A map of the Redis source with links to exact lines
 - A title, a description and a picture of its own for each page, for search engines and shared links
 - Progress, milestones, weak areas and resume, in the browser
